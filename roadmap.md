@@ -1,4 +1,8 @@
 # Sizing accuracy
+## December 2026 social campaign (Files only, no site changes)
+- [x] 10 images x 3 formats (4:5, 1:1, 9:16) with official logo lower-middle, www.aionrings.com and Pre-order Now.
+- [ ] 5 vertical videos (waiting on the user's go-ahead for the video plan and credits): storyboard and credit approval from the user before filming; logo in lower-middle safe area; social UI overlay previews.
+- [x] Captions, hashtags and December posting calendar for all 15 creatives; group everything in a December 2026 collection.
 ## Worldwide preorder delivery addresses
 - [x] Add country-aware address requirements and postal validation while preserving the existing order payload and personal-details layout.
 - [x] Verify 724 regression tests and US plus seven international confirmation flows on desktop and phone using intercepted requests.
