@@ -849,6 +849,7 @@ function CountryInput({
               }
               if (e.key === "Enter" && open && filtered[activeIndex]) {
                 e.preventDefault();
+                e.stopPropagation();
                 onChange(filtered[activeIndex]);
                 setOpen(false);
               }
