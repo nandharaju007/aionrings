@@ -32,6 +32,7 @@ export type Database = {
           ran_at: string | null
           storage_path: string
         }
+        ComputedFields: never
         Insert: {
           chart_version?: number | null
           confirmation_method: string
@@ -84,6 +85,7 @@ export type Database = {
           size_breakdown: Json | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           business_name: string
           contact_person: string
@@ -130,6 +132,7 @@ export type Database = {
           reviewed_by: string | null
           reviewed_on: string | null
         }
+        ComputedFields: never
         Insert: {
           commercial_use?: string
           contents?: string | null
@@ -171,6 +174,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           contact_email?: string | null
@@ -208,6 +212,7 @@ export type Database = {
           old_value: string | null
           reservation_id: string
         }
+        ComputedFields: never
         Insert: {
           changed_by?: string | null
           changed_by_email?: string | null
@@ -244,6 +249,7 @@ export type Database = {
           total_reservations: number
           total_rings: number
         }
+        ComputedFields: never
         Insert: {
           id?: boolean
           total_reservations?: number
@@ -283,6 +289,7 @@ export type Database = {
           tracking_number: string | null
           zip_code: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           admin_notes?: string | null
@@ -350,6 +357,7 @@ export type Database = {
           postcode: string
           region: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           city: string
@@ -383,16 +391,17 @@ export type Database = {
           pass_min_photos: number
           pass_min_share: number
           show_sizes: boolean
-          size_chart: Json
+          size_chart: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           chart_version?: number
           id?: boolean
           pass_min_photos?: number
           pass_min_share?: number
           show_sizes?: boolean
-          size_chart?: Json
+          size_chart?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -401,7 +410,7 @@ export type Database = {
           pass_min_photos?: number
           pass_min_share?: number
           show_sizes?: boolean
-          size_chart?: Json
+          size_chart?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -413,6 +422,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
