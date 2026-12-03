@@ -1,5 +1,95 @@
 export const campaignMedia = [
   {
+    "title": "December \u00b7 Better Nights Brighter Days",
+    "url": "/__l5e/assets-v1/b5aaa704-bbc0-41a5-9362-94ad7dbd1e15/aion-dec26-better-nights-brighter-days.mp4",
+    "filename": "aion-dec26-better-nights-brighter-days.mp4",
+    "kind": "video"
+  },
+  {
+    "title": "December \u00b7 Gift Of Wellness",
+    "url": "/__l5e/assets-v1/b00ae1ac-9c96-4ee1-a017-bb8f7a36aeb1/aion-dec26-gift-of-wellness.mp4",
+    "filename": "aion-dec26-gift-of-wellness.mp4",
+    "kind": "video"
+  },
+  {
+    "title": "December \u00b7 New Year Better You",
+    "url": "/__l5e/assets-v1/0ed27bed-2d50-4288-a8dd-0d13f11b6f0a/aion-dec26-new-year-better-you.mp4",
+    "filename": "aion-dec26-new-year-better-you.mp4",
+    "kind": "video"
+  },
+  {
+    "title": "December \u00b7 Stronger Every Day",
+    "url": "/__l5e/assets-v1/ed264176-5072-44b9-8f67-d1ec2857ea4c/aion-dec26-stronger-every-day.mp4",
+    "filename": "aion-dec26-stronger-every-day.mp4",
+    "kind": "video"
+  },
+  {
+    "title": "December \u00b7 Your Day Your Wellness",
+    "url": "/__l5e/assets-v1/26f663be-f9ac-49ca-a4db-b6d10af5a3c8/aion-dec26-your-day-your-wellness.mp4",
+    "filename": "aion-dec26-your-day-your-wellness.mp4",
+    "kind": "video"
+  },
+  {
+    "title": "December \u00b7 Christmas Gift",
+    "url": "/__l5e/assets-v1/f41d2688-8257-4cb6-9c59-9d0bbe1b27fb/aion-dec26-christmas-gift.jpg",
+    "filename": "aion-dec26-christmas-gift.jpg",
+    "kind": "image"
+  },
+  {
+    "title": "December \u00b7 Couples Wellness",
+    "url": "/__l5e/assets-v1/fc13e9e2-de96-4519-a427-b26464e27a2f/aion-dec26-couples-wellness.jpg",
+    "filename": "aion-dec26-couples-wellness.jpg",
+    "kind": "image"
+  },
+  {
+    "title": "December \u00b7 Fitness Activity",
+    "url": "/__l5e/assets-v1/4c3d0d24-35ed-416f-aa55-342232f6c27a/aion-dec26-fitness-activity.jpg",
+    "filename": "aion-dec26-fitness-activity.jpg",
+    "kind": "image"
+  },
+  {
+    "title": "December \u00b7 Holiday Lifestyle",
+    "url": "/__l5e/assets-v1/bd8c6cb8-c8aa-42e9-a8e0-247e7ad085f0/aion-dec26-holiday-lifestyle.jpg",
+    "filename": "aion-dec26-holiday-lifestyle.jpg",
+    "kind": "image"
+  },
+  {
+    "title": "December \u00b7 New Year",
+    "url": "/__l5e/assets-v1/17a89590-6920-4969-ad0e-c44edab7f7db/aion-dec26-new-year.jpg",
+    "filename": "aion-dec26-new-year.jpg",
+    "kind": "image"
+  },
+  {
+    "title": "December \u00b7 Professional Lifestyle",
+    "url": "/__l5e/assets-v1/0c7d67c5-1348-43dd-8d9b-6a1dde1ddea1/aion-dec26-professional-lifestyle.jpg",
+    "filename": "aion-dec26-professional-lifestyle.jpg",
+    "kind": "image"
+  },
+  {
+    "title": "December \u00b7 Sleep Recovery",
+    "url": "/__l5e/assets-v1/70c58962-13a9-4845-ab17-cbb1ac422a48/aion-dec26-sleep-recovery.jpg",
+    "filename": "aion-dec26-sleep-recovery.jpg",
+    "kind": "image"
+  },
+  {
+    "title": "December \u00b7 Three Finishes",
+    "url": "/__l5e/assets-v1/0d46b241-ea84-4b28-ad34-671ddc11db04/aion-dec26-three-finishes.jpg",
+    "filename": "aion-dec26-three-finishes.jpg",
+    "kind": "image"
+  },
+  {
+    "title": "December \u00b7 Winter Wellness",
+    "url": "/__l5e/assets-v1/92d5e25c-7125-476e-ae16-17def35cccae/aion-dec26-winter-wellness.jpg",
+    "filename": "aion-dec26-winter-wellness.jpg",
+    "kind": "image"
+  },
+  {
+    "title": "December \u00b7 Women's Wellness",
+    "url": "/__l5e/assets-v1/d560baf2-6a67-4142-a9ed-5de640308acd/aion-dec26-womens-wellness.jpg",
+    "filename": "aion-dec26-womens-wellness.jpg",
+    "kind": "image"
+  },
+  {
     "title": "Blood Oxygen",
     "url": "/__l5e/assets-v1/9c169f1a-ddf6-4083-aaf2-f0db403135fa/aion-blood-oxygen-instagram.mp4",
     "filename": "aion-blood-oxygen-instagram.mp4",
