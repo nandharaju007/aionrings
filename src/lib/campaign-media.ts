@@ -7,7 +7,7 @@ export const campaignMedia = [
   },
   {
     "title": "December \u00b7 Gift Of Wellness",
-    "url": "/__l5e/assets-v1/b00ae1ac-9c96-4ee1-a017-bb8f7a36aeb1/aion-dec26-gift-of-wellness.mp4",
+    "url": "/__l5e/assets-v1/0ff66744-f3ee-48a5-80bf-ee94b0e8d3b0/aion-dec26-gift-of-wellness-v2.mp4",
     "filename": "aion-dec26-gift-of-wellness.mp4",
     "kind": "video"
   },
