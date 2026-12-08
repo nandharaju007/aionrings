@@ -650,8 +650,8 @@ function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.9 }}
           >
-            A titanium smart ring that turns sleep, recovery and stress into one clear answer
-            each morning.
+            Sculpted in aircraft-grade titanium. A discreet smart ring that turns sleep, recovery
+            and stress into one clear answer each morning.
           </motion.p>
         </div>
 
@@ -667,9 +667,12 @@ function Hero() {
             className="group relative inline-flex items-center justify-center rounded-full px-10 py-4 text-base font-medium text-white transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
             style={{ background: `linear-gradient(120deg, ${C.blue}, ${C.purple})`, boxShadow: `0 14px 40px -10px ${C.blue}66` }}
           >
-            Pre-order Now
+            Reserve Yours
           </Link>
-          <p className="mt-3 text-xs text-ink-muted md:text-sm">Free aiOn app included · No subscription required</p>
+          <p className="mt-4 max-w-xs text-center text-[10px] font-medium uppercase leading-relaxed tracking-[0.26em] text-ink-soft sm:max-w-none md:text-[11px]">
+            Founder Edition · Limited to 2,000 · Exclusively in North America
+          </p>
+          <p className="mt-2 text-xs text-ink-muted md:text-sm">Free aiOn app included · No subscription required</p>
         </motion.div>
 
         {/* Cinematic proof, one video, edge-blended, no frame */}
@@ -749,6 +752,59 @@ function Hero() {
             </a>
           ))}
         </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   Exclusive launch, Founder Edition in North America
+   ───────────────────────────────────────────── */
+function ExclusiveLaunchSection() {
+  const facts = [
+    { k: "2,000", l: "Founder Edition", d: "One limited first release, held for our first owners by reservation." },
+    { k: "North America", l: "Exclusive launch", d: "Available to reserve here first, before anywhere else in the world." },
+    { k: "Worldwide", l: "To follow", d: "More regions will open after the North American launch." },
+  ];
+  return (
+    <section id="exclusive" className={`relative overflow-hidden bg-white ${SECTION}`}>
+      <div className="container relative z-10 mx-auto px-6">
+        <FadeUp className="mx-auto max-w-3xl text-center">
+          <span className="text-[11px] font-medium uppercase tracking-[0.32em] text-primary">The first release</span>
+          <h2 className="mt-5 text-4xl font-extralight leading-[1.05] text-ink md:text-6xl">
+            Reserved for a few.
+            <span
+              className="block bg-clip-text text-transparent"
+              style={{ backgroundImage: `linear-gradient(120deg, ${C.blue}, ${C.purple})` }}
+            >
+              Exclusively in North America.
+            </span>
+          </h2>
+          <p className="mx-auto mt-6 max-w-xl text-base font-light text-ink-soft md:text-lg">
+            aiOn arrives as a single, limited Founder Edition, offered first to North America. Each ring is held by
+            reservation, with more regions to follow.
+          </p>
+        </FadeUp>
+
+        <div className="mx-auto mt-12 grid max-w-5xl divide-y divide-border border-y border-border md:mt-16 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {facts.map((f, i) => (
+            <FadeUp key={f.l} delay={0.1 + i * 0.1} className="px-6 py-8 text-center md:py-10">
+              <div className="text-3xl font-extralight tracking-tight text-ink md:text-4xl">{f.k}</div>
+              <div className="mt-3 text-[10px] font-medium uppercase tracking-[0.28em] text-primary">{f.l}</div>
+              <p className="mx-auto mt-3 max-w-[16rem] text-sm font-light leading-relaxed text-ink-soft">{f.d}</p>
+            </FadeUp>
+          ))}
+        </div>
+
+        <FadeUp delay={0.4} className="mt-10 text-center md:mt-12">
+          <Link
+            to="/preorder"
+            className="inline-flex items-center justify-center rounded-full border border-ink px-9 py-3.5 text-sm font-medium tracking-wide text-ink transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            Reserve your Founder Edition
+          </Link>
+          <p className="mt-4 text-xs text-ink-muted">No payment today · Shipping starts mid-December 2026</p>
+        </FadeUp>
       </div>
     </section>
   );
@@ -1541,8 +1597,11 @@ function FinalCTA() {
               animate={{ boxShadow: [`0 0 0 0 ${C.blue}44`, `0 0 0 20px transparent`] }}
               transition={{ duration: 2, repeat: Infinity }}
             />
-            <span className="relative">Pre-order Now</span>
+            <span className="relative">Reserve Yours</span>
           </Link>
+          <p className="mt-6 text-[10px] font-medium uppercase tracking-[0.26em] text-ink-soft md:text-[11px]">
+            Founder Edition · Exclusively in North America
+          </p>
         </FadeUp>
       </div>
     </section>
@@ -1553,6 +1612,10 @@ function FinalCTA() {
    Wellness disclaimer
    ───────────────────────────────────────────── */
 export const FAQS: { q: string; a: string }[] = [
+  {
+    q: "Where is aiOn available?",
+    a: "aiOn is launching exclusively in North America, with a Founder Edition limited to 2,000 rings held by reservation. More regions will follow after the North American launch.",
+  },
   {
     q: "What is the aiOn smart ring?",
     a: "aiOn is an AI-native smart wellness ring in aircraft-grade titanium. Worn day and night, it reads sleep, resting heart rate, heart-rate variability, SpO₂, skin temperature, stress and activity, then reduces all of it to one daily Vitality Score and one clear action in the aiOn app.",
@@ -1723,7 +1786,7 @@ export default function Index() {
     <div className="min-h-screen text-ink" style={{ background: "#F6F8FC" }}>
       <SEO
         title="aiOn Smart Ring - Sleep, Recovery & Stress Tracking Ring"
-        description="aiOn is an AI-native titanium smart ring for sleep, recovery, HRV, stress and activity tracking. Every signal becomes one daily Vitality Score and one clear action. A general wellness product."
+        description="aiOn is an AI-native titanium smart ring for sleep, recovery, HRV, stress and activity tracking. Every signal becomes one daily Vitality Score and one clear action. Founder Edition, launching exclusively in North America. A general wellness product."
         path="/"
         image="/og-image.jpg"
         jsonLd={[
@@ -1777,6 +1840,7 @@ export default function Index() {
       <main>
         {/* 1, First impression */}
         <Hero />
+        <ExclusiveLaunchSection />
         <LaunchStories />
         {/* 1.5, Lifestyle proof, early */}
         <MorningProofSection />
