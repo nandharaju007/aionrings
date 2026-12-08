@@ -11,7 +11,7 @@
 - [x] Band's confirmed features added to articles 1 and 11.
 - [x] Newsletter sign-up stored in Lovable Cloud with admin-only reads.
 - [x] Launch kit in Files: per-article SEO sheet, captions, hooks, email teaser, visual concept; 90-day calendar; internal linking; measurement plan.
-- [ ] Owner's editorial approval before publishing (brief section 12).
+- [x] Owner authorized publishing the 15 articles and updated product comparison on December 8, 2026; independent editorial review is not confirmed.
 
 # Sizing accuracy
 ## December 2026 social campaign (Files only, no site changes)
