@@ -670,7 +670,7 @@ function Hero() {
             Reserve Yours
           </Link>
           <p className="mt-4 max-w-xs text-center text-[10px] font-medium uppercase leading-relaxed tracking-[0.26em] text-ink-soft sm:max-w-none md:text-[11px]">
-            Founder Edition · Limited to 2,000 · Exclusively in North America
+            Founder Edition · Limited to 2,000 · Launching first in North America
           </p>
           <p className="mt-2 text-xs text-ink-muted md:text-sm">Free aiOn app included · No subscription required</p>
         </motion.div>
@@ -758,13 +758,13 @@ function Hero() {
 }
 
 /* ─────────────────────────────────────────────
-   Exclusive launch, Founder Edition in North America
+   Launch story, Founder Edition, North America first
    ───────────────────────────────────────────── */
 function ExclusiveLaunchSection() {
   const facts = [
     { k: "2,000", l: "Founder Edition", d: "One limited first release, held for our first owners by reservation." },
-    { k: "North America", l: "Exclusive launch", d: "Available to reserve here first, before anywhere else in the world." },
-    { k: "Worldwide", l: "To follow", d: "More regions will open after the North American launch." },
+    { k: "North America", l: "First to receive", d: "An American brand. Our first rings are fulfilled here, before anywhere else." },
+    { k: "Worldwide", l: "Reservations open", d: "Reserve from any country. International fulfillment follows the North American launch." },
   ];
   return (
     <section id="exclusive" className={`relative overflow-hidden bg-white ${SECTION}`}>
@@ -777,12 +777,12 @@ function ExclusiveLaunchSection() {
               className="block bg-clip-text text-transparent"
               style={{ backgroundImage: `linear-gradient(120deg, ${C.blue}, ${C.purple})` }}
             >
-              Exclusively in North America.
+              First in North America.
             </span>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-base font-light text-ink-soft md:text-lg">
-            aiOn arrives as a single, limited Founder Edition, offered first to North America. Each ring is held by
-            reservation, with more regions to follow.
+            aiOn is a premium American wellness technology brand. Our limited Founder Edition is fulfilled first in
+            North America, while reservations are welcome from anywhere in the world.
           </p>
         </FadeUp>
 
@@ -1600,7 +1600,7 @@ function FinalCTA() {
             <span className="relative">Reserve Yours</span>
           </Link>
           <p className="mt-6 text-[10px] font-medium uppercase tracking-[0.26em] text-ink-soft md:text-[11px]">
-            Founder Edition · Exclusively in North America
+            Founder Edition · Launching first in North America
           </p>
         </FadeUp>
       </div>
@@ -1614,7 +1614,7 @@ function FinalCTA() {
 export const FAQS: { q: string; a: string }[] = [
   {
     q: "Where is aiOn available?",
-    a: "aiOn is launching exclusively in North America, with a Founder Edition limited to 2,000 rings held by reservation. More regions will follow after the North American launch.",
+    a: "aiOn is an American brand launching first in North America, with a Founder Edition limited to 2,000 rings held by reservation. You can reserve from any country. Initial availability and fulfillment focus on North America, and reservations from other countries are fulfilled as each region opens.",
   },
   {
     q: "What is the aiOn smart ring?",
@@ -1786,7 +1786,7 @@ export default function Index() {
     <div className="min-h-screen text-ink" style={{ background: "#F6F8FC" }}>
       <SEO
         title="aiOn Smart Ring - Sleep, Recovery & Stress Tracking Ring"
-        description="aiOn is an AI-native titanium smart ring for sleep, recovery, HRV, stress and activity tracking. Every signal becomes one daily Vitality Score and one clear action. Founder Edition, launching exclusively in North America. A general wellness product."
+        description="aiOn is an AI-native titanium smart ring for sleep, recovery, HRV, stress and activity tracking. Every signal becomes one daily Vitality Score and one clear action. Founder Edition, launching first in North America with reservations open worldwide. A general wellness product."
         path="/"
         image="/og-image.jpg"
         jsonLd={[
