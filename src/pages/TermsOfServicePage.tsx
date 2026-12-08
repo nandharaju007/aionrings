@@ -88,17 +88,7 @@ const TermsOfServicePage = () => {
               </section>
 
               <section>
-                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">7. Subscription Services</h2>
-                <p>
-                  Certain features may require a paid subscription. Subscriptions automatically renew
-                  until cancelled. You may cancel at any time through your account settings; cancellation
-                  takes effect at the end of the current billing period. No partial refunds are issued
-                  for unused subscription time except where required by law.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">8. Intellectual Property</h2>
+                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">7. Intellectual Property</h2>
                 <p>
                   All content, software, designs, trademarks, logos, and materials on the Services are
                   owned by Mazo Solutions Inc. or its licensors and are protected by copyright, trademark,
@@ -109,7 +99,7 @@ const TermsOfServicePage = () => {
               </section>
 
               <section>
-                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">9. Acceptable Use</h2>
+                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">8. Acceptable Use</h2>
                 <p>You agree not to:</p>
                 <ul className="list-disc list-inside space-y-1 ml-4">
                   <li>Reverse engineer, decompile, or disassemble the device, firmware, or software</li>
@@ -121,7 +111,7 @@ const TermsOfServicePage = () => {
               </section>
 
               <section>
-                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">10. User Content & Data License</h2>
+                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">9. User Content & Data License</h2>
                 <p>
                   You retain ownership of your health data. By using the Services, you grant Mazo a
                   limited license to process your data solely to operate, improve, and personalize the
@@ -131,7 +121,7 @@ const TermsOfServicePage = () => {
               </section>
 
               <section>
-                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">11. Disclaimers</h2>
+                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">10. Disclaimers</h2>
                 <p>
                   THE SERVICES ARE PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND,
                   EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
@@ -140,7 +130,7 @@ const TermsOfServicePage = () => {
               </section>
 
               <section>
-                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">12. Limitation of Liability</h2>
+                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">11. Limitation of Liability</h2>
                 <p>
                   TO THE MAXIMUM EXTENT PERMITTED BY LAW, MAZO SOLUTIONS INC. SHALL NOT BE LIABLE FOR ANY
                   INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF
@@ -150,7 +140,7 @@ const TermsOfServicePage = () => {
               </section>
 
               <section>
-                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">13. Indemnification</h2>
+                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">12. Indemnification</h2>
                 <p>
                   You agree to indemnify and hold harmless Mazo Solutions Inc., its officers, directors,
                   employees, and affiliates from any claims arising out of your violation of these Terms
@@ -159,7 +149,7 @@ const TermsOfServicePage = () => {
               </section>
 
               <section>
-                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">14. Governing Law & Dispute Resolution</h2>
+                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">13. Governing Law & Dispute Resolution</h2>
                 <p>
                   These Terms are governed by the laws of the State of Delaware, USA, without regard to
                   conflict-of-laws principles. Any disputes shall be resolved through binding arbitration
@@ -169,7 +159,7 @@ const TermsOfServicePage = () => {
               </section>
 
               <section>
-                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">15. Changes to These Terms</h2>
+                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">14. Changes to These Terms</h2>
                 <p>
                   We may update these Terms from time to time. Material changes will be communicated via
                   email or in-app notification at least 30 days before they take effect. Continued use of
@@ -178,7 +168,7 @@ const TermsOfServicePage = () => {
               </section>
 
               <section>
-                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">16. Contact</h2>
+                <h2 className="text-xl font-light text-ink mb-4 border-b border-border/50 pb-2">15. Contact</h2>
                 <p>
                   Mazo Solutions Inc.<br />
                   Legal Department<br />

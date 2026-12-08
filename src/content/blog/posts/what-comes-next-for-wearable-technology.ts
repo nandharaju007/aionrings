@@ -39,7 +39,7 @@ For years the industry competed on the number of metrics. More was assumed to be
 
 The next phase reverses that. The scarce resource is no longer data. It is attention. The products that last will be those that take a thousand readings and return one sentence a person can act on.
 
-This is where artificial intelligence is useful in a practical, unglamorous sense. Not as a chatbot with opinions about your health, but as the layer that learns your personal baseline and notices when you depart from it. We set out the argument in [the future of wellness is personal](/blog/future-of-wellness-is-personal). It is also the principle behind aiOn, where what the ring and band track is shown as a few plain trends.
+This is where artificial intelligence is useful in a practical, unglamorous sense. Not as a chatbot with opinions about your health, but as the layer that learns your personal baseline and notices when you depart from it. We set out the argument in [the future of wellness is personal](/blog/future-of-wellness-is-personal). It is also the principle behind aiOn, where what the Ring tracks is shown as a few plain trends.
 
 ## Context, not just signals
 

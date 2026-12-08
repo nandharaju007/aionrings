@@ -1,23 +1,13 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
-  Activity, AudioWaveform, BatteryMedium, CalendarHeart, Droplet, Droplets, Footprints, Gauge, Heart, Moon,
-  ShoppingBag, Smartphone, Sparkles, Thermometer, TrendingUp, Utensils, type LucideIcon,
+  Activity, AudioWaveform, BatteryMedium, CalendarHeart, Droplet, Droplets, Footprints, Heart, Moon,
+  ShoppingBag, Smartphone, Thermometer, TrendingUp, Utensils, type LucideIcon,
 } from "lucide-react";
 
 export const NOT_MEDICAL_LINE = "aiOn is not a medical device. For wellness and informational use only.";
 
 type Feature = { icon: LucideIcon; label: string; note?: string; badge?: string };
-
-const BAND: Feature[] = [
-  { icon: Heart, label: "Heart rate" },
-  { icon: Droplets, label: "Blood oxygen" },
-  { icon: Moon, label: "Sleep" },
-  { icon: Thermometer, label: "Skin temperature" },
-  { icon: Footprints, label: "Steps" },
-  { icon: Activity, label: "ECG on demand", note: "Rhythm Check, taken whenever you choose" },
-  { icon: Gauge, label: "Blood pressure trends", note: "Estimates; requires calibration with a cuff reading" },
-];
 
 const RING: Feature[] = [
   { icon: Heart, label: "Heart rate" },
@@ -49,7 +39,6 @@ const APP: { icon: LucideIcon; label: string }[] = [
   { icon: Utensils, label: "Nutrition logging" },
   { icon: CalendarHeart, label: "Women's health and cycle insights" },
   { icon: TrendingUp, label: "Sleep, activity and recovery trends" },
-  { icon: Sparkles, label: "Premium: $3.99/month for extra insights" },
 ];
 
 function DeviceCard({ name, features }: { name: string; features: Feature[] }) {
@@ -84,19 +73,18 @@ export function AionTracks({ className = "" }: { className?: string }) {
     <section id="tracks" aria-labelledby="tracks-heading" className={`relative bg-white ${className}`}>
       <div className="container mx-auto max-w-5xl px-6">
         <div className="text-center">
-          <p className="text-xs uppercase tracking-[0.3em] text-ink-soft">Band and Ring</p>
+          <p className="text-xs uppercase tracking-[0.3em] text-ink-soft">aiOn Ring</p>
           <h2 id="tracks-heading" className="mt-4 text-4xl font-extralight leading-[1.05] text-ink md:text-6xl">
             What your aiOn tracks
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-6 md:mt-14 md:grid-cols-2">
-          <DeviceCard name="aiOn Band" features={BAND} />
+        <div className="mx-auto mt-10 max-w-2xl md:mt-14">
           <DeviceCard name="aiOn Ring" features={RING} />
         </div>
 
         <div className="mt-6 rounded-3xl border border-border bg-canvas p-7 md:p-9">
-          <h3 className="text-sm font-medium uppercase tracking-[0.2em] text-ink">Both devices</h3>
+          <h3 className="text-sm font-medium uppercase tracking-[0.2em] text-ink">Ring essentials</h3>
           <dl className="mt-5 grid gap-x-10 gap-y-5 sm:grid-cols-2">
             {SHARED.map(({ icon: Icon, label, value }) => (
               <div key={label} className="flex items-start gap-4">
@@ -114,7 +102,7 @@ export function AionTracks({ className = "" }: { className?: string }) {
 
         <div className="mt-14 md:mt-20">
           <h2 className="text-center text-3xl font-extralight text-ink md:text-5xl">In the aiOn app</h2>
-          <ul className="mx-auto mt-8 grid max-w-3xl gap-4 sm:grid-cols-2">
+          <ul className="mx-auto mt-8 grid max-w-3xl gap-4 sm:grid-cols-3">
             {APP.map(({ icon: Icon, label }) => (
               <li key={label} className="flex items-center gap-4 rounded-2xl border border-border bg-white px-5 py-4">
                 <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />

@@ -61,11 +61,9 @@ A ring with no screen is only as useful as the software that interprets it. Some
 
 Neither approach is wrong, but be honest about which you will use. If you enjoy digging into graphs, look for depth. If you want to glance, understand and move on, look for clarity. aiOn is built for the second kind of person: the [app](/app) shows sleep, activity and recovery as plain trends, with the detail available underneath for the days you are curious.
 
-## 7. What does it cost to own?
+## 7. How does it protect your data?
 
-The price of the ring is only part of it. Check whether the features you care about require an ongoing membership, and what you keep if you stop paying. Read the terms before you buy, not after. The aiOn app is free on iPhone and Android, with an optional Premium tier at $3.99 a month for extra insights.
-
-While you are there, read the privacy policy. Few kinds of information are more personal than how you sleep and how your heart behaves. You should know where that data goes and who can see it.
+The aiOn app is free on iPhone and Android. Read the privacy policy before choosing any wearable. Few kinds of information are more personal than how you sleep and how your heart behaves. You should know where that data goes and who can see it.
 
 ## The test that matters
 

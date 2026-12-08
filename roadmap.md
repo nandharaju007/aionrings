@@ -1,3 +1,7 @@
+# Ring-only website update
+- [x] Remove aiOn Band product references and subscription mentions from public pages; preserve Ring features, styling and administration data.
+- [x] Verify the homepage at desktop, 677px and phone widths plus affected public pages; all five article tests passed.
+
 # Band and Ring feature copy (owner's list, Dec 8, 2026)
 - [x] "What your aiOn tracks" comparison (Band | Ring, stacked cards on phones), shared specs row, "In the aiOn app" list, three FAQs, not-a-medical-device line near the section and in the footer.
 - [x] Correct conflicting specs already on the site (battery 4 to 14 days, "water resistant" only) and the 15 articles (HRV coming soon on the Ring, battery, water, banned words).

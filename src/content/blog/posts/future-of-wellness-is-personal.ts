@@ -41,7 +41,7 @@ The problem with personal data is volume. Nobody is going to study a thousand da
 
 That is a pattern-finding job, and it is the kind software does well. Last night's short sleep, combined with a hard session two days ago and a heart rate variability drifting below your usual range, adds up to a simple message: ease off today. You could reach that conclusion yourself with a spreadsheet and an hour. The value is in not needing to.
 
-At aiOn, this is the whole idea. The [aiOn app](/app) turns what the ring and band track into plain trends for sleep, activity and recovery. We think of the intelligence as a translator rather than an oracle.
+At aiOn, this is the whole idea. The [aiOn app](/app) turns what the Ring tracks into plain trends for sleep, activity and recovery. We think of the intelligence as a translator rather than an oracle.
 
 ## What good personalization looks like
 

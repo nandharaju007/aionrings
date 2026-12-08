@@ -49,7 +49,7 @@ const TOPICS: { id: string; h: string; body: string[] }[] = [
     h: "How to choose a smart wellness ring",
     body: [
       "Comfort and fit come first, a ring is only useful if it's worn every night, so check sizing before ordering and pick a finish you'll wear daily.",
-      "Then look at what happens to the data. Most rings measure similar signals; the difference is whether the app turns them into something you can act on, how long the battery lasts, whether a subscription is required, and how your data is stored and protected.",
+      "Then look at what happens to the data. Most rings measure similar signals; the difference is whether the app turns them into something you can act on, how long the battery lasts, how your data is stored and protected.",
       "aiOn is built around that last part: an AI-native app that reduces the day to one Vitality Score and one action, aircraft-grade titanium in three finishes, and a privacy-first data model. It is a general wellness product, not a medical device, and it does not diagnose, treat or prevent any condition.",
     ],
   },
@@ -65,7 +65,7 @@ const FAQS: { q: string; a: string }[] = [
     a: "Many people find a ring easier to wear overnight because it is lighter, has no screen and does not press against the wrist. Both form factors read similar physiological signals; the ring's advantage is that it is comfortable enough to be worn consistently.",
   },
   {
-    q: "Does the aiOn ring require a subscription?",
+    q: "Is the aiOn app included with the ring?",
     a: "The aiOn app is included with the ring. Pre-order details are listed on the pre-order page.",
   },
   {

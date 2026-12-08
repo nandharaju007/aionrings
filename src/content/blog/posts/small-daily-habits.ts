@@ -4,7 +4,7 @@ import image from "@/assets/poster-life-early.jpg";
 export const post: BlogPost = {
   slug: "small-daily-habits",
   title: "Small Daily Habits That Can Make a Meaningful Difference",
-  dek: "Nothing here requires a new identity, a subscription or a 5 a.m. alarm.",
+  dek: "Nothing here requires a new identity or a 5 a.m. alarm.",
   category: "Everyday Wellness",
   format: "Feature",
   publishedAt: "2026-12-08",

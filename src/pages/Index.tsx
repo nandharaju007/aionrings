@@ -626,7 +626,7 @@ function Hero() {
             Founder Edition · Launching first in North America
             <span className="block">Global pre-orders welcome</span>
           </p>
-          <p className="mt-2 text-xs text-ink-muted md:text-sm">Free aiOn app included. No subscription required.</p>
+          <p className="mt-2 text-xs text-ink-muted md:text-sm">Free aiOn app included.</p>
 
           {/* Three finishes */}
           <div className="mt-7 flex items-center gap-7 sm:gap-9">
@@ -1525,7 +1525,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What does the aiOn ring track?",
-    a: "The aiOn Ring tracks heart rate, blood oxygen, sleep, skin temperature and steps, with ECG on demand (Rhythm Check), cycle tracking and women's health insights. HRV is coming soon. The aiOn Band tracks heart rate, blood oxygen, sleep, skin temperature and steps, with ECG on demand (Rhythm Check) and blood pressure trends, which are estimates and require calibration with a cuff reading.",
+    a: "The aiOn Ring tracks heart rate, blood oxygen, sleep, skin temperature and steps, with ECG on demand (Rhythm Check), cycle tracking and women's health insights. HRV is coming soon.",
   },
   {
     q: "Is a smart ring better than a smartwatch for sleep and recovery?",
@@ -1540,11 +1540,11 @@ export const FAQS: { q: string; a: string }[] = [
     a: "About 4 to 14 days, depending on how you use it and your settings.",
   },
   {
-    q: "Is ECG or blood pressure a medical test?",
-    a: "No. These are wellness features for your own awareness. They are not a medical diagnosis. Talk to a healthcare professional about any health concerns.",
+    q: "Is Rhythm Check a medical test?",
+    a: "No. Rhythm Check is a wellness feature for your own awareness. They are not a medical diagnosis. Talk to a healthcare professional about any health concerns.",
   },
   {
-    q: "Does the aiOn ring require a subscription?",
+    q: "Is the aiOn app included with the ring?",
     a: "The aiOn app is included with the ring. Reservation details are listed on the pre-order page.",
   },
   {

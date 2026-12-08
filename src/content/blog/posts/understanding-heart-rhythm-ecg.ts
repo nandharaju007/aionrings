@@ -55,7 +55,7 @@ That is the spirit in which to use it: as a way of noticing, and of bringing bet
 
 ## How aiOn approaches it
 
-Both the [aiOn Ring](/ring) and the aiOn Band offer ECG on demand, called Rhythm Check. You take it whenever you choose, sitting quietly, and the app shows you the recording.
+The [aiOn Ring](/ring) offers ECG on demand, called Rhythm Check. You take it whenever you choose, sitting quietly, and the app shows you the recording.
 
 We want to be very clear about what this is. aiOn is a general wellness product, not a medical device. Rhythm Check is a wellness feature for your own awareness. It is not a medical diagnosis, and a reading that looks ordinary is not an all-clear. It sits alongside the background signals aiOn already tracks, such as heart rate, blood oxygen and sleep, as one more way to be familiar with your own body.
 
@@ -72,7 +72,7 @@ Used with that understanding, a rhythm check is a small, interesting window onto
     { label: "National Heart, Lung, and Blood Institute: What Is an Arrhythmia?", url: "https://www.nhlbi.nih.gov/health/arrhythmias" },
     { label: "MedlinePlus: Holter monitor (24h)", url: "https://medlineplus.gov/ency/article/003877.htm" },
   ],
-  cta: { heading: "Get to know your normal", text: "The aiOn Ring and Band both include Rhythm Check, alongside heart rate, blood oxygen and sleep.", label: "Meet aiOn", to: "/blog/meet-aion" },
+  cta: { heading: "Get to know your normal", text: "The aiOn Ring includes Rhythm Check, alongside heart rate, blood oxygen and sleep.", label: "Meet aiOn", to: "/blog/meet-aion" },
   related: ["hrv-explained", "meet-aion", "future-of-wellness-is-personal"],
   marketing: {
     caption: "Heart rate tells you how fast. Heart rhythm tells you how evenly. They are not the same thing, and an ECG is how you see the difference. A careful guide to what a wearable reading can and cannot tell you.",

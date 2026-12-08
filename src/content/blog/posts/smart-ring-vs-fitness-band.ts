@@ -43,15 +43,13 @@ The same is true of some jobs. Mechanics, chefs, nurses, builders and anyone who
 
 A band avoids all of this. It leaves your hands entirely free. It also suits people whose fingers swell noticeably with heat, exercise or travel, since a strap adjusts and a ring does not.
 
-The aiOn Band is made for that person. It sits on the wrist on a soft woven strap, has a single button on its side, and charges from a magnetic connector that snaps into place. It also offers blood pressure trends, which are estimates and need calibrating with a cuff reading.
-
 ## What they share
 
 It is easy to overstate the differences. In daily use the two are doing the same work: following your body's background signals and reporting on sleep, recovery and strain.
 
-Neither demands your attention during the day. Neither has a screen, and both run about 4 to 14 days on a charge, depending on use and settings. Both aiOn devices offer ECG on demand, called Rhythm Check, a short reading you take whenever you choose, which we explain in [understanding your heart rhythm](/blog/understanding-heart-rhythm-ecg). And both feed the same free app, which shows your sleep, activity and recovery as plain trends.
+The aiOn Ring has no screen and offers 4 to 14 days of battery life (typical use, varies by settings). It offers ECG on demand, called Rhythm Check, a reading you take whenever you choose, which we explain in [understanding your heart rhythm](/blog/understanding-heart-rhythm-ecg). The free aiOn app shows your sleep, activity and recovery as plain trends. Fitness-band features vary by model, so check the manufacturer's details when comparing.
 
-Both, too, are general wellness products rather than medical devices. They show patterns, for wellness and informational use only.
+aiOn is not a medical device. For wellness and informational use only.
 
 ## Five questions to settle it
 
@@ -77,6 +75,6 @@ Either way, pick the one that suits your hands, and then stop thinking about it.
     caption: "Finger or wrist? It sounds like a small decision. It turns out to depend less on features and more on what your hands do all day. Five honest questions to help you choose.",
     emailTeaser: "The answer to ring or band is in your hands. Literally. Five questions that settle it.",
     hooks: ["The best wearable is the one you forget you are wearing.", "If you grip a barbell, a steering wheel or a scalpel, read this first.", "Ring or band: it is your hands that decide."],
-    visual: "Two hands side by side on a pale surface: one with the titanium ring, one with the woven band on the wrist; simple, symmetrical, studio light.",
+    visual: "Two hands side by side on a pale surface: one with the titanium ring, one with no wearable; simple, symmetrical, studio light.",
   },
 };
