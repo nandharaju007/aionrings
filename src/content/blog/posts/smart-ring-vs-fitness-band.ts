@@ -31,7 +31,7 @@ It also tends to stay put. A band can slide up and down the wrist with movement,
 
 And for many people a ring is simply more comfortable to sleep in. If you have ever taken a watch off at 2 a.m. without quite waking up, you know the problem.
 
-The [aiOn Ring](/ring) leans into these strengths: Grade 5 titanium, about four grams, up to seven days between charges, and water resistant to 100 meters.
+The [aiOn Ring](/ring) leans into these strengths: Grade 5 titanium, about four grams, and water resistant. It also offers cycle tracking and women's health insights.
 
 ## The case for the wrist
 
@@ -43,15 +43,15 @@ The same is true of some jobs. Mechanics, chefs, nurses, builders and anyone who
 
 A band avoids all of this. It leaves your hands entirely free. It also suits people whose fingers swell noticeably with heat, exercise or travel, since a strap adjusts and a ring does not.
 
-The aiOn Band is made for that person. It sits on the wrist on a soft woven strap, has a single button on its side, and charges from a magnetic connector that snaps into place.
+The aiOn Band is made for that person. It sits on the wrist on a soft woven strap, has a single button on its side, and charges from a magnetic connector that snaps into place. It also offers blood pressure trends, which are estimates and need calibrating with a cuff reading.
 
 ## What they share
 
 It is easy to overstate the differences. In daily use the two are doing the same work: following your body's background signals and reporting on sleep, recovery and strain.
 
-Neither demands your attention during the day. Both aiOn devices offer an ECG rhythm check, a short reading you take deliberately while sitting still, which we explain in [understanding your heart rhythm](/blog/understanding-heart-rhythm-ecg). And both feed the same app, which reduces everything to one Vitality Score and one suggestion each morning.
+Neither demands your attention during the day. Neither has a screen, and both run about 4 to 14 days on a charge, depending on use and settings. Both aiOn devices offer ECG on demand, called Rhythm Check, a short reading you take whenever you choose, which we explain in [understanding your heart rhythm](/blog/understanding-heart-rhythm-ecg). And both feed the same free app, which shows your sleep, activity and recovery as plain trends.
 
-Both, too, are general wellness products rather than medical devices. They show patterns. They do not diagnose.
+Both, too, are general wellness products rather than medical devices. They show patterns, for wellness and informational use only.
 
 ## Five questions to settle it
 

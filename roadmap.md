@@ -1,10 +1,16 @@
+# Band and Ring feature copy (owner's list, Dec 8, 2026)
+- [x] "What your aiOn tracks" comparison (Band | Ring, stacked cards on phones), shared specs row, "In the aiOn app" list, three FAQs, not-a-medical-device line near the section and in the footer.
+- [x] Correct conflicting specs already on the site (battery 4 to 14 days, "water resistant" only) and the 15 articles (HRV coming soon on the Ring, battery, water, banned words).
+- [x] Report exactly which sections and files changed.
+- [ ] Waiting on the owner: water rating (site shows "Water resistant" only). Owner chose to leave older HRV, stress and Vitality Score sections for now.
+
 # Blog & Insights (brief of Dec 8, 2026)
 - [x] Magazine-style /blog landing and article pages: categories, featured, reading time, team byline (aiOn Editorial Team, confirmed), related, sharing, structured data, sitemap, nav links.
 - [x] Write the 12 articles that rely only on facts already on the site (2,3,4,5,6,8,9,10,12,13,14,15); verify every external reference.
 - [x] Articles 1, 7 and 11 written with the known Band facts only.
-- [ ] Add the Band's confirmed features to articles 1 and 11 (waiting on the owner's list).
+- [x] Band's confirmed features added to articles 1 and 11.
 - [x] Newsletter sign-up stored in Lovable Cloud with admin-only reads.
-- [ ] Launch kit in Files: per-article SEO sheet, captions, hooks, email teaser, visual concept; 90-day calendar; internal linking; measurement plan.
+- [x] Launch kit in Files: per-article SEO sheet, captions, hooks, email teaser, visual concept; 90-day calendar; internal linking; measurement plan.
 - [ ] Owner's editorial approval before publishing (brief section 12).
 
 # Sizing accuracy

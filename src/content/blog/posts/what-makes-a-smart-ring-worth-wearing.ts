@@ -41,17 +41,17 @@ The [aiOn Ring](/ring) is machined from Grade 5 titanium, the alloy widely used 
 
 Every hour on a charger is an hour of missing data, and the habit of taking a device off is the first step toward leaving it off.
 
-Longer is better, within reason. A ring that manages most of a week lets you charge it during a shower or at your desk without thinking, and never at night, when the readings matter most. aiOn runs for up to seven days and tops up in a wireless charging case.
+Longer is better, within reason. A ring that manages most of a week lets you charge it during a shower or at your desk without thinking, and never at night, when the readings matter most. aiOn runs for about 4 to 14 days, depending on use and settings, and tops up in a wireless charging case.
 
 ## 4. Can it stay on in water?
 
-Hand washing, showers, swimming, washing up. If a ring has to come off for any of these, it will be forgotten on the edge of a sink within the month. Check the water resistance rating and what the maker says it covers. aiOn is rated to 100 meters.
+Hand washing, showers, swimming, washing up. If a ring has to come off for any of these, it will be forgotten on the edge of a sink within the month. Check the water resistance rating and what the maker says it covers. aiOn is water resistant.
 
 ## 5. What does it actually measure, and how honestly?
 
 Most rings use the same broad family of sensors: optical ones for pulse and blood oxygen, a temperature sensor, and an accelerometer for movement. From these come sleep, resting heart rate, heart rate variability, stress and activity. Some add an ECG reading.
 
-The more useful question is how the maker talks about those measurements. Be wary of any consumer wearable that implies clinical precision or promises to detect disease. These are wellness tools. They estimate, and their value is in showing trends in your own data over time. A brand that says so plainly is one that will probably be straight with you about other things too.
+The more useful question is how the maker talks about those measurements. Be wary of any consumer wearable that implies hospital-level precision or promises to find disease. These are wellness tools. They estimate, and their value is in showing trends in your own data over time. A brand that says so plainly is one that will probably be straight with you about other things too.
 
 ## 6. Is the app any good?
 
@@ -59,11 +59,11 @@ This is where most of the experience lives, and where the largest differences ar
 
 A ring with no screen is only as useful as the software that interprets it. Some apps hand you a wall of charts and leave the conclusions to you. Others do the thinking and present a recommendation.
 
-Neither approach is wrong, but be honest about which you will use. If you enjoy digging into graphs, look for depth. If you want to glance, understand and move on, look for clarity. aiOn is built for the second kind of person: the [app](/app) reduces everything to one Vitality Score and one suggested action each morning, with the detail available underneath for the days you are curious.
+Neither approach is wrong, but be honest about which you will use. If you enjoy digging into graphs, look for depth. If you want to glance, understand and move on, look for clarity. aiOn is built for the second kind of person: the [app](/app) shows sleep, activity and recovery as plain trends, with the detail available underneath for the days you are curious.
 
 ## 7. What does it cost to own?
 
-The price of the ring is only part of it. Check whether the features you care about require an ongoing membership, and what you keep if you stop paying. Read the terms before you buy, not after. The aiOn app is included with the ring.
+The price of the ring is only part of it. Check whether the features you care about require an ongoing membership, and what you keep if you stop paying. Read the terms before you buy, not after. The aiOn app is free on iPhone and Android, with an optional Premium tier at $3.99 a month for extra insights.
 
 While you are there, read the privacy policy. Few kinds of information are more personal than how you sleep and how your heart behaves. You should know where that data goes and who can see it.
 
@@ -75,7 +75,7 @@ A ring that fits, lasts, survives water, looks good on your hand and tells you s
 
 If you are still deciding whether a ring is the right form at all, [ring or smartwatch](/blog/smart-ring-vs-smartwatch) and [ring or band](/blog/smart-ring-vs-fitness-band) compare the alternatives. And if you would like to see how aiOn answers each of the questions above, the full details are on [the ring page](/ring).`,
   sources: [],
-  cta: { heading: "See how aiOn answers them", text: "Grade 5 titanium, seven-day battery, 100 m water resistance, and an app that keeps it simple.", label: "Explore the ring", to: "/ring" },
+  cta: { heading: "See how aiOn answers them", text: "Grade 5 titanium, no screen, water resistant, and a free app that keeps it simple.", label: "Explore the ring", to: "/ring" },
   related: ["smart-ring-sizing-guide", "smart-ring-vs-smartwatch", "smart-rings-for-women"],
   marketing: {
     caption: "Every smart ring can count heartbeats. That is not what decides whether you are still wearing it in six months. Seven questions to ask before you buy any ring, including ours.",

@@ -62,20 +62,20 @@ Read it together with how you feel. If the number is low and you feel fine, go a
 
 And do not chase it. People who try to maximize HRV directly tend to end up anxious, which rather defeats the purpose. The habits that support it are the unglamorous ones: regular sleep, regular movement, less alcohol, some time each day that is not hurried. Slow, relaxed breathing can help in the moment, too.
 
-It is also worth saying what HRV is not. It is not a diagnostic test, and a wearable reading cannot tell you whether your heart is healthy. If you ever have symptoms that worry you, such as chest pain, fainting or a racing heart at rest, see a doctor rather than a graph.
+It is also worth saying what HRV is not. It is not a medical test, and a wearable reading cannot tell you whether your heart is healthy. If you ever have symptoms that worry you, such as chest pain, fainting or a racing heart at rest, see a doctor rather than a graph.
 
 ## Where aiOn comes in
 
-Overnight is the best time to measure HRV, because you are still and the signal is clean. The [aiOn Ring](/ring) reads it while you sleep and compares it against your own history rather than a population average.
+Overnight is the best time to measure HRV, because you are still and the signal is clean. HRV is coming soon to the [aiOn Ring](/ring).
 
-You can see the number if you want it. But it is mostly used behind the scenes, as one of the inputs to your morning Vitality Score and the day's suggestion. That is deliberate. HRV is a wonderful signal and a poor headline, and most of us are better served by "take it easier today" than by "47 milliseconds."
+In the meantime, the ring already tracks the signals HRV is usually read alongside: heart rate, blood oxygen, skin temperature and sleep, shown in the app as trends against your own history. We think that is the right order of priorities. HRV is a wonderful signal and a poor headline, and most of us are better served by a clear trend than by "47 milliseconds."
 
 For more on what the night reveals, read [what your body does while you sleep](/blog/what-your-body-does-while-you-sleep). And if your interest is in training, [why recovery matters](/blog/why-recovery-matters) picks up where this leaves off.`,
   sources: [
     { label: "Cleveland Clinic: Heart Rate Variability (HRV)", url: "https://my.clevelandclinic.org/health/symptoms/21773-heart-rate-variability-hrv" },
     { label: "National Heart, Lung, and Blood Institute: How the Heart Beats", url: "https://www.nhlbi.nih.gov/health/heart/heart-beats" },
   ],
-  cta: { heading: "Your baseline, not anyone else's", text: "aiOn compares each night with your own recent history and gives you one suggestion for the day.", label: "See how the app works", to: "/app" },
+  cta: { heading: "Your baseline, not anyone else's", text: "aiOn sets each night against your own recent history, not a population average.", label: "See how the app works", to: "/app" },
   related: ["what-your-body-does-while-you-sleep", "why-recovery-matters", "understanding-heart-rhythm-ecg"],
   marketing: {
     caption: "Your friend's HRV is 85. Yours is 42. That does not mean what you think it means. Heart rate variability is personal, and the only comparison that counts is you against you.",

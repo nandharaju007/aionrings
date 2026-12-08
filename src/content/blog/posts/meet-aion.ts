@@ -13,7 +13,7 @@ export const post: BlogPost = {
   featured: true,
   seo: {
     title: "Meet aiOn: The AI Wellness Ring and Band",
-    description: "aiOn is an American wellness technology brand. Meet the aiOn Ring and aiOn Band, and the idea behind them: fewer numbers, one clear answer each morning.",
+    description: "aiOn is an American wellness technology brand. Meet the aiOn Ring and aiOn Band, and the idea behind them: fewer numbers, clearer trends.",
     primary: "aiOn Ring",
     secondary: ["aiOn Band", "AI wellness wearable", "premium smart ring"],
     longTail: ["what is the aiOn ring", "AI smart ring with daily score", "titanium smart ring with app included"],
@@ -26,29 +26,31 @@ The trouble is that a dashboard is not an answer. You still have to work out wha
 
 aiOn started from that small, slightly embarrassing observation. People do not want more data about their bodies. They want to understand them.
 
-## One answer, not forty
+## Trends, not dashboards
 
-Everything aiOn measures is in service of a single morning moment. The aiOn Ring reads the signals your body gives off while you live and sleep: heart rate, heart rate variability, blood oxygen, skin temperature, movement. The app then does the part that used to be your job. It weighs those signals against your own recent history and gives you one Vitality Score and one suggestion for the day.
+Everything aiOn tracks is in service of a single morning moment. The device follows the signals your body gives off while you live and sleep: heart rate, blood oxygen, skin temperature, steps and sleep. The free aiOn app then does the part that used to be your job. It sets those readings against your own recent history and shows you plain trends for sleep, activity and recovery.
 
-Some mornings the suggestion is to push. Some mornings it is to take the evening easy and get to bed on time. The point is that it is specific to you, it is short, and you can act on it before the coffee is finished.
+Some mornings the picture says you are ready to push. Some mornings it says an easy evening and an early night would serve you better. The point is that it is specific to you, it is short, and you can take it in before the coffee is finished.
 
-If you want the detail, it is all there underneath: sleep stages, recovery, stress, trends over weeks. We simply do not believe it should be the first thing you see.
+If you want the detail, it is all there underneath, week by week. We simply do not believe it should be the first thing you see.
 
 ## Two ways to wear it
 
 There are people who love a watch and people who cannot sleep in one. So aiOn comes in two forms.
 
-The **aiOn Ring** is the quiet one. It is machined from Grade 5 titanium, weighs about four grams, and is built to stay on: through the shower, the pool, and the night, for up to seven days between charges. It comes in Midnight, Silver and Rose Gold, and from across a table it reads as jewelry rather than equipment. You can see the full details on [the ring page](/ring).
+The **aiOn Ring** is the quiet one. It is machined from Grade 5 titanium, weighs about four grams, is water resistant, and is built to stay on through the night. It adds cycle tracking and women's health insights, and HRV is coming soon. It comes in Midnight, Silver and Rose Gold, and from across a table it reads as jewelry rather than equipment. You can see the full details on [the ring page](/ring).
 
-The **aiOn Band** sits on the wrist on a woven strap, with a single button on its side and a magnetic charger that snaps on when it needs power. It suits people who prefer something on the wrist, or who work with their hands and would rather keep their fingers bare.
+The **aiOn Band** sits on the wrist on a woven strap, with a single button on its side and a magnetic charger that snaps on when it needs power. It suits people who prefer something on the wrist, or who work with their hands and would rather keep their fingers bare. The Band also offers blood pressure trends, which are estimates and need calibrating with a cuff reading.
 
-Both offer an ECG rhythm check, a short reading you take on purpose, sitting still, when you are curious about your heart's rhythm. We wrote a separate piece on [what an ECG reading can and cannot tell you](/blog/understanding-heart-rhythm-ecg), because that distinction matters.
+Neither has a screen. Your numbers live in the app, on iPhone and Android, which keeps both devices light. Battery life is about 4 to 14 days, depending on how you use it and your settings.
+
+Both offer ECG on demand, called Rhythm Check: a short reading you take whenever you choose, sitting still, when you are curious about your heart's rhythm. We wrote a separate piece on [what an ECG reading can and cannot tell you](/blog/understanding-heart-rhythm-ecg), because that distinction matters.
 
 ## What aiOn is not
 
-It is worth being plain about this. aiOn is a general wellness product. It is not a medical device, it does not diagnose anything, and it is not a substitute for a doctor who knows you.
+It is worth being plain about this. aiOn is a general wellness product. It is not a medical device, it is for wellness and informational use only, and it is not a substitute for a doctor who knows you.
 
-What it can do is make patterns visible. A resting heart rate that has crept up over a fortnight. Sleep that looks long but is not restful. A stretch of days where your body is clearly asking for less. Those are observations, not diagnoses, and they are most useful as the start of a better conversation, with yourself or with a professional.
+What it can do is make patterns visible. A resting heart rate that has crept up over a fortnight. Sleep that looks long but is not restful. A stretch of days where your body is clearly asking for less. Those are observations, not medical conclusions, and they are most useful as the start of a better conversation, with yourself or with a professional.
 
 We think that honesty is part of what makes a wellness product worth trusting. A device that claims to know everything deserves the same suspicion as a person who does.
 
@@ -69,9 +71,9 @@ And if you would rather just read, this journal is for that. We will write here 
   cta: { heading: "Reserve your Founder Edition", text: "Limited to 2,000 rings. No payment today, and reservations are welcome from any country.", label: "Reserve yours", to: "/preorder" },
   related: ["smart-ring-vs-smartwatch", "what-makes-a-smart-ring-worth-wearing", "future-of-wellness-is-personal"],
   marketing: {
-    caption: "Most wearables hand you a dashboard. We wanted to hand you an answer. Meet aiOn: a titanium ring and a woven band that turn your body's signals into one clear suggestion each morning. Founder Edition, launching first in North America. Reservations open worldwide.",
+    caption: "Most wearables hand you a dashboard. We wanted to hand you an answer. Meet aiOn: a titanium ring and a woven band that turn your body's signals into trends you can read in a moment. Founder Edition, launching first in North America. Reservations open worldwide.",
     emailTeaser: "You don't need more numbers about your body. You need to understand it. Here is the thinking behind aiOn, and the two ways to wear it.",
-    hooks: ["A dashboard is not an answer.", "What if your wearable said less?", "Four grams of titanium, one clear suggestion each morning."],
-    visual: "Slow macro of the Midnight ring on a hand at rest in soft studio light; cut to the app showing a single Vitality Score with nothing else on screen.",
+    hooks: ["A dashboard is not an answer.", "What if your wearable said less?", "Four grams of titanium, and nothing to decode."],
+    visual: "Slow macro of the Midnight ring on a hand at rest in soft studio light; cut to the app showing one clean sleep trend with nothing else on screen.",
   },
 };

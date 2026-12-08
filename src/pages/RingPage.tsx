@@ -12,9 +12,9 @@ const specs: { label: string; value: string }[] = [
   { label: 'Material', value: 'Aerospace-grade titanium (Grade 5)' },
   { label: 'Weight', value: '4 g (varies slightly by size)' },
   { label: 'Width', value: '8 mm seamless band' },
-  { label: 'Battery life', value: 'Up to 7 days per charge' },
+  { label: 'Battery life', value: '4 to 14 days (typical use, varies by settings)' },
   { label: 'Charging', value: 'Wireless charging case, USB-C cable included' },
-  { label: 'Water resistance', value: '100 m (swim, shower, dive)' },
+  { label: 'Water resistance', value: 'Water resistant' },
   { label: 'Sensors', value: 'Optical heart sensing, temperature, motion (accelerometer)' },
   { label: 'Connectivity', value: 'Bluetooth Low Energy, iOS & Android companion app' },
   { label: 'Finishes', value: 'Midnight Black, Titanium Silver' },
@@ -109,7 +109,7 @@ export default function RingPage() {
                 daily picture of your wellbeing.
               </p>
               <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-2">
-                {['Up to 7 days battery', 'Water resistant to 100 m', 'Featherlight 4 g design', 'Continuous 24/7 sensing'].map((f) => (
+                {['4 to 14 days battery (typical use, varies by settings)', 'Water resistant', 'Featherlight 4 g design', 'Continuous 24/7 sensing'].map((f) => (
                   <li key={f} className="flex items-center gap-2 text-[14px] text-ink-soft">
                     <Check className="h-4 w-4 text-primary" />
                     {f}

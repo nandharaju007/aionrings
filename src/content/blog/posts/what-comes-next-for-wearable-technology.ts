@@ -39,7 +39,7 @@ For years the industry competed on the number of metrics. More was assumed to be
 
 The next phase reverses that. The scarce resource is no longer data. It is attention. The products that last will be those that take a thousand readings and return one sentence a person can act on.
 
-This is where artificial intelligence is useful in a practical, unglamorous sense. Not as a chatbot with opinions about your health, but as the layer that learns your personal baseline and notices when you depart from it. We set out the argument in [the future of wellness is personal](/blog/future-of-wellness-is-personal). It is also the principle behind aiOn, where everything the ring collects becomes one daily score and one suggestion.
+This is where artificial intelligence is useful in a practical, unglamorous sense. Not as a chatbot with opinions about your health, but as the layer that learns your personal baseline and notices when you depart from it. We set out the argument in [the future of wellness is personal](/blog/future-of-wellness-is-personal). It is also the principle behind aiOn, where what the ring and band track is shown as a few plain trends.
 
 ## Context, not just signals
 
@@ -55,11 +55,11 @@ Some wearable features are now reviewed by regulators for specific medical uses.
 
 We expect the better companies to become more exact about which side of that line each feature sits on, and consumers to become better at asking. That is healthy. The fastest way for this industry to lose trust would be to let marketing imply what the science has not shown.
 
-For our part, aiOn is a general wellness product. It shows patterns and trends, including features such as the rhythm check described in [our ECG guide](/blog/understanding-heart-rhythm-ecg), and it does not diagnose, detect or rule out any condition.
+For our part, aiOn is a general wellness product. It shows patterns and trends, including features such as the rhythm check described in [our ECG guide](/blog/understanding-heart-rhythm-ecg), and it is for wellness and informational use only.
 
 ## Privacy as a feature
 
-A device that knows when you sleep, how your heart behaves under stress and where you are in your cycle holds some of the most personal information there is. For a long time the industry treated that as a detail for the terms and conditions.
+A device that knows when you sleep, how your heart behaves under stress and where you are in your cycle holds some of the most personal information there is. For a long time the industry handled that as a detail for the terms and conditions.
 
 That will not hold. People are asking where their data lives, who can see it and what it is used for, and they are right to. We expect privacy to move from the legal page to the product page: more processing done on the device or phone, clearer controls, and plainer language. aiOn's approach is set out in our [privacy policy](/privacy-policy).
 

@@ -12,7 +12,7 @@ export const post: BlogPost = {
   imageAlt: "Close view of a hand wearing a titanium smart ring in cool blue light",
   seo: {
     title: "ECG Wearables: A Guide to Heart Rhythm Insights",
-    description: "A plain-English guide to ECG wearables: how a heart rhythm reading works, how it differs from a clinical ECG, and what it can and cannot tell you.",
+    description: "A plain-English guide to ECG wearables: how a heart rhythm reading works, how it differs from a doctor's ECG, and what it can and cannot tell you.",
     primary: "ECG wearable",
     secondary: ["heart rhythm monitoring", "ECG smart ring", "rhythm check"],
     longTail: ["what does an ECG on a wearable show", "is a wearable ECG accurate", "difference between heart rate and ECG"],
@@ -27,7 +27,7 @@ An electrocardiogram, usually shortened to ECG or EKG, is a recording of that si
 
 Each heartbeat begins in a cluster of cells in the upper right of the heart that acts as a natural pacemaker. From there the electrical impulse spreads through the upper chambers, pauses briefly, then travels down into the lower chambers, which contract and push blood out to the body. The National Heart, Lung, and Blood Institute has a good illustrated explanation of this sequence.
 
-An ECG draws that journey as a line. The familiar shape, a small bump, a sharp spike, then a rounded wave, repeats with every beat. Clinicians read the spacing and the shapes. Regular spacing suggests a steady rhythm. Uneven spacing, or missing and extra shapes, can point to an arrhythmia, which is the general term for a heartbeat that is too fast, too slow or irregular.
+An ECG draws that journey as a line. The familiar shape, a small bump, a sharp spike, then a rounded wave, repeats with every beat. Doctors read the spacing and the shapes. Regular spacing suggests a steady rhythm. Uneven spacing, or missing and extra shapes, can point to an arrhythmia, which is the general term for a heartbeat that is too fast, too slow or irregular.
 
 ## Heart rate is not heart rhythm
 
@@ -37,13 +37,13 @@ Heart **rate** is how many times your heart beats in a minute. Most wearables es
 
 Heart **rhythm** is the pattern of those beats, and to see it properly you need the electrical signal. A heart can beat at a perfectly ordinary 70 a minute and still do so irregularly. That is the difference an ECG is designed to show.
 
-## Clinic and wearable, compared
+## Doctor's office and wearable, compared
 
-When you have an ECG at a doctor's office, a technician attaches electrodes to your chest, arms and legs. Together they view the heart's electrical activity from many angles at once, which is why it is called a 12-lead ECG. That rich, multi-angle picture lets a clinician assess far more than rhythm.
+When you have an ECG at a doctor's office, a technician attaches electrodes to your chest, arms and legs. Together they view the heart's electrical activity from many angles at once, which is why it is called a 12-lead ECG. That rich, multi-angle picture lets a doctor assess far more than rhythm.
 
 A wearable takes a much simpler recording, generally from a single angle. You complete a small electrical circuit with your own body, stay still for a short time, and the device records one view of your rhythm.
 
-One view is enough to show whether the beats are evenly spaced. It is not enough to do what the clinical test does. A wearable ECG cannot detect a heart attack. It cannot rule out heart disease. And it only sees the moments when you choose to take a reading, so anything that comes and goes may simply be missed. For that reason doctors who want to watch a rhythm over time use dedicated monitors worn for a day or longer.
+One view is enough to show whether the beats are evenly spaced. It is not enough to do what the full test does. A wearable ECG cannot tell you whether you are having a heart attack. It cannot rule out heart disease. And it only sees the moments when you choose to take a reading, so anything that comes and goes may simply be missed. For that reason doctors who want to watch a rhythm over time use dedicated monitors worn for a day or longer.
 
 ## What a rhythm check is good for
 
@@ -55,9 +55,9 @@ That is the spirit in which to use it: as a way of noticing, and of bringing bet
 
 ## How aiOn approaches it
 
-Both the [aiOn Ring](/ring) and the aiOn Band offer an ECG rhythm check. You take it on purpose, sitting quietly, and the app shows you the recording.
+Both the [aiOn Ring](/ring) and the aiOn Band offer ECG on demand, called Rhythm Check. You take it whenever you choose, sitting quietly, and the app shows you the recording.
 
-We want to be very clear about what this is. aiOn is a general wellness product, not a medical device. The rhythm check is not intended to diagnose, detect or rule out any heart condition, and a reading that looks ordinary is not an all-clear. It sits alongside the background signals aiOn already follows, such as resting heart rate and [heart rate variability](/blog/hrv-explained), as one more way to be familiar with your own body.
+We want to be very clear about what this is. aiOn is a general wellness product, not a medical device. Rhythm Check is a wellness feature for your own awareness. It is not a medical diagnosis, and a reading that looks ordinary is not an all-clear. It sits alongside the background signals aiOn already tracks, such as heart rate, blood oxygen and sleep, as one more way to be familiar with your own body.
 
 ## When to put the device down
 
@@ -72,12 +72,12 @@ Used with that understanding, a rhythm check is a small, interesting window onto
     { label: "National Heart, Lung, and Blood Institute: What Is an Arrhythmia?", url: "https://www.nhlbi.nih.gov/health/arrhythmias" },
     { label: "MedlinePlus: Holter monitor (24h)", url: "https://medlineplus.gov/ency/article/003877.htm" },
   ],
-  cta: { heading: "Get to know your normal", text: "The aiOn Ring and Band both include a rhythm check, alongside sleep, recovery and stress.", label: "Meet aiOn", to: "/blog/meet-aion" },
+  cta: { heading: "Get to know your normal", text: "The aiOn Ring and Band both include Rhythm Check, alongside heart rate, blood oxygen and sleep.", label: "Meet aiOn", to: "/blog/meet-aion" },
   related: ["hrv-explained", "meet-aion", "future-of-wellness-is-personal"],
   marketing: {
     caption: "Heart rate tells you how fast. Heart rhythm tells you how evenly. They are not the same thing, and an ECG is how you see the difference. A careful guide to what a wearable reading can and cannot tell you.",
     emailTeaser: "Rate and rhythm are different things. Here is what an ECG on a wearable really shows, and where its usefulness ends.",
-    hooks: ["Your heart can beat at a normal rate and still be irregular.", "A wearable ECG cannot detect a heart attack. Here is what it is for.", "Thirty seconds, sitting still, getting to know your own rhythm."],
+    hooks: ["Your heart can beat at a normal rate and still be irregular.", "A wearable ECG is not a medical test. Here is what it is for.", "Thirty seconds, sitting still, getting to know your own rhythm."],
     visual: "A single clean ECG trace drawing itself across a dark frame, with small labels for each part of the beat; end on a hand at rest wearing the ring.",
   },
 };

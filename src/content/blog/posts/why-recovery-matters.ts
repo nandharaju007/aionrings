@@ -61,9 +61,9 @@ The data is not an instruction. If you feel great and the numbers disagree, a mo
 
 ## How aiOn handles it
 
-The [aiOn Ring](/ring) is built for this job. It stays on through the night, lasts up to seven days between charges, and is water resistant to 100 meters, so it does not need to come off for the pool or the shower.
+The [aiOn Ring](/ring) is built for this job. It stays on through the night, is water resistant, and runs about 4 to 14 days between charges, depending on use and settings.
 
-In the morning the app weighs your sleep, resting heart rate, HRV and recent activity against your own baseline and tells you plainly where you stand, along with one suggestion for the day. Some days that is to go hard. Some days it is to hold back. There is more detail in our [recovery guide](/smart-ring-guide/recovery-ring).
+In the morning the app sets your sleep, heart rate and recent activity against your own baseline and shows your recovery trend plainly. Some days it points to going hard. Some days to holding back. HRV is coming soon to the Ring. There is more detail in our [recovery guide](/smart-ring-guide/recovery-ring).
 
 Athletes at the top of every sport plan their rest as carefully as their work. The rest of us can borrow the idea. Train, recover, then train again, and resist the feeling that the middle part does not count.`,
   sources: [
@@ -71,7 +71,7 @@ Athletes at the top of every sport plan their rest as carefully as their work. T
     { label: "U.S. Department of Health and Human Services: Physical Activity Guidelines for Americans", url: "https://health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines" },
     { label: "National Heart, Lung, and Blood Institute: Get Regular Physical Activity", url: "https://www.nhlbi.nih.gov/health/heart-healthy-living/physical-activity" },
   ],
-  cta: { heading: "Know when to push", text: "aiOn reads your night and tells you, plainly, how ready you are for the day.", label: "Explore the ring", to: "/ring" },
+  cta: { heading: "Know when to push", text: "aiOn reads your night and shows your recovery trend, plainly.", label: "Explore the ring", to: "/ring" },
   related: ["hrv-explained", "what-your-body-does-while-you-sleep", "beyond-step-counting"],
   marketing: {
     caption: "A hard workout does not make you fitter. What happens afterward does. If you feel guilty on rest days, this one is for you.",

@@ -163,7 +163,10 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mx-auto mt-4 max-w-2xl text-center text-[12px] text-[#6B7A8C]">
+        <p className="mx-auto mt-4 max-w-2xl text-center text-[13px] font-medium text-[#3F5068]">
+          aiOn is not a medical device. For wellness and informational use only.
+        </p>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-[12px] text-[#6B7A8C]">
           aiOn Ring is intended for general wellness purposes only and is not a medical device.
         </p>
         <p className="mx-auto mt-3 max-w-2xl text-center text-[12px] text-[#6B7A8C]">

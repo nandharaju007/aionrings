@@ -41,7 +41,7 @@ The problem with personal data is volume. Nobody is going to study a thousand da
 
 That is a pattern-finding job, and it is the kind software does well. Last night's short sleep, combined with a hard session two days ago and a heart rate variability drifting below your usual range, adds up to a simple message: ease off today. You could reach that conclusion yourself with a spreadsheet and an hour. The value is in not needing to.
 
-At aiOn, this is the whole idea. The [aiOn app](/app) distills everything the ring gathers into one Vitality Score and one suggested action for the day. We think of the intelligence as a translator rather than an oracle.
+At aiOn, this is the whole idea. The [aiOn app](/app) turns what the ring and band track into plain trends for sleep, activity and recovery. We think of the intelligence as a translator rather than an oracle.
 
 ## What good personalization looks like
 
@@ -51,9 +51,9 @@ Because this field is young and occasionally overexcited, it helps to have some 
 
 **It should say less, not more.** Personalization that produces twelve alerts a day has confused activity with usefulness. One clear recommendation beats a feed.
 
-**It should respect the line between wellness and medicine.** Software that helps you sleep and recover better is one thing. Software that claims to diagnose is another, and it is regulated differently for good reason. The U.S. Food and Drug Administration draws this distinction explicitly in its policy on general wellness products. aiOn sits firmly on the wellness side: it shows patterns and trends, and it does not detect or rule out any condition.
+**It should respect the line between wellness and medicine.** Software that helps you sleep and recover better is one thing. Software that claims to give a medical verdict is another, and it is regulated differently for good reason. The U.S. Food and Drug Administration draws this distinction explicitly in its policy on general wellness products. aiOn sits firmly on the wellness side: it shows patterns and trends, for wellness and informational use only.
 
-**It should treat your data as yours.** Information this intimate deserves care. Our approach is described in our [privacy policy](/privacy-policy).
+**It should regard your data as yours.** Information this intimate deserves care. Our approach is described in our [privacy policy](/privacy-policy).
 
 ## The part technology cannot do
 
@@ -69,7 +69,7 @@ If you are curious how this looks on an ordinary day, [beyond step counting](/bl
   sources: [
     { label: "U.S. Food and Drug Administration: General Wellness, Policy for Low Risk Devices", url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/general-wellness-policy-low-risk-devices" },
   ],
-  cta: { heading: "One score, one suggestion", text: "See how the aiOn app turns a night of signals into a single clear answer.", label: "Explore the app", to: "/app" },
+  cta: { heading: "Trends you can read at a glance", text: "See how the aiOn app turns a night of signals into a clear picture.", label: "Explore the app", to: "/app" },
   related: ["beyond-step-counting", "what-comes-next-for-wearable-technology", "meet-aion"],
   marketing: {
     caption: "Eight glasses. Eight hours. Ten thousand steps. Round numbers were never chosen with you in mind. On the journal: why the future of wellness is your own baseline, and what honest personalization should look like.",

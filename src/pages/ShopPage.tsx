@@ -137,16 +137,16 @@ export default function ShopPage() {
               {/* Teaser Highlights */}
               <div className="grid grid-cols-3 gap-6 text-center mb-10">
                 <div>
-                  <p className="text-2xl font-light text-ink">7</p>
-                  <p className="text-[11px] uppercase tracking-wider text-ink-muted">Days Battery</p>
+                  <p className="text-2xl font-light text-ink">4–14</p>
+                  <p className="text-[11px] uppercase tracking-wider text-ink-muted">Days battery, typical use, varies by settings</p>
                 </div>
                 <div>
                   <p className="text-2xl font-light text-ink">4g</p>
                   <p className="text-[11px] uppercase tracking-wider text-ink-muted">Featherlight</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-light text-ink">100m</p>
-                  <p className="text-[11px] uppercase tracking-wider text-ink-muted">Water Resistant</p>
+                  <p className="text-2xl font-light text-ink">Water</p>
+                  <p className="text-[11px] uppercase tracking-wider text-ink-muted">Resistant</p>
                 </div>
               </div>
 

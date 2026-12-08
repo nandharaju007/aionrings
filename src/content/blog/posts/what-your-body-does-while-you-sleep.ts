@@ -50,9 +50,9 @@ None of these signals means much alone, on one night. Together, over weeks, they
 
 It helps to know how the measuring is done. In a sleep laboratory, stages are identified from brain activity, recorded through electrodes on the scalp. A ring cannot do that.
 
-What a sleep tracking ring does instead is infer. It reads your pulse optically through the skin of your finger, senses temperature, and detects motion, then estimates your sleep stages from how those signals behave together. The finger is a good place to read a pulse, and a ring that stays put through the night collects a clean, continuous record.
+What a sleep tracking ring does instead is infer. It reads your pulse optically through the skin of your finger, senses temperature and motion, then estimates your sleep stages from how those signals behave together. The finger is a good place to read a pulse, and a ring that stays put through the night collects a clean, continuous record.
 
-It is still an estimate. Treat the stage breakdown as a well-informed sketch rather than a lab report, and pay more attention to the direction of travel than to whether last night showed 82 minutes of deep sleep or 91. A ring is also not able to diagnose a sleep disorder. If you regularly wake unrefreshed, snore heavily, or feel sleepy through the day, that is a conversation for a doctor, not an app.
+It is still an estimate. Think of the stage breakdown as a well-informed sketch rather than a lab report, and pay more attention to the direction of travel than to whether last night showed 82 minutes of deep sleep or 91. A ring also cannot tell you whether you have a sleep disorder. If you regularly wake unrefreshed, snore heavily, or feel sleepy through the day, that is a conversation for a doctor, not an app.
 
 ## Reading your own nights
 
@@ -66,7 +66,7 @@ One caution. It is possible to care too much. If a mediocre score ruins a mornin
 
 ## The part you do not have to do
 
-This is where aiOn tries to earn its place. The [aiOn Ring](/ring) gathers these signals through the night, and the app folds them into a single Vitality Score with one suggestion for the day ahead, so you are not left decoding graphs before breakfast. The detail is there when you are curious. Most mornings, you will not need it.
+This is where aiOn tries to earn its place. The [aiOn Ring](/ring) tracks heart rate, blood oxygen, skin temperature and sleep through the night, with HRV coming soon, and the app turns them into plain trends, so you are not left decoding graphs before breakfast. The detail is there when you are curious. Most mornings, you will not need it.
 
 If you want the product side of this, our [sleep tracking ring guide](/smart-ring-guide/sleep-tracking-ring) covers it. Otherwise, the next time eight hours leaves you flat, you will at least know where to look.`,
   sources: [
@@ -74,7 +74,7 @@ If you want the product side of this, our [sleep tracking ring guide](/smart-rin
     { label: "National Heart, Lung, and Blood Institute: How Sleep Works, Sleep Phases and Stages", url: "https://www.nhlbi.nih.gov/health/sleep/stages-of-sleep" },
     { label: "National Heart, Lung, and Blood Institute: Sleep Deprivation and Deficiency", url: "https://www.nhlbi.nih.gov/health/sleep-deprivation" },
   ],
-  cta: { heading: "Sleep, read quietly", text: "The aiOn Ring stays on through the night and gives you one clear answer in the morning.", label: "Explore the ring", to: "/ring" },
+  cta: { heading: "Sleep, read quietly", text: "The aiOn Ring stays on through the night and shows you, simply, how it went.", label: "Explore the ring", to: "/ring" },
   related: ["hrv-explained", "why-recovery-matters", "small-daily-habits"],
   marketing: {
     caption: "Eight hours in bed is not the same as eight hours of sleep. Your heart rate, temperature and movement tell the real story of the night. Here is how to read it without losing sleep over it.",

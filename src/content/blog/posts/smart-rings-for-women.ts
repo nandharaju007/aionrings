@@ -21,7 +21,7 @@ export const post: BlogPost = {
   },
   body: `There is a drawer in a great many homes that contains a fitness tracker, its charger, and a faint sense of guilt. Ask the woman who owns it why she stopped wearing it and the answer is rarely about the technology. It was too big. It looked wrong with everything. It snagged on sleeves, left a mark on her wrist, and was impossible to sleep in.
 
-For a long time, the wearable industry treated design as something to be dealt with after the engineering. The result was a generation of devices built around a larger wrist and a sportier wardrobe than many of their owners had. A pink strap was offered as the solution.
+For a long time, the wearable industry regarded design as something to be dealt with after the engineering. The result was a generation of devices built around a larger wrist and a sportier wardrobe than many of their owners had. A pink strap was offered as the solution.
 
 Smart rings are the first category to take the problem seriously, and that goes a long way toward explaining their popularity with women.
 
@@ -49,7 +49,7 @@ Across a menstrual cycle, hormone levels rise and fall, and other things move wi
 
 A device that compares you against a single flat average will misread all this. A ring that follows temperature every night and learns your personal pattern can put it in context instead. A warmer week and a slightly higher heart rate may simply be where you are in your cycle, not a sign that something is off.
 
-That kind of awareness is useful in ordinary ways. You may plan a demanding week differently, or stop blaming yourself for a workout that felt harder than it should have. aiOn's app includes cycle insights alongside sleep, recovery and stress for exactly this reason.
+That kind of awareness is useful in ordinary ways. You may plan a demanding week differently, or stop blaming yourself for a workout that felt harder than it should have. The aiOn Ring offers cycle tracking and women's health insights, alongside sleep, activity and recovery trends in the app, for exactly this reason.
 
 Two things need saying clearly. Temperature patterns are trends, and everyone's are different. And aiOn is a general wellness product: its cycle insights are not a method of contraception, are not intended to help you conceive, and are not a substitute for medical advice. If your cycles change markedly or cause you concern, a doctor is the right person to ask.
 
@@ -61,9 +61,9 @@ If you are choosing a ring, a few things matter more than the feature list.
 
 **Width and weight.** Slimmer and lighter is easier to live with, especially on smaller hands.
 
-**Battery.** A ring that lasts most of a week means fewer nights missed. aiOn runs up to seven days.
+**Battery.** A ring that lasts most of a week or more means fewer nights missed. aiOn runs about 4 to 14 days, depending on use and settings.
 
-**Water resistance.** You should not have to take it off to wash your hands, shower or swim. aiOn is rated to 100 meters.
+**Water resistance.** You should not have to take a ring off every time you wash your hands. aiOn is water resistant.
 
 **An app that respects your time.** Look for something that tells you what you need to know and then lets you get on with your day.
 

@@ -50,8 +50,8 @@ export function TheRingSection() {
             <ul className="space-y-4 mb-10">
               {[
                 'Continuous 24/7 sensing',
-                'Up to 7 days battery life',
-                'Water resistant to 100m',
+                '4 to 14 days battery (typical use, varies by settings)',
+                'Water resistant',
                 'Featherlight 4g design',
               ].map((feature, i) => (
                 <motion.li

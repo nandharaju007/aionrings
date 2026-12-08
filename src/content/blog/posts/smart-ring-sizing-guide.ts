@@ -56,7 +56,7 @@ This takes about two minutes.
 
 You can enter that measurement on our [size chart](/size-chart) to see the matching US size. The aiOn Ring comes in US sizes 6 to 13.
 
-A word of caution about precision. A paper strip is a good guide, not a guarantee. A millimeter either way can move you up or down a size, which is why we suggest treating the result as a strong first estimate.
+A word of caution about precision. A paper strip is a good guide, not a guarantee. A millimeter either way can move you up or down a size, which is why we suggest taking the result as a strong first estimate.
 
 ## The more reliable way
 

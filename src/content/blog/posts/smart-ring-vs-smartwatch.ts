@@ -39,7 +39,7 @@ A ring gives up the screen and gets three things in return.
 
 **It disappears.** A titanium ring weighs a few grams. The [aiOn Ring](/ring) is about four. After a day or two you stop noticing it, which is exactly what you want from something meant to be worn around the clock.
 
-**It lasts.** Without a display to feed, a ring can go most of a week between charges. aiOn runs up to seven days, so the usual excuse for a gap in your data mostly goes away.
+**It lasts.** Without a display to feed, a ring can go most of a week between charges. aiOn runs about 4 to 14 days, depending on use and settings, so the usual excuse for a gap in your data mostly goes away.
 
 **It sleeps with you.** This is the big one. Plenty of people simply cannot sleep with a watch on. A ring is far easier to forget, and night is when resting heart rate, heart rate variability and temperature are at their most readable, because you are still. We go into why in [what your body does while you sleep](/blog/what-your-body-does-while-you-sleep).
 
@@ -65,7 +65,7 @@ Plenty of people wear both, a ring all the time and a watch for training, and th
 
 If you do not train by the numbers, though, and what you want is a clear sense of your sleep and recovery without another screen in your life, a ring is probably the one you will still be wearing in March.`,
   sources: [],
-  cta: { heading: "See the aiOn Ring", text: "Grade 5 titanium, about four grams, up to seven days between charges.", label: "Explore the ring", to: "/ring" },
+  cta: { heading: "See the aiOn Ring", text: "Grade 5 titanium, about four grams, and no screen to distract you.", label: "Explore the ring", to: "/ring" },
   related: ["smart-ring-vs-fitness-band", "what-makes-a-smart-ring-worth-wearing", "what-your-body-does-while-you-sleep"],
   marketing: {
     caption: "The best wearable is the one you are still wearing in March. Ring or watch? One is for the workout. The other is for everything in between. Our honest guide is on the journal.",

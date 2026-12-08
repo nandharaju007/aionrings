@@ -138,7 +138,7 @@ export default function BlogPage() {
           </div>
 
           <p className="mx-auto mt-12 max-w-2xl text-center text-[12px] leading-relaxed text-ink-muted">
-            Written by the {BLOG_AUTHOR}. aiOn products are intended for general wellness and are not medical devices.
+            Written by the {BLOG_AUTHOR}. aiOn is not a medical device. For wellness and informational use only.
             Nothing here is medical advice.
           </p>
         </div>

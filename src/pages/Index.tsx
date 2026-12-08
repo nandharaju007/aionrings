@@ -6,6 +6,7 @@ import { Snowflake } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { LaunchStories } from "@/components/LaunchStories";
+import { AionTracks } from "@/components/AionTracks";
 import ringProduct from "@/assets/ring-product.jpg";
 import heroStudio from "@/assets/hero-concept-studio-v3.jpg";
 import videoLifeEarly from "@/assets/video-life-early.mp4.asset.json";
@@ -1390,8 +1391,8 @@ function PreventiveSection() {
 function RingSection() {
   const specs = [
     { icon: "hex", label: "Titanium" },
-    { icon: "water", label: "IP68" },
-    { icon: "battery", label: "5 days" },
+    { icon: "water", label: "Water resistant" },
+    { icon: "battery", label: "4 to 14 days*" },
     { icon: "signal", label: "BLE 5.0" },
     { icon: "ruler", label: "Size 6–13" },
     { icon: "finishes", label: "3 finishes" },
@@ -1476,6 +1477,7 @@ function RingSection() {
           <p className="mt-8 text-center text-sm text-ink-muted font-light">
             Same ring. Same sensors. Your finish.
           </p>
+          <p className="mt-3 text-center text-xs text-ink-soft">* Battery: typical use, varies by settings.</p>
         </div>
       </div>
     </section>
@@ -1622,15 +1624,23 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What does the aiOn ring track?",
-    a: "Sleep duration and stages, resting heart rate, HRV, blood-oxygen saturation, skin-temperature deviation, daytime stress balance, steps, workouts and active calories, plus cycle-phase awareness for women's health, all compared to your own baseline rather than a population average.",
+    a: "The aiOn Ring tracks heart rate, blood oxygen, sleep, skin temperature and steps, with ECG on demand (Rhythm Check), cycle tracking and women's health insights. HRV is coming soon. The aiOn Band tracks heart rate, blood oxygen, sleep, skin temperature and steps, with ECG on demand (Rhythm Check) and blood pressure trends, which are estimates and require calibration with a cuff reading.",
   },
   {
     q: "Is a smart ring better than a smartwatch for sleep and recovery?",
     a: "Many people wear a ring more consistently because it is lightweight, screenless and does not press against the wrist overnight. Finger sensors also sit where blood-flow signals are strong, and multi-day battery life means fewer gaps in your data.",
   },
   {
-    q: "How long does the aiOn ring battery last?",
-    a: "aiOn is designed for multi-day battery life, so a short daily top-up is enough and the ring can stay on through the night when the most useful recovery signals are captured.",
+    q: "Does the aiOn have a screen?",
+    a: "No. Your numbers appear in the aiOn app, so the device stays light and comfortable.",
+  },
+  {
+    q: "How long does the battery last?",
+    a: "About 4 to 14 days, depending on how you use it and your settings.",
+  },
+  {
+    q: "Is ECG or blood pressure a medical test?",
+    a: "No. These are wellness features for your own awareness. They are not a medical diagnosis. Talk to a healthcare professional about any health concerns.",
   },
   {
     q: "Does the aiOn ring require a subscription?",
@@ -1867,6 +1877,7 @@ export default function Index() {
         <TheAppSection />
         {/* 9, The product */}
         <RingSection />
+        <AionTracks className={SECTION} />
         {/* 10, Life with it */}
         <InLifeSection />
         <NatureBand

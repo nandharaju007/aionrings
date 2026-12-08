@@ -69,7 +69,7 @@ You do not need a retreat. You need the response to switch off more often.
 
 There is a risk in measuring stress: that the measuring becomes one more thing to worry about. A device that pings you to say you are stressed, while you are stressed, is not obviously helping.
 
-aiOn takes a quieter approach. The [aiOn Ring](/ring) reads these signals in the background and the app folds them into the bigger picture, alongside sleep and recovery, so you see how your days have been landing on your body and get one practical suggestion in return. There is more on the method in our [stress tracking guide](/smart-ring-guide/stress-tracking-ring).
+aiOn takes a quieter approach. The [aiOn Ring](/ring) tracks heart rate, sleep and skin temperature in the background, and the app shows them as trends alongside your activity and recovery, so you can see how your days have been landing on your body without being interrupted by it.
 
 The aim is not to eliminate stress. A life with none would be a dull one. It is to notice when ordinary Tuesdays are costing more than they should, early enough to do something small about it.`,
   sources: [
@@ -77,7 +77,7 @@ The aim is not to eliminate stress. A life with none would be a dull one. It is 
     { label: "National Institute of Mental Health: I'm So Stressed Out! Fact Sheet", url: "https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet" },
     { label: "National Center for Complementary and Integrative Health: Relaxation Techniques, What You Need To Know", url: "https://www.nccih.nih.gov/health/relaxation-techniques-what-you-need-to-know" },
   ],
-  cta: { heading: "Notice it sooner", text: "aiOn reads the background signals and gives you one calm suggestion for the day.", label: "See how the app works", to: "/app" },
+  cta: { heading: "Notice it sooner", text: "aiOn follows the background signals and shows you the trend, calmly.", label: "See how the app works", to: "/app" },
   related: ["hrv-explained", "small-daily-habits", "what-your-body-does-while-you-sleep"],
   marketing: {
     caption: "Nothing is on fire. You are just busy. But your body keeps a more honest record than your calendar does. On the journal: what ordinary stress costs, and five small ways to give your system a break.",

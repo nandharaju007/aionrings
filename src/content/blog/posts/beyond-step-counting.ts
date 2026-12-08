@@ -59,7 +59,7 @@ Notice what these have in common. They are measured at rest, mostly overnight, a
 
 ## From effort to effect
 
-Shifting attention from output to response changes how you treat yourself, usually for the better.
+Shifting attention from output to response changes how you look after yourself, usually for the better.
 
 You stop judging days by whether you hit a figure. A rest day ceases to be a failure and becomes the thing that makes the next good day possible, a point we make at more length in [why recovery matters](/blog/why-recovery-matters). You begin to see cause and effect in your own habits. And you gain a reasonable basis for both pushing and holding back, in place of a single target that is the same on your best day and your worst.
 
@@ -67,18 +67,18 @@ It is worth adding a caution. More signals can mean more to fret about, if they 
 
 ## How aiOn thinks about it
 
-The [aiOn Ring](/ring) does count your movement. It simply treats that as one input among several, alongside sleep, resting heart rate, heart rate variability, blood oxygen and skin temperature. The app brings them together into a single Vitality Score and one suggestion for the day.
+The [aiOn Ring](/ring) does count your movement. It simply counts that as one input among several, alongside sleep, heart rate, blood oxygen and skin temperature. The app brings them together as trends for sleep, activity and recovery.
 
-On a rested morning, that suggestion might well be a long walk. On a depleted one, it might be an early night. Either way, you get an answer shaped by how you are, not only by what you did.
+On a rested morning, the picture might point to a long walk. On a depleted one, to an early night. Either way, you get a read shaped by how you are, not only by what you did.
 
-As always, these are wellness insights and not medical ones. They show patterns. They do not diagnose.
+As always, these are wellness insights and not medical ones. They show patterns, for your own awareness.
 
 So by all means keep walking. It is one of the best habits there is. Just give yourself permission to go to bed at 9,412.`,
   sources: [
     { label: "U.S. Department of Health and Human Services: Physical Activity Guidelines for Americans", url: "https://health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines" },
     { label: "National Heart, Lung, and Blood Institute: Get Regular Physical Activity", url: "https://www.nhlbi.nih.gov/health/heart-healthy-living/physical-activity" },
   ],
-  cta: { heading: "More than a count", text: "aiOn reads how your days land on your body, and tells you in one line.", label: "Explore the app", to: "/app" },
+  cta: { heading: "More than a count", text: "aiOn reads how your days land on your body, and shows you simply.", label: "Explore the app", to: "/app" },
   related: ["hrv-explained", "why-recovery-matters", "small-daily-habits"],
   marketing: {
     caption: "9:40 pm. 9,412 steps. Laps around the kitchen island. If you have been there, this one is for you. Steps tell you what you did. They say nothing about how it landed.",

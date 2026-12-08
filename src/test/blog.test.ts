@@ -4,7 +4,7 @@ import { readingMinutes, relatedPosts } from "@/lib/blog";
 
 const ROUTES = ["/ring", "/app", "/preorder", "/sizing-kit", "/size-chart", "/faq", "/contact", "/privacy-policy", "/blog",
   "/smart-ring-guide/sleep-tracking-ring", "/smart-ring-guide/recovery-ring", "/smart-ring-guide/stress-tracking-ring"];
-const BANNED = /revolutionary|groundbreaking|transformative|seamless|unlock|empower|delve|game-changer|fast-paced world|ever-evolving|—/i;
+const BANNED = /revolutionary|groundbreaking|transformative|seamless|unlock|empower|delve|game-changer|fast-paced world|ever-evolving|—|diagnose|\bdetect|\btreat|clinical|medical-grade|waterproof|monitor your condition|seven days|100 m|vitality score/i;
 
 describe("blog library", () => {
   it("has unique slugs and working internal links", () => {

@@ -73,9 +73,9 @@ Resist the urge to start all seven on Monday. Choose the easiest, do it for two 
 
 How do you know whether any of this is doing anything? Mostly, you will feel it. But feelings are noisy, and it is easy to give up on a good habit a week before it would have shown results.
 
-This is one of the most practical uses for a wearable. Not as a coach shouting targets, but as a quiet witness. The [aiOn Ring](/ring) follows your sleep, resting heart rate and [heart rate variability](/blog/hrv-explained) overnight, so when you move dinner earlier or hold a steady wake time for a fortnight, you can see whether your nights have changed. That is real feedback on your own experiment, which no general article, including this one, can give you.
+This is one of the most practical uses for a wearable. Not as a coach shouting targets, but as a quiet witness. The [aiOn Ring](/ring) follows your sleep, heart rate and skin temperature overnight, so when you move dinner earlier or hold a steady wake time for a fortnight, you can see whether your nights have changed. That is real feedback on your own experiment, which no general article, including this one, can give you.
 
-These are wellness habits, of course, not treatments. If you are dealing with persistent poor sleep, low mood or exhaustion, please talk to a doctor.
+These are wellness habits, of course, not medical advice. If you are dealing with persistent poor sleep, low mood or exhaustion, please talk to a doctor.
 
 Otherwise, pick one. Start tomorrow. Make it almost too easy. And have a look in a month at what your body made of it. For more on reading those overnight signals, see [what your body does while you sleep](/blog/what-your-body-does-while-you-sleep).`,
   sources: [

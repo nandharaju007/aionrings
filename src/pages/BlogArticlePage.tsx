@@ -163,9 +163,9 @@ export default function BlogArticlePage() {
             )}
 
             <p className="mt-10 text-[13px] leading-relaxed text-ink-muted">
-              aiOn products are intended for general wellness and are not medical devices. They are not intended to
-              diagnose, treat, cure or prevent any disease. This article is for general information and is not medical
-              advice. Please speak with a qualified healthcare professional about any health concern.
+              aiOn is not a medical device. For wellness and informational use only. This article is general
+              information, not medical advice. Please speak with a qualified healthcare professional about any health
+              concern.
             </p>
 
             <div className="mt-10 border-t border-border pt-8">
