@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { HERO_DISPLAY, type HeroDisplay } from "@/lib/hero-display";
 import open1152 from "@/assets/hero/gift-box-open-1152.webp";
 import open640 from "@/assets/hero/gift-box-open-640.webp";
@@ -10,6 +10,49 @@ import heroStudio from "@/assets/hero-concept-studio-v3.jpg";
 const SIZES = "(min-width: 1024px) 460px, (min-width: 640px) 400px, 280px";
 const FRAME =
   "relative mx-auto w-full max-w-[280px] overflow-hidden rounded-[32px] bg-white shadow-[0_40px_90px_-40px_rgba(24,60,140,0.45)] ring-1 ring-black/5 sm:max-w-[400px] lg:max-w-[460px]";
+
+const VITALS = [
+  { l: "HR", v: "62 bpm" },
+  { l: "SpO₂", v: "98%" },
+  { l: "Temp", v: "36.7°" },
+  { l: "Sleep", v: "87" },
+  { l: "Steps", v: "8,240" },
+];
+
+const INSIGHTS = [
+  "Recovery is trending up, so your body is ready for more today.",
+  "Resting heart rate steady overnight. Nice consistency.",
+  "Sleep quality improved 12% this week.",
+  "Steps are ahead of your weekly average.",
+];
+
+/** One sample insight at a time, over the hand photo. */
+function HeroInsightTicker() {
+  const reduced = useReducedMotion();
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (reduced) return;
+    const t = window.setInterval(() => setI((p) => (p + 1) % INSIGHTS.length), 3800);
+    return () => window.clearInterval(t);
+  }, [reduced]);
+  return (
+    <div className="max-w-full rounded-full border border-white/10 bg-black/40 px-3 py-1.5 backdrop-blur-sm sm:px-4">
+      <AnimatePresence mode="wait">
+        <motion.p
+          key={i}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.5 }}
+          className="text-center text-[10px] leading-snug sm:text-xs"
+          style={{ color: "rgba(255,255,255,0.92)" }}
+        >
+          {INSIGHTS[i]}
+        </motion.p>
+      </AnimatePresence>
+    </div>
+  );
+}
 
 /** The product display on the right of the homepage top section. */
 export function HeroShowcase({ display = HERO_DISPLAY }: { display?: HeroDisplay }) {
@@ -37,19 +80,41 @@ export function HeroShowcase({ display = HERO_DISPLAY }: { display?: HeroDisplay
 
   if (display === "standard") {
     return (
-      <div className="relative">
+      <figure className="relative">
         {glow}
-        <div className={FRAME} style={{ aspectRatio: "4 / 5" }}>
+        <div
+          className="relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[32px] shadow-[0_40px_90px_-40px_rgba(24,60,140,0.45)] ring-1 ring-black/5 sm:max-w-[520px] lg:max-w-none"
+          style={{ aspectRatio: "5 / 4" }}
+          data-testid="hero-hand-photo"
+        >
           <img
             src={heroStudio}
             width={1920}
             height={1080}
-            alt="Hand wearing the aiOn smart ring in a studio setting"
+            alt="Hand wearing the aiOn smart ring, engraved with the aiOn name, in a warm studio setting"
             className="absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: "66% 45%", filter: "contrast(1.04) saturate(1.03)" }}
             fetchPriority="high"
           />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{ background: "linear-gradient(to bottom, rgba(10,22,40,0.28) 0%, transparent 24%, transparent 62%, rgba(10,22,40,0.6) 100%)" }}
+          />
+          <div className="pointer-events-none absolute inset-x-0 top-4 z-10 flex justify-center px-3 sm:top-5">
+            <HeroInsightTicker />
+          </div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 pb-4 sm:gap-x-5 sm:pb-5">
+            {VITALS.map((m) => (
+              <span key={m.l} className="flex items-baseline gap-1.5 text-[11px] tracking-wide sm:text-[13px]">
+                <span style={{ color: "rgba(255,255,255,0.78)" }}>{m.l}</span>
+                <span style={{ color: "#fff", fontVariantNumeric: "tabular-nums" }}>{m.v}</span>
+              </span>
+            ))}
+          </div>
         </div>
-      </div>
+        <figcaption className="mt-3 text-center text-[11px] text-ink-muted">Sample readings shown for illustration.</figcaption>
+      </figure>
     );
   }
 
