@@ -7,6 +7,8 @@ import { Footer } from "@/components/Footer";
 import { LaunchStories } from "@/components/LaunchStories";
 import { AionTracks } from "@/components/AionTracks";
 import ringProduct from "@/assets/ring-product.jpg";
+import ringShowcaseLoop from "@/assets/ring-showcase-loop.mp4.asset.json";
+import ringShowcasePoster from "@/assets/ring-showcase-poster.webp";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import videoLifeEarly from "@/assets/video-life-early.mp4.asset.json";
 import posterLifeEarly from "@/assets/poster-life-early.jpg";
@@ -1298,11 +1300,20 @@ function RingSection() {
       {/* Full-bleed lifestyle ring image, no frame, no border */}
       <FadeUp>
         <div className="relative w-screen left-1/2 -translate-x-1/2">
-          <img
-            src={ringProduct}
-            alt="aiOn ring"
-            className="w-full h-[40vh] sm:h-[50vh] md:h-[62vh] object-cover object-center"
-          />
+          {typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? (
+            <img
+              src={ringProduct}
+              alt="aiOn ring in Midnight resting on a mossy stone"
+              className="w-full h-[40vh] sm:h-[50vh] md:h-[62vh] object-cover object-center"
+            />
+          ) : (
+            <LazyVideo
+              src={ringShowcaseLoop.url}
+              poster={ringShowcasePoster}
+              label="aiOn ring in Midnight resting on a mossy stone, its sensors glowing as the light shifts"
+              className="block w-full h-[40vh] sm:h-[50vh] md:h-[62vh] object-cover object-center"
+            />
+          )}
           <div
             className="pointer-events-none absolute inset-0"
             style={{
