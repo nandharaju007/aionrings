@@ -7,8 +7,8 @@ import { Footer } from "@/components/Footer";
 import { LaunchStories } from "@/components/LaunchStories";
 import { AionTracks } from "@/components/AionTracks";
 import ringProduct from "@/assets/ring-product.jpg";
-import ringShowcaseLoop from "@/assets/ring-showcase-loop.mp4.asset.json";
-import ringShowcasePoster from "@/assets/ring-showcase-poster.webp";
+import ringShowcaseLoop from "@/assets/ring-halo-loop.mp4.asset.json";
+import ringShowcasePoster from "@/assets/ring-halo-poster.webp";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import videoLifeEarly from "@/assets/video-life-early.mp4.asset.json";
 import posterLifeEarly from "@/assets/poster-life-early.jpg";
@@ -1310,7 +1310,7 @@ function RingSection() {
             <LazyVideo
               src={ringShowcaseLoop.url}
               poster={ringShowcasePoster}
-              label="aiOn ring in Midnight resting on a mossy stone, its sensors glowing as the light shifts"
+              label="aiOn ring in Midnight floating and turning in front of a glowing blue-violet circle of light"
               className="block w-full h-[40vh] sm:h-[50vh] md:h-[62vh] object-cover object-center"
             />
           )}
