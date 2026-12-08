@@ -14,7 +14,6 @@ import { PhysicalRingSizer } from "@/components/PhysicalRingSizer";
 
 
 const GRADIENT = "linear-gradient(135deg,#00A9E0,#1878E0,#6D28D9)";
-const FOUNDER_CAP = 2000;
 
 const RING_SIZES = ["6", "7", "8", "9", "10", "11", "12", "13"];
 const RING_COLORS = [
@@ -201,7 +200,7 @@ export default function PreOrderPage() {
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
-      <SEO title={"Pre-order aiOn - Reserve your Founder Edition Ring"} description={"Reserve your aiOn smart wellness ring. Free Vitality app included. Founder Edition limited to 2,000, launching first in North America with reservations open worldwide. Shipping starts mid-December 2026. A general wellness product, not a medical device."} path="/preorder" image="/og-preorder.jpg" />
+      <SEO title={"Pre-order aiOn - Reserve your Founder Edition Ring"} description={"Reserve your aiOn smart wellness ring. Free Vitality app included. Founder Edition, launching first in North America with reservations open worldwide. Shipping starts mid-December 2026. A general wellness product, not a medical device."} path="/preorder" image="/og-preorder.jpg" />
       <Header />
 
       <main className="pt-32 pb-32">
@@ -252,7 +251,7 @@ export default function PreOrderPage() {
                   .
                 </h1>
                 <p className="text-[16px] text-ink-soft max-w-xl mx-auto">
-                  Be among the first {FOUNDER_CAP.toLocaleString()} to wear the future of everyday wellness. No payment today, your place is held. Shipping starts mid-December 2026 in North America, and reservations are welcome worldwide.
+                  Be among the first to wear the future of everyday wellness. No payment today, your place is held. Shipping starts mid-December 2026 in North America, and reservations are welcome worldwide.
                 </p>
                 <p className="text-[12px] text-ink-muted max-w-xl mx-auto mt-4">
                   aiOn Ring is intended for general wellness purposes only and is not a medical device.

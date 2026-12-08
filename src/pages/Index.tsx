@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, ReactNode } from "react";
 import { SEO } from "@/components/SEO";
 import { motion, AnimatePresence, useInView, useMotionValue, useSpring } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
-import { Snowflake } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { LaunchStories } from "@/components/LaunchStories";
@@ -569,18 +568,6 @@ function Hero() {
         <div className="flex flex-col items-center text-center lg:col-start-1 lg:row-start-1 lg:items-start lg:self-end lg:text-left">
           <BrandReveal />
 
-          <motion.div
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white/70 px-4 py-1.5 shadow-sm backdrop-blur-sm"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.2 }}
-          >
-            <Snowflake className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-            <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-ink-soft">
-              Winter wellness season
-            </span>
-          </motion.div>
-
           <motion.h1
             className="text-[2rem] font-extralight leading-[1.1] tracking-tight sm:text-5xl lg:text-[2.5rem] xl:text-[2.75rem]"
             initial="hidden"
@@ -634,8 +621,8 @@ function Hero() {
             Reserve Yours
           </Link>
           <p className="mt-5 text-[10px] font-medium uppercase leading-relaxed tracking-[0.24em] text-ink-soft md:text-[11px]">
-            Founder Edition · Limited to 2,000
-            <span className="block">Launching first in North America · Global pre-orders welcome</span>
+            Founder Edition · Launching first in North America
+            <span className="block">Global pre-orders welcome</span>
           </p>
           <p className="mt-2 text-xs text-ink-muted md:text-sm">Free aiOn app included. No subscription required.</p>
 
@@ -666,7 +653,7 @@ function Hero() {
    ───────────────────────────────────────────── */
 function ExclusiveLaunchSection() {
   const facts = [
-    { k: "2,000", l: "Founder Edition", d: "One limited first release, held for our first owners by reservation." },
+    { k: "Founder Edition", l: "First release", d: "Our first release, held for our first owners by reservation." },
     { k: "North America", l: "First to receive", d: "An American brand. Our first rings are fulfilled here, before anywhere else." },
     { k: "Worldwide", l: "Reservations open", d: "Reserve from any country. International fulfillment follows the North American launch." },
   ];
@@ -1519,7 +1506,7 @@ function FinalCTA() {
 export const FAQS: { q: string; a: string }[] = [
   {
     q: "Where is aiOn available?",
-    a: "aiOn is an American brand launching first in North America, with a Founder Edition limited to 2,000 rings held by reservation. You can reserve from any country. Initial availability and fulfillment focus on North America, and reservations from other countries are fulfilled as each region opens.",
+    a: "aiOn is an American brand launching first in North America, with a Founder Edition held by reservation. You can reserve from any country. Initial availability and fulfillment focus on North America, and reservations from other countries are fulfilled as each region opens.",
   },
   {
     q: "What is the aiOn smart ring?",
