@@ -11,6 +11,7 @@ const productLinks: { label: string; href: string }[] = [
   { label: 'Sizing FAQ', href: '/faq' },
   { label: 'Sizing kit', href: '/sizing-kit' },
   { label: 'Smart Ring Guide', href: '/smart-ring-guide' },
+  { label: 'Blog & Insights', href: '/blog' },
 ];
 const companyLinks: { label: string; href: string }[] = [
   { label: 'About', href: '/' },

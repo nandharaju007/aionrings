@@ -8,6 +8,7 @@ const navLinks = [
   { href: '#signals', label: 'Signals' },
   { href: '/app', label: 'The App', route: true },
   { href: '#ring', label: 'The Ring' },
+  { href: '/blog', label: 'Insights', route: true },
   { href: '/partners', label: 'Partners', route: true },
   { href: '/preorder', label: 'Pre-Order', route: true },
 ];

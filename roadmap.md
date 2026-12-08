@@ -1,3 +1,12 @@
+# Blog & Insights (brief of Dec 8, 2026)
+- [x] Magazine-style /blog landing and article pages: categories, featured, reading time, team byline (aiOn Editorial Team, confirmed), related, sharing, structured data, sitemap, nav links.
+- [x] Write the 12 articles that rely only on facts already on the site (2,3,4,5,6,8,9,10,12,13,14,15); verify every external reference.
+- [x] Articles 1, 7 and 11 written with the known Band facts only.
+- [ ] Add the Band's confirmed features to articles 1 and 11 (waiting on the owner's list).
+- [x] Newsletter sign-up stored in Lovable Cloud with admin-only reads.
+- [ ] Launch kit in Files: per-article SEO sheet, captions, hooks, email teaser, visual concept; 90-day calendar; internal linking; measurement plan.
+- [ ] Owner's editorial approval before publishing (brief section 12).
+
 # Sizing accuracy
 ## December 2026 social campaign (Files only, no site changes)
 - [x] 10 images x 3 formats (4:5, 1:1, 9:16) with official logo lower-middle, www.aionrings.com and Pre-order Now.

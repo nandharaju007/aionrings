@@ -37,6 +37,9 @@ const ROUTES = [
   '/terms-of-service',
   '/accessibility',
   '/trademarks',
+  '/blog',
+  '/blog/meet-aion',
+  '/blog/hrv-explained',
 ];
 
 const REQUIRED_OG = ['og:title', 'og:description', 'og:type', 'og:url', 'og:image'];

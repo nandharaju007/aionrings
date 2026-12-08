@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -404,4 +405,20 @@
   .eyebrow {
     @apply text-[11px] font-semibold uppercase tracking-[0.28em] text-primary;
   }
+}
+
+/* Blog & Insights article body */
+@layer components {
+  .blog-body { @apply font-editorial text-[19px] leading-[1.75] text-ink-soft md:text-[20px]; }
+  .blog-body > p { @apply mt-6; }
+  .blog-body > p:first-child { @apply mt-0 text-ink; }
+  .blog-body > p:first-child::first-letter { @apply float-left mr-3 mt-1 text-[4.2rem] font-light leading-[0.82] text-ink; }
+  .blog-body h2 { @apply mt-14 text-3xl font-normal leading-tight text-ink md:text-[2.1rem]; }
+  .blog-body h3 { @apply mt-10 text-2xl font-normal leading-snug text-ink; }
+  .blog-body a { @apply text-ink underline decoration-primary/50 underline-offset-4 transition-colors hover:decoration-primary; }
+  .blog-body strong { @apply font-medium text-ink; }
+  .blog-body ul { @apply mt-6 list-disc space-y-2 pl-6 marker:text-primary/60; }
+  .blog-body ol { @apply mt-6 list-decimal space-y-2 pl-6 marker:text-ink-muted; }
+  .blog-body blockquote { @apply my-10 border-l-2 border-primary/50 pl-6 text-2xl font-light italic leading-snug text-ink; }
+  .blog-body hr { @apply my-12 border-border; }
 }

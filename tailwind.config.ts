@@ -85,6 +85,7 @@ export default {
         },
       },
       fontFamily: {
+        editorial: ["Newsreader", "Georgia", "serif"],
         sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
       },
       fontSize: {

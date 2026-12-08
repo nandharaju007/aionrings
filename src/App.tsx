@@ -7,6 +7,8 @@ import SmartRingGuidePage from "./pages/SmartRingGuidePage";
 import SleepTrackingRingPage from "./pages/guide/SleepTrackingRingPage";
 import RecoveryRingPage from "./pages/guide/RecoveryRingPage";
 import StressTrackingRingPage from "./pages/guide/StressTrackingRingPage";
+import BlogPage from "./pages/BlogPage";
+import BlogArticlePage from "./pages/BlogArticlePage";
 import { CartProvider } from "@/contexts/CartContext";
 import Index from "./pages/Index";
 import ShopPage from "./pages/ShopPage";
@@ -62,6 +64,8 @@ const App = () => (
             <Route path="/smart-ring-guide/sleep-tracking-ring" element={<SleepTrackingRingPage />} />
             <Route path="/smart-ring-guide/recovery-ring" element={<RecoveryRingPage />} />
             <Route path="/smart-ring-guide/stress-tracking-ring" element={<StressTrackingRingPage />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:slug" element={<BlogArticlePage />} />
             <Route path="/app" element={<AppDownloadPage />} />
             <Route path="/social-embeds" element={<SocialEmbedsPage />} />
             <Route path="/campaign" element={<CampaignPage />} />

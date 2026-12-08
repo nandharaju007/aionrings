@@ -14,3 +14,5 @@
 - Store sizing-kit shipping requests through a server-validated function with admin-only reads; a request must reach the fulfillment team rather than opening an email app.
 - Adapt sizing-kit first/last names and country-aware phone inputs to the existing request payload in a tested client helper; this preserves fulfillment storage while using international phone metadata.
 - Serve final campaign media through CDN pointers in a dedicated download catalog; use corrected final versions and fetch blobs for same-origin downloads.
+- Keep each blog article as one file in src/content/blog/posts named after its slug, registered in the blog index and rendered by the shared article page; the sitemap reads that folder, and marketing-kit fields stay in the same file so site copy and campaign copy cannot drift.
+- Store newsletter sign-ups in the insert-only newsletter_subscribers table with admin-only reads; visitors must never be able to read the list.
