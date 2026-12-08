@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { escapeHtml } from "../_shared/escape-html.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -101,10 +102,10 @@ Deno.serve(async (req) => {
     const primary = inserted[0];
     const totalRings = inserted.reduce((s, r) => s + (r.quantity ?? 0), 0);
     const itemsHtml = inserted
-      .map((r) => `<li style="margin:4px 0;">${r.quantity} × Size ${r.ring_size}${r.ring_color ? ` · ${r.ring_color}` : ""}, <span style="color:#4FB3FF;font-family:monospace;">${r.reservation_number}</span></li>`)
+      .map((r) => `<li style="margin:4px 0;">${escapeHtml(r.quantity)} × Size ${escapeHtml(r.ring_size)}${r.ring_color ? ` · ${escapeHtml(r.ring_color)}` : ""}, <span style="color:#4FB3FF;font-family:monospace;">${escapeHtml(r.reservation_number)}</span></li>`)
       .join("");
     const itemsPlain = inserted
-      .map((r) => `${r.quantity} × Size ${r.ring_size}${r.ring_color ? ` (${r.ring_color})` : ""}, ${r.reservation_number}`)
+      .map((r) => `${escapeHtml(r.quantity)} × Size ${escapeHtml(r.ring_size)}${r.ring_color ? ` (${escapeHtml(r.ring_color)})` : ""}, ${escapeHtml(r.reservation_number)}`)
       .join("<br>");
 
     const resendKey = Deno.env.get("RESEND_API_KEY");
@@ -118,8 +119,8 @@ Deno.serve(async (req) => {
               <div style="font-size:11px;letter-spacing:3px;color:#4FB3FF;text-transform:uppercase;margin-bottom:12px;">Your Rings</div>
               <ul style="list-style:none;padding:0;margin:0;color:#E8F0F9;font-size:14px;">${itemsHtml}</ul>
             </div>
-            <p style="color:#B8C5D3;line-height:1.7;font-size:14px;">Hi ${body.first_name}, we've secured <strong style="color:#fff;">${totalRings} × aiOn Ring${totalRings>1?"s":""}</strong>. You'll be among the first to receive shipping details as we approach launch.</p>
-            ${partner_name ? `<p style="color:#B8C5D3;line-height:1.7;font-size:14px;margin-top:16px;">Referred by <strong style="color:#fff;">${partner_name}</strong>, an official aiOn Partner.</p>` : ""}
+            <p style="color:#B8C5D3;line-height:1.7;font-size:14px;">Hi ${escapeHtml(body.first_name)}, we've secured <strong style="color:#fff;">${totalRings} × aiOn Ring${totalRings>1?"s":""}</strong>. You'll be among the first to receive shipping details as we approach launch.</p>
+            ${partner_name ? `<p style="color:#B8C5D3;line-height:1.7;font-size:14px;margin-top:16px;">Referred by <strong style="color:#fff;">${escapeHtml(partner_name)}</strong>, an official aiOn Partner.</p>` : ""}
             <p style="color:#5A6B7E;font-size:12px;margin-top:32px;">aiOn Health Science LLC · A Mazo Solutions Inc company</p>
           </div>
         </div>`;
@@ -148,10 +149,10 @@ Deno.serve(async (req) => {
           subject: `New reservation ${primary.reservation_number}${partner_name ? ` · ${partner_name}` : ""}`,
           html: `<div style="font-family:Inter,sans-serif;padding:20px;">
             <h2>New aiOn reservation</h2>
-            <p>${body.first_name} ${body.last_name} · ${body.email} · ${body.phone}</p>
+            <p>${escapeHtml(body.first_name)} ${escapeHtml(body.last_name)} · ${escapeHtml(body.email)} · ${escapeHtml(body.phone)}</p>
             <p>${itemsPlain}</p>
-            <p>${body.address}, ${body.city}, ${body.state} ${body.zip_code}, ${body.country}</p>
-            ${partner_name ? `<p><strong>Partner:</strong> ${partner_name} (${partner_code})</p>` : ""}
+            <p>${escapeHtml(body.address)}, ${escapeHtml(body.city)}, ${escapeHtml(body.state)} ${escapeHtml(body.zip_code)}, ${escapeHtml(body.country)}</p>
+            ${partner_name ? `<p><strong>Partner:</strong> ${escapeHtml(partner_name)} (${escapeHtml(partner_code)})</p>` : ""}
           </div>`,
         }),
       }).catch((e) => console.error("Resend internal send failed:", e));

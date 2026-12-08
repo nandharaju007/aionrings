@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { escapeHtml } from "../_shared/escape-html.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -60,12 +61,12 @@ Deno.serve(async (req) => {
       const html = `
         <div style="font-family:Inter,-apple-system,sans-serif;background:#0A1628;color:#E8F0F9;padding:40px 24px;">
           <div style="max-width:560px;margin:0 auto;background:linear-gradient(180deg,#0F1E33,#0A1628);border:1px solid rgba(79,179,255,0.15);border-radius:20px;padding:40px;">
-            <h1 style="font-size:26px;font-weight:300;margin:0 0 8px;">Thank you, ${data.contact_person}.</h1>
-            <p style="color:#8B9DAF;font-size:15px;margin:0 0 24px;">We've received your bulk reservation inquiry for ${data.business_name}.</p>
+            <h1 style="font-size:26px;font-weight:300;margin:0 0 8px;">Thank you, ${escapeHtml(data.contact_person)}.</h1>
+            <p style="color:#8B9DAF;font-size:15px;margin:0 0 24px;">We've received your bulk reservation inquiry for ${escapeHtml(data.business_name)}.</p>
             <div style="background:rgba(79,179,255,0.06);border:1px solid rgba(79,179,255,0.2);border-radius:14px;padding:20px;margin-bottom:24px;">
               <div style="font-size:11px;letter-spacing:3px;color:#4FB3FF;text-transform:uppercase;margin-bottom:6px;">Inquiry</div>
-              <div style="font-size:20px;font-weight:500;letter-spacing:2px;">${data.reservation_number}</div>
-              <div style="margin-top:10px;font-size:13px;color:#B8C5D3;">Estimated quantity: ${data.estimated_quantity}</div>
+              <div style="font-size:20px;font-weight:500;letter-spacing:2px;">${escapeHtml(data.reservation_number)}</div>
+              <div style="margin-top:10px;font-size:13px;color:#B8C5D3;">Estimated quantity: ${escapeHtml(data.estimated_quantity)}</div>
             </div>
             <p style="color:#B8C5D3;line-height:1.7;font-size:14px;">Our partnerships team will contact you regarding pricing and delivery.</p>
             <p style="color:#5A6B7E;font-size:12px;margin-top:32px;">aiOn Health Science LLC · A Mazo Solutions Inc company</p>

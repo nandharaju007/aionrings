@@ -43,6 +43,13 @@
       "when": 1796754402820,
       "tag": "0005_create_newsletter_subscribers",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796771065997,
+      "tag": "0006_tighten_role_check_sizing_settings_newsletter",
+      "breakpoints": true
     }
   ]
 }

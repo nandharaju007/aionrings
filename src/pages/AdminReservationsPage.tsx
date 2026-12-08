@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminSizingKitRequests } from "@/components/AdminSizingKitRequests";
 import { Button } from "@/components/ui/button";
+import { csvCell } from "@/lib/csv";
 import {
   Loader2,
   LogOut,
@@ -756,7 +757,7 @@ export default function AdminReservationsPage() {
       "engraving",
     ];
     const csv = [headers.join(",")]
-      .concat(data.map((r) => headers.map((h) => `"${String((r as any)[h] ?? "").replace(/"/g, '""')}"`).join(",")))
+      .concat(data.map((r) => headers.map((h) => csvCell((r as any)[h])).join(",")))
       .join("\n");
     const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
@@ -893,7 +894,7 @@ export default function AdminReservationsPage() {
         data.map((r) => {
           const itemsText = r.items.map((i) => `${i.ring_size} ${i.ring_color} x${i.quantity}`).join(" | ");
           const row = { ...r, items: itemsText } as any;
-          return headers.map((h) => `"${String(row[h] ?? "").replace(/"/g, '""')}"`).join(",");
+          return headers.map((h) => csvCell(row[h])).join(",");
         }),
       )
       .join("\n");
@@ -921,7 +922,7 @@ export default function AdminReservationsPage() {
       "notes",
     ];
     const csv = [headers.join(",")]
-      .concat(bulk.map((r) => headers.map((h) => `"${String((r as any)[h] ?? "").replace(/"/g, '""')}"`).join(",")))
+      .concat(bulk.map((r) => headers.map((h) => csvCell((r as any)[h])).join(",")))
       .join("\n");
     const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);

@@ -16,3 +16,5 @@
 - Serve final campaign media through CDN pointers in a dedicated download catalog; use corrected final versions and fetch blobs for same-origin downloads.
 - Keep each blog article as one file in src/content/blog/posts named after its slug, registered in the blog index and rendered by the shared article page; the sitemap reads that folder, and marketing-kit fields stay in the same file so site copy and campaign copy cannot drift.
 - Store newsletter sign-ups in the insert-only newsletter_subscribers table with admin-only reads; visitors must never be able to read the list.
+- Build every admin CSV export cell with the shared csvCell helper and every submitted value in an email body with the functions' shared escapeHtml; visitor-typed text must never run as a spreadsheet formula or email markup.
+- has_role answers only for the caller's own id or the server's service role, and sizing_settings is admin-read only; shoppers get sizing state through the ring-sizer function, never a direct table read.
