@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
-  Activity, AudioWaveform, BatteryMedium, CalendarHeart, Droplet, Droplets, Footprints, Heart, Moon,
-  ShoppingBag, Smartphone, Thermometer, TrendingUp, Utensils, type LucideIcon,
+  Activity, AudioWaveform, BatteryMedium, Bell, Brain, CalendarDays, CalendarHeart, Droplet, Droplets, Dumbbell,
+  FileHeart, Flame, Footprints, Gauge, Heart, HeartPulse, Hourglass, Moon, MoonStar, RefreshCw, ShoppingBag,
+  Smartphone, Sparkles, Sunrise, Sunset, Target, Thermometer, TrendingUp, Utensils, type LucideIcon,
 } from "lucide-react";
 
 export const NOT_MEDICAL_LINE = "aiOn is not a medical device. For wellness and informational use only.";
@@ -16,6 +17,7 @@ const RING: Feature[] = [
   { icon: Thermometer, label: "Skin temperature" },
   { icon: Footprints, label: "Steps" },
   { icon: Activity, label: "ECG on demand", note: "Rhythm Check, taken whenever you choose" },
+  { icon: Gauge, label: "Blood pressure trends", note: "Estimates; requires calibration with a cuff reading" },
   { icon: CalendarHeart, label: "Cycle tracking and women's health insights" },
   { icon: AudioWaveform, label: "HRV", badge: "Coming soon" },
 ];
@@ -39,6 +41,27 @@ const APP: { icon: LucideIcon; label: string }[] = [
   { icon: Utensils, label: "Nutrition logging" },
   { icon: CalendarHeart, label: "Women's health and cycle insights" },
   { icon: TrendingUp, label: "Sleep, activity and recovery trends" },
+];
+
+const SCORES: { icon: LucideIcon; label: string }[] = [
+  { icon: HeartPulse, label: "Vitality" },
+  { icon: RefreshCw, label: "Recovery" },
+  { icon: Brain, label: "Stress" },
+  { icon: Hourglass, label: "Health Age" },
+];
+
+const INSIGHTS: { icon: LucideIcon; label: string }[] = [
+  { icon: Sparkles, label: "Today's Insight" },
+  { icon: CalendarDays, label: "This Week" },
+  { icon: Sunrise, label: "Morning Briefing" },
+  { icon: Sunset, label: "Evening Reflection" },
+  { icon: MoonStar, label: "Sleep insights" },
+  { icon: FileHeart, label: "ECG Wellness Report" },
+  { icon: Utensils, label: "Nutrition insights" },
+  { icon: Dumbbell, label: "Workout insights" },
+  { icon: Target, label: "Quests" },
+  { icon: Flame, label: "XP and streaks" },
+  { icon: Bell, label: "Notifications" },
 ];
 
 function DeviceCard({ name, features }: { name: string; features: Feature[] }) {
@@ -81,6 +104,30 @@ export function AionTracks({ className = "" }: { className?: string }) {
 
         <div className="mx-auto mt-10 max-w-2xl md:mt-14">
           <DeviceCard name="aiOn Ring" features={RING} />
+        </div>
+
+        <div className="mt-6 rounded-3xl border border-border bg-white p-7 md:p-9">
+          <h3 className="text-2xl font-light text-ink">The four scores</h3>
+          <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {SCORES.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-canvas px-4 py-6 text-center">
+                <Icon aria-hidden="true" className="h-6 w-6 text-primary" />
+                <span className="text-base text-ink">{label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-6 rounded-3xl border border-border bg-white p-7 md:p-9">
+          <h3 className="text-2xl font-light text-ink">Insight features</h3>
+          <ul className="mt-6 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+            {INSIGHTS.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-4 border-b border-border py-3.5">
+                <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />
+                <span className="text-base text-ink">{label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="mt-6 rounded-3xl border border-border bg-canvas p-7 md:p-9">
