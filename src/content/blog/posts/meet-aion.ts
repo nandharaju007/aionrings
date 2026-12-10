@@ -54,7 +54,7 @@ We think that honesty is part of what makes a wellness product worth trusting. A
 
 ## An American brand, starting at home
 
-aiOn is an American wellness technology brand, and North America is where we are launching first. The first release is a Founder Edition limited to 2,000 rings, held by reservation, with shipping beginning in mid-December 2026.
+aiOn is an American wellness technology brand, and North America is where we are launching first. The first release is a Founder Edition, held by reservation, with shipping beginning in mid-December 2026.
 
 Reservations are open to everyone, wherever you live. Fulfillment simply begins in North America, and other countries follow as each region opens. There is no payment at the time you [reserve](/preorder).
 
@@ -66,7 +66,7 @@ And if you would rather just read, this journal is for that. We will write here 
   sources: [
     { label: "U.S. Food and Drug Administration: General Wellness, Policy for Low Risk Devices", url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/general-wellness-policy-low-risk-devices" },
   ],
-  cta: { heading: "Reserve your Founder Edition", text: "Limited to 2,000 rings. No payment today, and reservations are welcome from any country.", label: "Reserve yours", to: "/preorder" },
+  cta: { heading: "Reserve your Founder Edition", text: "No payment today, and reservations are welcome from any country.", label: "Reserve yours", to: "/preorder" },
   related: ["smart-ring-vs-smartwatch", "what-makes-a-smart-ring-worth-wearing", "future-of-wellness-is-personal"],
   marketing: {
     caption: "Most wearables hand you a dashboard. We wanted to hand you an answer. Meet aiOn: a titanium ring that turns your body's signals into trends you can read in a moment. Founder Edition, launching first in North America. Reservations open worldwide.",
