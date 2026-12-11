@@ -41,12 +41,14 @@ Deno.serve(async (req) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(parsed.data),
-      signal: AbortSignal.timeout(20_000),
+      signal: AbortSignal.timeout(60_000),
     });
     const data = await upstream.json().catch(() => null);
     if (!data) return json({ message: "The sizing-kit service returned an invalid response. Please try again." }, 502);
     return json(data, upstream.status);
-  } catch {
+  } catch (error) {
+    // Log the cause (never the payload) so a slow or unreachable order service is visible.
+    console.error("sizing kit forwarding failed", error instanceof Error ? `${error.name}: ${error.message}` : String(error));
     return json({ message: "Your request could not be saved. Please try again." }, 500);
   }
 });
