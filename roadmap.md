@@ -1,3 +1,9 @@
+# Public-form spam protection
+- [ ] Follow Cloudflare's official Turnstile guidance and inventory every public submission flow.
+- [ ] Add a shared Managed Turnstile widget and canonical server-side Siteverify validation to eligible public forms without changing pricing, Zelle, sizing-kit, customer records or business logic.
+- [ ] Protect pre-order, contact, newsletter, partner/bulk inquiry and any public ring-size or account registration submissions; leave admin-only workflows unchanged.
+- [ ] Test legitimate, missing, invalid, expired, duplicate and direct-API submissions; verify desktop and mobile behavior and document any external Azure enforcement gap.
+
 # Ring-only website update
 - [x] Remove aiOn Band product references and subscription mentions from public pages; preserve Ring features, styling and administration data.
 - [x] Verify the homepage at desktop, 677px and phone widths plus affected public pages; all five article tests passed.
