@@ -565,13 +565,13 @@ function Hero() {
         }}
       />
 
-      <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-x-14 gap-y-8 px-6 pt-20 pb-10 md:pt-24 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_auto] lg:gap-y-6 lg:pb-12 lg:pt-24">
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-x-12 gap-y-7 px-6 pt-20 pb-10 md:pt-24 lg:grid-cols-2 xl:grid-cols-[0.88fr_1.12fr] lg:grid-rows-[auto_auto_auto] lg:gap-y-6 lg:pb-12 lg:pt-24 2xl:max-w-[1440px] 2xl:gap-x-20">
         {/* Brand, season label and headline */}
-        <div className="flex flex-col items-center text-center lg:col-start-1 lg:row-start-1 lg:items-start lg:self-end lg:text-left">
+        <div className="order-1 flex flex-col items-center text-center lg:order-none lg:col-start-1 lg:row-start-1 lg:items-start lg:self-end lg:text-left">
           <BrandReveal />
 
           <motion.h1
-            className="text-[2rem] font-extralight leading-[1.1] tracking-tight sm:text-5xl lg:text-[2.5rem] xl:text-[2.75rem]"
+            className="text-[2rem] font-extralight leading-[1.1] tracking-tight sm:text-5xl lg:text-[2.25rem] xl:whitespace-nowrap xl:text-[2.5rem] 2xl:text-[2.75rem]"
             initial="hidden"
             animate="show"
             variants={{ show: { transition: { staggerChildren: 0.16 } } }}
@@ -596,7 +596,7 @@ function Hero() {
 
         {/* Product display: directly under the headline on phones, right column on desktop */}
         <motion.div
-          className="lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          className="order-3 lg:order-none lg:col-start-2 lg:row-span-3 lg:row-start-1"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
@@ -606,14 +606,14 @@ function Hero() {
 
         {/* Description, reserve button and availability */}
         <motion.div
-          className="flex flex-col items-center text-center lg:col-start-1 lg:row-start-2 lg:items-start lg:self-start lg:text-left"
+          className="order-2 flex flex-col items-center text-center lg:order-none lg:col-start-1 lg:row-start-2 lg:items-start lg:self-start lg:text-left"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.9 }}
         >
           <p className="max-w-xl text-base font-light leading-relaxed text-ink-soft md:text-lg">
-            Sculpted in aircraft-grade titanium. A discreet smart ring that turns sleep, recovery
-            and stress into one clear answer each morning.
+            Sculpted in aircraft-grade titanium. A discreet smart ring and app that turn your
+            body's signals into four wellness scores and personal insights, every day.
           </p>
           <Link
             to="/preorder"
@@ -622,7 +622,17 @@ function Hero() {
           >
             Reserve Yours
           </Link>
-          <p className="mt-5 text-[10px] font-medium uppercase leading-relaxed tracking-[0.24em] text-ink-soft md:text-[11px]">
+        </motion.div>
+
+        {/* Availability and finishes: after the product display on phones */}
+        <motion.div
+          className="order-4 flex flex-col items-center text-center lg:order-none lg:col-start-1 lg:row-start-3 lg:items-start lg:self-start lg:text-left"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 1.1 }}
+        >
+          <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-ink-muted">Know Yourself. Live Better.</p>
+          <p className="mt-3 text-[10px] font-medium uppercase leading-relaxed tracking-[0.24em] text-ink-soft md:text-[11px]">
             Founder Edition · Launching first in North America
             <span className="block">Global pre-orders welcome</span>
           </p>

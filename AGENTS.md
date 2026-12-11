@@ -20,3 +20,4 @@
 - Build every admin CSV export cell with the shared csvCell helper and every submitted value in an email body with the functions' shared escapeHtml; visitor-typed text must never run as a spreadsheet formula or email markup.
 - has_role answers only for the caller's own id or the server's service role, and sizing_settings is admin-read only; shoppers get sizing state through the ring-sizer function, never a direct table read.
 - Choose the homepage top product display with the single HERO_DISPLAY value in src/lib/hero-display.ts, rendered by HeroShowcase; seasonal visuals and wording must be removable without touching the layout.
+- Keep the homepage signals, scores and insight samples as data lists in HeroEcosystem, labelled illustrative, auto-rotating only while visible and never under reduced motion; product facts change there without touching layout or animation.

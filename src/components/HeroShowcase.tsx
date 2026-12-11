@@ -6,6 +6,7 @@ import open640 from "@/assets/hero/gift-box-open-640.webp";
 import closed1152 from "@/assets/hero/gift-box-closed-1152.webp";
 import closed640 from "@/assets/hero/gift-box-closed-640.webp";
 import heroStudio from "@/assets/hero-concept-studio-v3.jpg";
+import { HeroEcosystem } from "@/components/HeroEcosystem";
 
 const SIZES = "(min-width: 1024px) 460px, (min-width: 640px) 400px, 280px";
 const FRAME =
@@ -78,13 +79,13 @@ export function HeroShowcase({ display = HERO_DISPLAY }: { display?: HeroDisplay
     />
   );
 
-  if (display === "standard") {
+  if (display === "standard" || display === "ecosystem") {
+    const eco = display === "ecosystem";
     return (
       <figure className="relative">
         {glow}
         <div
-          className="relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[32px] shadow-[0_40px_90px_-40px_rgba(24,60,140,0.45)] ring-1 ring-black/5 sm:max-w-[520px] lg:max-w-none"
-          style={{ aspectRatio: "5 / 4" }}
+          className={`relative mx-auto w-full overflow-hidden rounded-[32px] shadow-[0_40px_90px_-40px_rgba(24,60,140,0.45)] ring-1 ring-black/5 ${eco ? "aspect-[5/4] max-w-[640px] sm:aspect-[16/9] lg:max-w-none" : "aspect-[5/4] max-w-[420px] sm:max-w-[520px] lg:max-w-none"}`}
           data-testid="hero-hand-photo"
         >
           <img
@@ -104,16 +105,25 @@ export function HeroShowcase({ display = HERO_DISPLAY }: { display?: HeroDisplay
           <div className="pointer-events-none absolute inset-x-0 top-4 z-10 flex justify-center px-3 sm:top-5">
             <HeroInsightTicker />
           </div>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 pb-4 sm:gap-x-5 sm:pb-5">
+          {!eco && <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 pb-4 sm:gap-x-5 sm:pb-5">
             {VITALS.map((m) => (
               <span key={m.l} className="flex items-baseline gap-1.5 text-[11px] tracking-wide sm:text-[13px]">
                 <span style={{ color: "rgba(255,255,255,0.78)" }}>{m.l}</span>
                 <span style={{ color: "#fff", fontVariantNumeric: "tabular-nums" }}>{m.v}</span>
               </span>
             ))}
-          </div>
+          </div>}
         </div>
-        <figcaption className="mt-3 text-center text-[11px] text-ink-muted">Sample readings shown for illustration.</figcaption>
+        {eco && (
+          <div className="relative z-10 mx-auto -mt-10 w-[calc(100%-1rem)] max-w-[620px] sm:-mt-12 sm:w-[calc(100%-3rem)] lg:max-w-none">
+            <HeroEcosystem />
+          </div>
+        )}
+        <figcaption className="mt-3 text-center text-[11px] leading-relaxed text-ink-muted">
+          {eco
+            ? "Sample readings, scores and insights shown for illustration. aiOn is not a medical device. For wellness and informational use only."
+            : "Sample readings shown for illustration."}
+        </figcaption>
       </figure>
     );
   }
