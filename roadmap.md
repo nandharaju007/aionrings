@@ -3,7 +3,8 @@
 - [x] Add a shared Managed Turnstile widget and canonical server-side Siteverify validation with action and approved-hostname checks; preserve pricing, Zelle, customer records and sizing-kit payloads.
 - [x] Protect pre-order, contact, newsletter, partner/bulk inquiry, sizing-kit, photo sizing, virtual try-on and both legacy public reservation endpoints; no public customer registration exists.
 - [x] Pass 805 frontend tests and six server verification tests; verify all current form flows with intercepted responses, direct missing/invalid token rejection, direct newsletter-write denial and mobile layouts without runtime errors.
-- [ ] Complete one human interactive fresh-token submission and replay check (blocked: Cloudflare would not complete its checkbox in the automated headless browser); preview domains also need the owner's confirmation in Cloudflare.
+- [x] Owner confirmed both preview hostnames are allowed on the existing Turnstile widget.
+- [ ] Complete one human interactive fresh-token submission and replay check (blocked: the automated headless check renders the widget but Cloudflare displays "Unable to connect to website"; no successful fresh token was obtained).
 - [ ] Enforce Turnstile inside Azure's original web-order and sizing-kit endpoints (blocked: external service code is unavailable). The verified Lovable functions protect the website path, but direct legacy Azure posts remain an external enforcement gap.
 
 # Ring-only website update
