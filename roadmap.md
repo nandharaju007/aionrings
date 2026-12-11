@@ -1,8 +1,10 @@
 # Public-form spam protection
-- [ ] Follow Cloudflare's official Turnstile guidance and inventory every public submission flow.
-- [ ] Add a shared Managed Turnstile widget and canonical server-side Siteverify validation to eligible public forms without changing pricing, Zelle, sizing-kit, customer records or business logic.
-- [ ] Protect pre-order, contact, newsletter, partner/bulk inquiry and any public ring-size or account registration submissions; leave admin-only workflows unchanged.
-- [ ] Test legitimate, missing, invalid, expired, duplicate and direct-API submissions; verify desktop and mobile behavior and document any external Azure enforcement gap.
+- [x] Follow Cloudflare's official Turnstile guidance and inventory every public submission flow; admin-only forms and the non-submitting checkout mockup are excluded.
+- [x] Add a shared Managed Turnstile widget and canonical server-side Siteverify validation with action and approved-hostname checks; preserve pricing, Zelle, customer records and sizing-kit payloads.
+- [x] Protect pre-order, contact, newsletter, partner/bulk inquiry, sizing-kit, photo sizing, virtual try-on and both legacy public reservation endpoints; no public customer registration exists.
+- [x] Pass 805 frontend tests and six server verification tests; verify all current form flows with intercepted responses, direct missing/invalid token rejection, direct newsletter-write denial and mobile layouts without runtime errors.
+- [ ] Complete one human interactive fresh-token submission and replay check (blocked: Cloudflare would not complete its checkbox in the automated headless browser); preview domains also need the owner's confirmation in Cloudflare.
+- [ ] Enforce Turnstile inside Azure's original web-order and sizing-kit endpoints (blocked: external service code is unavailable). The verified Lovable functions protect the website path, but direct legacy Azure posts remain an external enforcement gap.
 
 # Ring-only website update
 - [x] Remove aiOn Band product references and subscription mentions from public pages; preserve Ring features, styling and administration data.

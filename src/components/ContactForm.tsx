@@ -1,11 +1,17 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { validateEmail } from '@/lib/email';
 import { toast } from 'sonner';
+import { TurnstileField, type TurnstileFieldHandle } from '@/components/TurnstileField';
+import { TURNSTILE_FIELD, TURNSTILE_SITE_KEY } from '@/lib/turnstile';
+import { publicFunctionError } from '@/lib/function-errors';
 
 export const ContactForm = () => {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [sending, setSending] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaError, setCaptchaError] = useState<string | null>(null);
+  const captchaRef = useRef<TurnstileFieldHandle>(null);
 
   const emailCheck = validateEmail(form.email);
   const emailHint = form.email.trim() && !emailCheck.ok ? emailCheck.message : null;
@@ -18,17 +24,24 @@ export const ContactForm = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!valid || sending) return;
+    if (!captchaToken) {
+      setCaptchaError('Please complete the security check before sending.');
+      return;
+    }
     setSending(true);
     try {
-      const { error } = await supabase.functions.invoke('send-contact-message', { body: form });
+      const { error } = await supabase.functions.invoke('send-contact-message', {
+        body: { ...form, [TURNSTILE_FIELD]: captchaToken },
+      });
       if (error) throw error;
       toast.success("Message sent, we'll reply to you shortly.");
       setForm({ name: '', email: '', subject: '', message: '' });
     } catch (err) {
       console.error('contact form failed:', err);
-      toast.error('Could not send your message. Please email contact@aionrings.com directly.');
+      toast.error(await publicFunctionError(err, 'Could not send your message. Please email contact@aionrings.com directly.'));
     } finally {
       setSending(false);
+      captchaRef.current?.reset();
     }
   };
 
@@ -72,6 +85,14 @@ export const ContactForm = () => {
         onChange={(e) => setForm({ ...form, message: e.target.value })}
         required
       />
+      <TurnstileField
+        ref={captchaRef}
+        siteKey={TURNSTILE_SITE_KEY}
+        action="contact"
+        onTokenChange={setCaptchaToken}
+        onError={setCaptchaError}
+      />
+      {captchaError && <p role="alert" className="text-[13px] text-destructive">{captchaError}</p>}
       <button
         type="submit"
         disabled={!valid || sending}

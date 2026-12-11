@@ -15,7 +15,8 @@
 - Adapt sizing-kit first/last names and country-aware phone inputs to the existing request payload in a tested client helper; this preserves fulfillment storage while using international phone metadata.
 - Serve final campaign media through CDN pointers in a dedicated download catalog; use corrected final versions and fetch blobs for same-origin downloads.
 - Keep each blog article as one file in src/content/blog/posts named after its slug, registered in the blog index and rendered by the shared article page; the sitemap reads that folder, and marketing-kit fields stay in the same file so site copy and campaign copy cannot drift.
-- Store newsletter sign-ups in the insert-only newsletter_subscribers table with admin-only reads; visitors must never be able to read the list.
+- Protect every public submission function with the shared TurnstileField widget and server-side verifyTurnstile helper, checking success, the surface-specific action and an approved frontend hostname; reset each widget after failures because tokens are single-use and never automatically replay protected requests.
+- Store newsletter sign-ups in newsletter_subscribers through the verified subscribe-newsletter function with admin-only reads; direct visitor inserts stay revoked so the CAPTCHA cannot be bypassed through the table API.
 - Build every admin CSV export cell with the shared csvCell helper and every submitted value in an email body with the functions' shared escapeHtml; visitor-typed text must never run as a spreadsheet formula or email markup.
 - has_role answers only for the caller's own id or the server's service role, and sizing_settings is admin-read only; shoppers get sizing state through the ring-sizer function, never a direct table read.
 - Choose the homepage top product display with the single HERO_DISPLAY value in src/lib/hero-display.ts, rendered by HeroShowcase; seasonal visuals and wording must be removable without touching the layout.

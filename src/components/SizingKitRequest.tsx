@@ -5,6 +5,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatKitPhone, kitContactForSubmission, kitPhoneExample } from "@/lib/kit-contact";
 import { COUNTRY_ISO2, PHONE_CODE_OPTIONS } from "@/lib/dial-codes";
 import sizingKitBox from "@/assets/sizing-kit-box.jpg.asset.json";
+import { TurnstileField, type TurnstileFieldHandle } from "@/components/TurnstileField";
+import { TURNSTILE_FIELD, TURNSTILE_SITE_KEY } from "@/lib/turnstile";
 
 const fields = [
   { key: "firstName", label: "First name", autoComplete: "given-name", max: 49, placeholder: "Jane" },
@@ -57,6 +59,9 @@ export function SizingKitRequest() {
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
   const formRef = useRef<HTMLFormElement>(null);
   const thanksRef = useRef<HTMLDivElement>(null);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaError, setCaptchaError] = useState<string | null>(null);
+  const captchaRef = useRef<TurnstileFieldHandle>(null);
 
   const markTouched = useCallback((key: FieldKey) => {
     setTouched((previous) => (previous[key] ? previous : { ...previous, [key]: true }));
@@ -95,6 +100,10 @@ export function SizingKitRequest() {
     if (!parsed.data) {
       setTouched(Object.fromEntries(fields.map((field) => [field.key, true])));
       setError("Please fix the highlighted fields above.");
+      return;
+    }
+    if (!captchaToken) {
+      setCaptchaError("Please complete the security check before requesting your kit.");
       return;
     }
     formRef.current?.requestSubmit();
@@ -149,16 +158,24 @@ export function SizingKitRequest() {
             setError("Please fix the highlighted fields above.");
             return;
           }
+          if (!captchaToken) {
+            setCaptchaError("Please complete the security check before requesting your kit.");
+            return;
+          }
           setBusy(true);
           setError("");
+          setCaptchaError(null);
           setTouched({});
           try {
             const response = await fetch(
-              "https://aionringcloudservice-csbbbub5bxc0c9cw.canadacentral-01.azurewebsites.net/api/sizing-kits",
+              `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/submit-sizing-kit`,
               {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(parsed.data),
+                headers: {
+                  "Content-Type": "application/json",
+                  apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+                },
+                body: JSON.stringify({ ...parsed.data, [TURNSTILE_FIELD]: captchaToken }),
               },
             );
             const data = await response.json().catch(() => null);
@@ -166,6 +183,7 @@ export function SizingKitRequest() {
             setSent(true);
           } catch {
             setError("Your request could not be saved. Please try again.");
+            captchaRef.current?.reset();
           } finally {
             setBusy(false);
           }
@@ -288,6 +306,16 @@ export function SizingKitRequest() {
             </div>
           );
         })}
+        <div className="col-span-2">
+          <TurnstileField
+            ref={captchaRef}
+            siteKey={TURNSTILE_SITE_KEY}
+            action="sizing_kit"
+            onTokenChange={setCaptchaToken}
+            onError={setCaptchaError}
+          />
+          {captchaError && <p role="alert" className="mt-2 text-sm text-destructive">{captchaError}</p>}
+        </div>
         {error && (
           <p role="alert" className="col-span-2 text-sm text-destructive">
             {error}

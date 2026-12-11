@@ -90,15 +90,8 @@ export async function streamImage(
   if (streamError) throw new Error(streamError);
 
   if (!sawAnyEvent) {
-    const replay = await send(false);
-    if (!replay.ok) {
-      throw new Error(`Preview failed (${replay.status})`);
-    }
-    const json = (await replay.json()) as { data?: { b64_json?: string }[] };
-    const b64 = json.data?.[0]?.b64_json;
-    if (!b64) throw new Error("Preview returned no image");
-    onFrame(`data:image/png;base64,${b64}`, true);
-    return;
+    // Turnstile tokens are single-use, so never replay this request automatically.
+    throw new Error("Preview returned no image. Please complete a new security check and try again.");
   }
   if (!sawCompleted) throw new Error("Preview ended before it finished");
 }

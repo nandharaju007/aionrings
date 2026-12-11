@@ -11,6 +11,8 @@ import ringRose from "@/assets/ring-finish-rose.png";
 import { addressRules, SHIPPING_COUNTRIES as COUNTRIES, PREORDER_PHONE_OPTIONS as PHONE_CODE_OPTIONS } from "@/lib/international-address";
 import { validatePreorder } from "@/lib/preorder-validation";
 import { PhysicalRingSizer } from "@/components/PhysicalRingSizer";
+import { TurnstileField, type TurnstileFieldHandle } from "@/components/TurnstileField";
+import { TURNSTILE_FIELD, TURNSTILE_SITE_KEY } from "@/lib/turnstile";
 
 
 const GRADIENT = "linear-gradient(135deg,#00A9E0,#1878E0,#6D28D9)";
@@ -85,6 +87,9 @@ export default function PreOrderPage() {
   const [error, setError] = useState<string | null>(null);
   const [confirmed, setConfirmed] = useState<{ name: string; partner?: string | null } | null>(null);
   const [partner, setPartner] = useState<{ code: string; name: string } | null>(null);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaError, setCaptchaError] = useState<string | null>(null);
+  const captchaRef = useRef<TurnstileFieldHandle>(null);
 
   useEffect(() => {
     document.title = "Pre-Order aiOn Ring - Founder Edition";
@@ -172,18 +177,27 @@ export default function PreOrderPage() {
       revealErrors();
       return;
     }
+    if (!captchaToken) {
+      setCaptchaError("Please complete the security check before reserving.");
+      return;
+    }
     setSubmitting(true);
     setError(null);
+    setCaptchaError(null);
     try {
       const response = await fetch(
-        "https://aionringcloudservice-csbbbub5bxc0c9cw.canadacentral-01.azurewebsites.net/api/web-orders",
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/submit-web-order`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          },
           body: JSON.stringify({
             ...parsed.data,
             referral_source: form.referral_source.trim() || referral || "Self",
             partner_code: partner?.code ?? partnerCode,
+            [TURNSTILE_FIELD]: captchaToken,
           }),
         },
       );
@@ -193,6 +207,7 @@ export default function PreOrderPage() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      captchaRef.current?.reset();
     } finally {
       setSubmitting(false);
     }
@@ -596,6 +611,15 @@ export default function PreOrderPage() {
                       </div>
                     )}
                   </Section>
+
+                  <TurnstileField
+                    ref={captchaRef}
+                    siteKey={TURNSTILE_SITE_KEY}
+                    action="preorder"
+                    onTokenChange={setCaptchaToken}
+                    onError={setCaptchaError}
+                  />
+                  {captchaError && <p role="alert" className="text-[13px] text-destructive">{captchaError}</p>}
 
                   {error && (
                     <div className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-[13px] text-red-600">

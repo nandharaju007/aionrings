@@ -1,6 +1,9 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { validateEmail } from "@/lib/email";
+import { TurnstileField, type TurnstileFieldHandle } from "@/components/TurnstileField";
+import { TURNSTILE_FIELD, TURNSTILE_SITE_KEY } from "@/lib/turnstile";
+import { publicFunctionError } from "@/lib/function-errors";
 
 type State = "idle" | "sending" | "done";
 
@@ -8,6 +11,9 @@ export function NewsletterSignup({ source }: { source: string }) {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<State>("idle");
   const [error, setError] = useState<string | null>(null);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaError, setCaptchaError] = useState<string | null>(null);
+  const captchaRef = useRef<TurnstileFieldHandle>(null);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -17,16 +23,25 @@ export function NewsletterSignup({ source }: { source: string }) {
       setError(check.message ?? "Please enter a valid email address.");
       return;
     }
-    setError(null);
-    setState("sending");
-    const { error: dbError } = await supabase.from("newsletter_subscribers").insert({ email: value, source: source.slice(0, 120) });
-    // 23505: this address is already on the list, which is a success for the reader.
-    if (dbError && dbError.code !== "23505") {
-      setState("idle");
-      setError("We couldn't save that just now. Please try again.");
+    if (!captchaToken) {
+      setCaptchaError("Please complete the security check before subscribing.");
       return;
     }
-    setState("done");
+    setError(null);
+    setCaptchaError(null);
+    setState("sending");
+    try {
+      const { error: submitError } = await supabase.functions.invoke("subscribe-newsletter", {
+        body: { email: value, source: source.slice(0, 120), [TURNSTILE_FIELD]: captchaToken },
+      });
+      if (submitError) throw submitError;
+      setState("done");
+    } catch (submitError) {
+      setState("idle");
+      setError(await publicFunctionError(submitError, "We couldn't save that just now. Please try again."));
+    } finally {
+      captchaRef.current?.reset();
+    }
   }
 
   return (
@@ -43,31 +58,42 @@ export function NewsletterSignup({ source }: { source: string }) {
           You're on the list. Thank you for reading.
         </p>
       ) : (
-        <form onSubmit={onSubmit} noValidate className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row">
-          <label htmlFor="newsletter-email" className="sr-only">
-            Email address
-          </label>
-          <input
-            id="newsletter-email"
-            type="email"
-            autoComplete="email"
-            placeholder="you@example.com"
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              if (error) setError(null);
-            }}
-            aria-invalid={!!error}
-            aria-describedby={error ? "newsletter-error" : undefined}
-            className={`h-12 flex-1 rounded-full border bg-canvas px-5 text-[15px] text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-primary/40 ${error ? "border-destructive" : "border-border"}`}
+        <form onSubmit={onSubmit} noValidate className="mx-auto mt-8 max-w-md">
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <label htmlFor="newsletter-email" className="sr-only">
+              Email address
+            </label>
+            <input
+              id="newsletter-email"
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (error) setError(null);
+              }}
+              aria-invalid={!!error}
+              aria-describedby={error ? "newsletter-error" : undefined}
+              className={`h-12 flex-1 rounded-full border bg-canvas px-5 text-[15px] text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-primary/40 ${error ? "border-destructive" : "border-border"}`}
+            />
+            <button
+              type="submit"
+              disabled={state === "sending"}
+              className="h-12 rounded-full bg-ink px-7 text-[14px] font-medium text-canvas transition-opacity hover:opacity-90 disabled:opacity-60"
+            >
+              {state === "sending" ? "Joining…" : "Subscribe"}
+            </button>
+          </div>
+          <TurnstileField
+            ref={captchaRef}
+            siteKey={TURNSTILE_SITE_KEY}
+            action="newsletter"
+            onTokenChange={setCaptchaToken}
+            onError={setCaptchaError}
+            className="mt-4 text-left"
           />
-          <button
-            type="submit"
-            disabled={state === "sending"}
-            className="h-12 rounded-full bg-ink px-7 text-[14px] font-medium text-canvas transition-opacity hover:opacity-90 disabled:opacity-60"
-          >
-            {state === "sending" ? "Joining…" : "Subscribe"}
-          </button>
+          {captchaError && <p role="alert" className="mt-2 text-left text-[13px] text-destructive">{captchaError}</p>}
         </form>
       )}
       {error && (

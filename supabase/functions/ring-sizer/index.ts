@@ -2,6 +2,7 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { summarizeWithReference, qualityFlags, estimateSize, type Point, type ChartRow } from "./measurement.ts";
+import { verifyTurnstile } from "../_shared/turnstile.ts";
 
 const GATEWAY_URL = "https://ai.gateway.lovable.dev/v1/responses";
 const MODEL = "openai/gpt-6-astra";
@@ -83,10 +84,25 @@ Deno.serve(async (req) => {
     new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
   try {
+    const form = await req.formData();
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    let benchCaller = false;
+    if (form.get("bench") === "1") {
+      const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
+      const { data: u } = await admin.auth.getUser(token);
+      if (u?.user) {
+        const { data: isAdmin } = await admin.rpc("has_role", { _user_id: u.user.id, _role: "admin" });
+        benchCaller = isAdmin === true;
+      }
+      if (!benchCaller) return json({ error: "Admin sign-in required for the test bench." }, 403);
+    } else {
+      const verification = await verifyTurnstile(req, form.get("cf-turnstile-response"), "ring_sizing");
+      if (!verification.ok) return json({ error: verification.message }, 403);
+    }
+
     const apiKey = Deno.env.get("LOVABLE_API_KEY");
     if (!apiKey) return json({ error: "AI service is not configured." }, 500);
 
-    const form = await req.formData();
     const image = form.get("image");
     const parsed = Dimensions.safeParse({ width: form.get("img_width"), height: form.get("img_height"), finger: form.get("finger") ?? "index" });
     if (!parsed.success) return json({ error: "Please upload a photo with valid dimensions and choose a finger." }, 400);
@@ -163,18 +179,7 @@ Deno.serve(async (req) => {
     const flags = qualityFlags(readings, W, H, width);
     if (width === null && !flags.length) flags.push("inconsistent");
 
-    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
     const { data: settings } = await admin.from("sizing_settings").select("show_sizes, size_chart, chart_version").eq("id", true).maybeSingle();
-    let benchCaller = false;
-    if (form.get("bench") === "1") {
-      const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
-      const { data: u } = await admin.auth.getUser(token);
-      if (u?.user) {
-        const { data: isAdmin } = await admin.rpc("has_role", { _user_id: u.user.id, _role: "admin" });
-        benchCaller = isAdmin === true;
-      }
-      if (!benchCaller) return json({ error: "Admin sign-in required for the test bench." }, 403);
-    }
     const estimate = width === null ? null : estimateSize(width, (settings?.size_chart ?? []) as ChartRow[]);
     const reveal = benchCaller || settings?.show_sizes === true;
     return json({

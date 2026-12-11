@@ -1,3 +1,5 @@
+import { verifyTurnstile } from "../_shared/turnstile.ts";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -33,6 +35,15 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
+    const incoming = await req.formData();
+    const verification = await verifyTurnstile(req, incoming.get("cf-turnstile-response"), "ring_try_on");
+    if (!verification.ok) {
+      return new Response(JSON.stringify({ error: verification.message }), {
+        status: 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const apiKey = Deno.env.get("LOVABLE_API_KEY");
     if (!apiKey) {
       return new Response(JSON.stringify({ error: "AI service is not configured." }), {
@@ -41,7 +52,6 @@ Deno.serve(async (req) => {
       });
     }
 
-    const incoming = await req.formData();
     const image = incoming.get("image");
     const finish = String(incoming.get("finish") ?? "Midnight Black");
     const streaming = incoming.get("stream") !== "false";

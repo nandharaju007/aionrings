@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { CameraCapture } from '@/components/CameraCapture';
 import { isPhoneDevice } from '@/lib/phone-camera';
 import { FLAG_HELP, formatUs } from '@/lib/sizing-flags';
+import { TurnstileField, type TurnstileFieldHandle } from '@/components/TurnstileField';
+import { TURNSTILE_SITE_KEY } from '@/lib/turnstile';
 
 const FINGERS = ['index', 'middle', 'ring'] as const;
 
@@ -37,6 +39,9 @@ export function RingSizer({ compact = false, collapsible = false }: { compact?: 
   const [cameraOn, setCameraOn] = useState(false);
   const [cameraSession, setCameraSession] = useState(0);
   const [phoneCamera] = useState(() => isPhoneDevice(navigator));
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaError, setCaptchaError] = useState<string | null>(null);
+  const captchaRef = useRef<TurnstileFieldHandle>(null);
 
   useEffect(() => {
     if (!preview) return;
@@ -69,13 +74,19 @@ export function RingSizer({ compact = false, collapsible = false }: { compact?: 
 
   const run = async () => {
     if (!file || loading) return;
+    if (!captchaToken) {
+      setCaptchaError('Please complete the security check before checking your photo.');
+      return;
+    }
     setLoading(true);
+    setCaptchaError(null);
     setError(null);
     setResult(null);
 
     const form = new FormData();
     form.append('image', file, file.name || 'hand.jpg');
     form.append('finger', finger);
+    form.append('cf-turnstile-response', captchaToken);
     let size: { w: number; h: number } | null = null;
     if (!size) {
       try {
@@ -101,6 +112,7 @@ export function RingSizer({ compact = false, collapsible = false }: { compact?: 
       setResult(data);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not check your photo. Please try again.');
+      captchaRef.current?.reset();
     } finally {
       setLoading(false);
     }
@@ -113,6 +125,8 @@ export function RingSizer({ compact = false, collapsible = false }: { compact?: 
     setError(null);
     setCameraOn(false);
     setCameraSession((session) => session + 1);
+    setCaptchaError(null);
+    captchaRef.current?.reset();
     if (inputRef.current) inputRef.current.value = '';
   };
 
@@ -200,6 +214,15 @@ export function RingSizer({ compact = false, collapsible = false }: { compact?: 
               ))}
             </div>
           </fieldset>
+          <TurnstileField
+            ref={captchaRef}
+            siteKey={TURNSTILE_SITE_KEY}
+            action="ring_sizing"
+            onTokenChange={setCaptchaToken}
+            onError={setCaptchaError}
+            className="mt-5"
+          />
+          {captchaError && <p role="alert" className="mt-2 text-sm text-destructive">{captchaError}</p>}
           <Button type="button" onClick={run} disabled={loading} className="mt-5 h-12 w-full">
             {loading ? <Loader2 className="animate-spin" /> : <Ruler />}
             {loading ? 'Checking your photo…' : 'Check photo'}

@@ -2,6 +2,8 @@ import { useRef, useState } from 'react';
 import { Upload, Sparkles, RotateCcw, Download, X } from 'lucide-react';
 import { streamImage } from '@/lib/stream-image';
 import { Button } from '@/components/ui/button';
+import { TurnstileField, type TurnstileFieldHandle } from '@/components/TurnstileField';
+import { TURNSTILE_SITE_KEY } from '@/lib/turnstile';
 
 const FINISHES = ['Midnight Black', 'Titanium Silver', 'Rose Gold'];
 
@@ -17,6 +19,9 @@ export function RingTryOn() {
   const [isFinal, setIsFinal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaError, setCaptchaError] = useState<string | null>(null);
+  const captchaRef = useRef<TurnstileFieldHandle>(null);
 
   const pickFile = (selected: File | undefined) => {
     if (!selected) return;
@@ -37,7 +42,12 @@ export function RingTryOn() {
 
   const run = async () => {
     if (!file || loading) return;
+    if (!captchaToken) {
+      setCaptchaError('Please complete the security check before creating your preview.');
+      return;
+    }
     setLoading(true);
+    setCaptchaError(null);
     setError(null);
     setResult(null);
     setIsFinal(false);
@@ -45,6 +55,7 @@ export function RingTryOn() {
     const form = new FormData();
     form.append('image', file, file.name || 'hand.png');
     form.append('finish', finish);
+    form.append('cf-turnstile-response', captchaToken);
 
     try {
       await streamImage(
@@ -62,6 +73,7 @@ export function RingTryOn() {
       );
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not create the preview. Please try again.');
+      captchaRef.current?.reset();
     } finally {
       setLoading(false);
     }
@@ -73,6 +85,8 @@ export function RingTryOn() {
     setResult(null);
     setIsFinal(false);
     setError(null);
+    setCaptchaError(null);
+    captchaRef.current?.reset();
     if (inputRef.current) inputRef.current.value = '';
   };
 
@@ -170,6 +184,15 @@ export function RingTryOn() {
             </div>
           </div>
 
+          <TurnstileField
+            ref={captchaRef}
+            siteKey={TURNSTILE_SITE_KEY}
+            action="ring_try_on"
+            onTokenChange={setCaptchaToken}
+            onError={setCaptchaError}
+            className="mt-6"
+          />
+          {captchaError && <p role="alert" className="mt-2 text-sm text-destructive">{captchaError}</p>}
           <div className="flex flex-wrap gap-3 mt-6">
             <button
               type="button"

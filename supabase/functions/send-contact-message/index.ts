@@ -1,3 +1,5 @@
+import { verifyTurnstile } from "../_shared/turnstile.ts";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -7,13 +9,19 @@ const corsHeaders = {
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-interface Payload { name: string; email: string; subject?: string; message: string }
+interface Payload { name: string; email: string; subject?: string; message: string; "cf-turnstile-response"?: string }
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
     const b = (await req.json()) as Partial<Payload>;
+    const verification = await verifyTurnstile(req, b["cf-turnstile-response"], "contact");
+    if (!verification.ok) {
+      return new Response(JSON.stringify({ error: verification.message }), {
+        status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
     const name = (b.name ?? "").trim();
     const email = (b.email ?? "").trim().toLowerCase();
     const subject = (b.subject ?? "").trim().slice(0, 150);

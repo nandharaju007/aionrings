@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { escapeHtml } from "../_shared/escape-html.ts";
+import { verifyTurnstile } from "../_shared/turnstile.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -20,6 +21,7 @@ interface Payload {
   items: Array<{ ring_size: string; ring_color?: string; quantity: number }>;
   referral_source?: string;
   partner_code?: string;
+  "cf-turnstile-response"?: string;
 }
 
 function isValid(p: Partial<Payload>): p is Payload {
@@ -47,6 +49,13 @@ Deno.serve(async (req) => {
 
   try {
     const body = (await req.json()) as Partial<Payload>;
+    const verification = await verifyTurnstile(req, body["cf-turnstile-response"], "preorder");
+    if (!verification.ok) {
+      return new Response(JSON.stringify({ error: verification.message }), {
+        status: 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
     if (!isValid(body)) {
       return new Response(JSON.stringify({ error: "Invalid input" }), {
         status: 400,

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Header } from '@/components/Header';
 import { SEO } from '@/components/SEO';
@@ -6,6 +6,9 @@ import { Footer } from '@/components/Footer';
 import { supabase } from '@/integrations/supabase/client';
 import { validateEmail } from '@/lib/email';
 import { Handshake, Users, Building2, ArrowRight, Check, Loader2, QrCode, Sparkles } from 'lucide-react';
+import { TurnstileField, type TurnstileFieldHandle } from '@/components/TurnstileField';
+import { TURNSTILE_FIELD, TURNSTILE_SITE_KEY } from '@/lib/turnstile';
+import { publicFunctionError } from '@/lib/function-errors';
 
 const GRADIENT = 'linear-gradient(135deg,#00A9E0,#1878E0,#6D28D9)';
 const RING_SIZES = ['6', '7', '8', '9', '10', '11', '12', '13'];
@@ -32,6 +35,9 @@ export default function PartnersPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaError, setCaptchaError] = useState<string | null>(null);
+  const captchaRef = useRef<TurnstileFieldHandle>(null);
 
   useEffect(() => {
     document.title = 'aiOn Partner Program - Wellness & Lifestyle Partners';
@@ -51,7 +57,11 @@ export default function PartnersPage() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!canSubmit || submitting) return;
-    setSubmitting(true); setError(null);
+    if (!captchaToken) {
+      setCaptchaError('Please complete the security check before submitting.');
+      return;
+    }
+    setSubmitting(true); setError(null); setCaptchaError(null);
     try {
       const breakdown = Object.fromEntries(
         Object.entries(form.size_breakdown).filter(([, n]) => n > 0)
@@ -65,6 +75,7 @@ export default function PartnersPage() {
           estimated_quantity: form.estimated_quantity,
           notes: form.notes || undefined,
           size_breakdown: Object.keys(breakdown).length ? breakdown : undefined,
+          [TURNSTILE_FIELD]: captchaToken,
         },
       });
       if (error) throw error;
@@ -72,7 +83,8 @@ export default function PartnersPage() {
       setDone(data.reservation_number);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+      setError(await publicFunctionError(err, 'Something went wrong. Please try again.'));
+      captchaRef.current?.reset();
     } finally {
       setSubmitting(false);
     }
@@ -160,6 +172,14 @@ export default function PartnersPage() {
                     className="mt-1.5 w-full rounded-xl border border-border bg-white px-4 py-3 text-[15px] text-ink focus:ring-2 focus:ring-primary/20 focus:border-primary focus:outline-none transition-all"
                   />
                 </div>
+                <TurnstileField
+                  ref={captchaRef}
+                  siteKey={TURNSTILE_SITE_KEY}
+                  action="partner_inquiry"
+                  onTokenChange={setCaptchaToken}
+                  onError={setCaptchaError}
+                />
+                {captchaError && <p role="alert" className="text-[13px] text-destructive">{captchaError}</p>}
                 {error && <div className="rounded-xl border border-red-500/30 bg-red-50 px-4 py-3 text-[13px] text-red-600">{error}</div>}
                 <p className="text-[12px] text-ink-muted">We'll contact you regarding pricing and delivery.</p>
                 <button
