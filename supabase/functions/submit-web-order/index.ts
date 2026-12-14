@@ -1,6 +1,6 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3.25.76";
-import { notifyOwner } from "npm:@lovable.dev/email-js@0.20.0";
+import { sendOrderNotice } from "../_shared/order-notice.ts";
 import { verifyTurnstile } from "../_shared/turnstile.ts";
 import { RING_PREORDER_PRICE } from "../_shared/pricing.ts";
 
@@ -29,7 +29,7 @@ const orderSchema = z.object({
   })).min(1).max(10),
 });
 
-/** Tells the project's owner about a recorded reservation. Never throws: the shopper's answer does not depend on it. */
+/** Tells the orders inbox about a recorded reservation. Never throws: the shopper's answer does not depend on it. */
 async function emailOwner(order: z.infer<typeof orderSchema>, saved: unknown) {
   try {
     const rec = (saved && typeof saved === "object" ? saved : {}) as Record<string, unknown>;
@@ -37,9 +37,9 @@ async function emailOwner(order: z.infer<typeof orderSchema>, saved: unknown) {
     const ref = [inner.orderNumber, inner.order_number, inner.reservation_number, inner.id, inner._id]
       .find((v) => typeof v === "string" || typeof v === "number");
     const rings = order.items.reduce((n, i) => n + i.quantity, 0);
-    const lines = order.items.map((i) => `- ${i.quantity} x size ${i.ring_size}, ${FINISH[i.ring_color] ?? i.ring_color}`);
+    const ringLines = order.items.map((i) => `- ${i.quantity} x size ${i.ring_size}, ${FINISH[i.ring_color] ?? i.ring_color}`);
     const place = [order.address, order.city, order.state, order.zip_code, order.country].filter(Boolean).join(", ");
-    const text = [
+    const lines = [
       ref ? `Reservation: ${ref}` : null,
       `Name: ${order.first_name} ${order.last_name}`,
       `Email: ${order.email}`,
@@ -47,19 +47,21 @@ async function emailOwner(order: z.infer<typeof orderSchema>, saved: unknown) {
       `Ship to: ${place}`,
       "",
       `Rings (${rings}):`,
-      ...lines,
+      ...ringLines,
       "",
       `Pre-order total: $${rings * RING_PREORDER_PRICE} ($${RING_PREORDER_PRICE} per ring, before taxes and shipping). No payment taken.`,
       `How they heard about aiOn: ${order.referral_source}`,
       order.partner_code ? `Partner code: ${order.partner_code}` : null,
       "",
       "Reply to this email to answer the customer. The full record is in Admin > Reservations.",
-    ].filter((l) => l !== null).join("\n");
-    const result = await notifyOwner(
-      { subject: `New aiOn Ring reservation: ${rings} ring${rings === 1 ? "" : "s"}`, text, replyTo: order.email },
-      { apiKey: Deno.env.get("LOVABLE_API_KEY"), idempotencyKey: `web-order-${ref ?? crypto.randomUUID()}` },
-    );
-    console.log("owner notification", JSON.stringify(result));
+    ].filter((l): l is string => l !== null);
+    await sendOrderNotice({
+      subject: `New aiOn Ring reservation: ${rings} ring${rings === 1 ? "" : "s"}`,
+      heading: "New aiOn Ring reservation",
+      lines,
+      replyTo: order.email,
+      idempotencyKey: `web-order-${ref ?? crypto.randomUUID()}`,
+    });
   } catch (error) {
     console.error("owner notification failed", error instanceof Error ? error.message : String(error));
   }

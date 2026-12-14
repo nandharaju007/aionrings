@@ -1,6 +1,6 @@
 // Stripe tells us here when a payment link was paid. The sender is proven by its signature.
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { notifyOwner } from "npm:@lovable.dev/email-js@0.20.0";
+import { sendOrderNotice } from "../_shared/order-notice.ts";
 import { type StripeEnv, verifyWebhook } from "../_shared/stripe.ts";
 
 let _supabase: ReturnType<typeof createClient> | null = null;
@@ -11,7 +11,7 @@ function getSupabase() {
   return _supabase;
 }
 
-/** Marks the reservation's payment request paid, once, and tells the owner. */
+/** Marks the reservation's payment request paid, once, and tells the orders inbox. */
 async function fulfil(session: any, env: StripeEnv) {
   const requestId = session.metadata?.payment_request_id;
   if (!requestId || !/^[0-9a-f-]{36}$/.test(requestId)) {
@@ -35,7 +35,7 @@ async function fulfil(session: any, env: StripeEnv) {
   try {
     const row = data as Record<string, any>;
     const paid = ((session.amount_total ?? row.amount_cents) / 100).toFixed(2);
-    const text = [
+    const lines = [
       env === "sandbox" ? "TEST PAYMENT: no real money moved." : null,
       `Reservation: ${String(row.order_id).slice(-8)}`,
       `Name: ${row.customer_name}`,
@@ -44,11 +44,14 @@ async function fulfil(session: any, env: StripeEnv) {
       `Paid: $${paid} (tax included, if any)`,
       "",
       "The reservation now shows as Paid in Admin > Reservations and is ready to ship.",
-    ].filter((l) => l !== null).join("\n");
-    await notifyOwner(
-      { subject: `${env === "sandbox" ? "[Test] " : ""}aiOn Ring paid: ${row.customer_name}`, text, replyTo: row.customer_email },
-      { apiKey: Deno.env.get("LOVABLE_API_KEY"), idempotencyKey: `payment-${row.id}` },
-    );
+    ].filter((l): l is string => l !== null);
+    await sendOrderNotice({
+      subject: `${env === "sandbox" ? "[Test] " : ""}aiOn Ring paid: ${row.customer_name}`,
+      heading: env === "sandbox" ? "Test payment received" : "Payment received",
+      lines,
+      replyTo: row.customer_email,
+      idempotencyKey: `payment-${row.id}`,
+    });
   } catch (e) {
     console.error("owner payment notification failed", e instanceof Error ? e.message : String(e));
   }
