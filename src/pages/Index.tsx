@@ -20,6 +20,7 @@ import videoRestSilver from "@/assets/video-life-rest-silver.mp4.asset.json";
 import { HERO_DISPLAY } from "@/lib/hero-display";
 import { HeroIntelligence } from "@/components/HeroIntelligence";
 import { HeroStory } from "@/components/HeroStory";
+import { PriceOffer } from "@/components/PriceOffer";
 import ringMidnight from "@/assets/ring-finish-midnight.png";
 import ringSilver from "@/assets/ring-finish-silver.png";
 import ringRose from "@/assets/ring-finish-rose.png";
@@ -704,6 +705,10 @@ function ExclusiveLaunchSection() {
           ))}
         </div>
 
+        <FadeUp delay={0.3} className="mx-auto mt-10 max-w-2xl rounded-3xl border border-border bg-canvas px-6 py-10 text-center shadow-sm md:mt-14 md:px-10 md:py-12">
+          <PriceOffer />
+        </FadeUp>
+
         <FadeUp delay={0.4} className="mt-10 text-center md:mt-12">
           <Link
             to="/preorder"
@@ -711,7 +716,7 @@ function ExclusiveLaunchSection() {
           >
             Reserve your Founder Edition
           </Link>
-          <p className="mt-4 text-xs text-ink-muted">No payment today · Shipping starts mid-December 2026</p>
+          <p className="mt-4 text-xs text-ink-muted">Pre-order price $199 · No payment today · Shipping starts mid-December 2026</p>
         </FadeUp>
       </div>
     </section>

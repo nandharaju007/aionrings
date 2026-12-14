@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView, useReducedMotion } from "framer-motion";
+import { PriceOffer } from "@/components/PriceOffer";
 import morning1600 from "@/assets/hero/story-morning-1600.webp";
 import morning960 from "@/assets/hero/story-morning-960.webp";
 import together1600 from "@/assets/hero/story-together-1600.webp";
@@ -108,7 +109,11 @@ export function HeroStory({ brand }: { brand: ReactNode }) {
             Intelligence you can wear, for the moments that matter most.
           </motion.p>
 
-          <motion.div {...enter(0.85)} className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+          <motion.div {...enter(0.8)} className="mt-6">
+            <PriceOffer variant="hero" />
+          </motion.div>
+
+          <motion.div {...enter(0.85)} className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <Link
               to="/preorder"
               className="inline-flex min-h-[48px] items-center justify-center rounded-full px-8 text-base font-medium text-white transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1878E0] focus-visible:ring-offset-2"

@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { RING_MSRP, RING_PREORDER_PRICE, RING_SAVING, RING_PERCENT_OFF } from "../_shared/pricing.ts";
 import { escapeHtml } from "../_shared/escape-html.ts";
 import { verifyTurnstile } from "../_shared/turnstile.ts";
 
@@ -127,6 +128,8 @@ Deno.serve(async (req) => {
             <div style="background:rgba(79,179,255,0.06);border:1px solid rgba(79,179,255,0.2);border-radius:14px;padding:24px;margin-bottom:24px;">
               <div style="font-size:11px;letter-spacing:3px;color:#4FB3FF;text-transform:uppercase;margin-bottom:12px;">Your Rings</div>
               <ul style="list-style:none;padding:0;margin:0;color:#E8F0F9;font-size:14px;">${itemsHtml}</ul>
+              <p style="margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(79,179,255,0.2);color:#E8F0F9;font-size:14px;">Pre-order total: <strong style="color:#fff;font-size:18px;">$${totalRings * RING_PREORDER_PRICE}</strong> <span style="color:#8B9DAF;text-decoration:line-through;">$${totalRings * RING_MSRP}</span></p>
+              <p style="margin:6px 0 0;color:#8B9DAF;font-size:12px;">$${RING_PREORDER_PRICE} per ring on pre-order (planned retail price $${RING_MSRP}, ${RING_PERCENT_OFF}% off, you save $${totalRings * RING_SAVING}). Before taxes and shipping. No payment has been taken.</p>
             </div>
             <p style="color:#B8C5D3;line-height:1.7;font-size:14px;">Hi ${escapeHtml(body.first_name)}, we've secured <strong style="color:#fff;">${totalRings} × aiOn Ring${totalRings>1?"s":""}</strong>. You'll be among the first to receive shipping details as we approach launch.</p>
             ${partner_name ? `<p style="color:#B8C5D3;line-height:1.7;font-size:14px;margin-top:16px;">Referred by <strong style="color:#fff;">${escapeHtml(partner_name)}</strong>, an official aiOn Partner.</p>` : ""}

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { RING_PREORDER_PRICE } from "@/lib/pricing";
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
@@ -33,7 +34,7 @@ export default function ShopPage() {
     addItem({
       id: 'aion-ring',
       name: 'aiOn Ring',
-      price: 399,
+      price: RING_PREORDER_PRICE,
       size: selectedSize,
       finish: selectedFinish,
       image: ringProduct,

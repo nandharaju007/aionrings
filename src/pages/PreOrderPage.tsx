@@ -13,6 +13,8 @@ import { validatePreorder } from "@/lib/preorder-validation";
 import { PhysicalRingSizer } from "@/components/PhysicalRingSizer";
 import { TurnstileField, type TurnstileFieldHandle } from "@/components/TurnstileField";
 import { TURNSTILE_FIELD, TURNSTILE_SITE_KEY } from "@/lib/turnstile";
+import { PriceOffer } from "@/components/PriceOffer";
+import { RING_MSRP, RING_PREORDER_PRICE, orderTotals, usd } from "@/lib/pricing";
 
 
 const GRADIENT = "linear-gradient(135deg,#00A9E0,#1878E0,#6D28D9)";
@@ -122,6 +124,7 @@ export default function PreOrderPage() {
   const swipeStart = useRef<number | null>(null);
   const stepPreview = (d: number) => setPreviewIdx((i) => (i + d + RING_COLORS.length) % RING_COLORS.length);
   const totalRings = items.reduce((s, i) => s + (i.quantity || 0), 0);
+  const totals = orderTotals(totalRings);
 
   const update = <K extends keyof FormState>(k: K, v: FormState[K]) => {
     setForm((p) => {
@@ -222,7 +225,7 @@ export default function PreOrderPage() {
       <main className="pt-32 pb-32">
         <div className="mx-auto max-w-[1360px] px-6">
           {confirmed ? (
-            <ConfirmationCard name={confirmed.name} partner={confirmed.partner} />
+            <ConfirmationCard name={confirmed.name} partner={confirmed.partner} rings={totalRings} />
           ) : (
             <>
               {partner && (
@@ -269,6 +272,7 @@ export default function PreOrderPage() {
                 <p className="text-[16px] text-ink-soft max-w-xl mx-auto">
                   Be among the first to wear the future of everyday wellness. No payment today, your place is held. Shipping starts mid-December 2026 in North America, and reservations are welcome worldwide.
                 </p>
+                <PriceOffer className="mt-8" />
                 <p className="text-[12px] text-ink-muted max-w-xl mx-auto mt-4">
                   aiOn Ring is intended for general wellness purposes only and is not a medical device.
                 </p>
@@ -318,19 +322,21 @@ export default function PreOrderPage() {
                       <div className="text-right">
                         <div className="text-[11px] uppercase tracking-[3px] text-ink-muted">Total</div>
                         <div className="text-[15px] font-medium mt-1 text-ink">
-                          {totalRings} ring{totalRings === 1 ? "" : "s"}
+                          {totalRings} ring{totalRings === 1 ? "" : "s"} · {usd(totals.total)}
                         </div>
                       </div>
                     </div>
                   </div>
 
 
+                  <OrderSummary rings={totalRings} className="mt-6" />
+
                   {/* Trust */}
                   <div className="mt-8 grid grid-cols-3 gap-3">
                     {[
                       { icon: ShieldCheck, label: "No payment today" },
                       { icon: Truck, label: "Priority shipping" },
-                      { icon: Sparkles, label: "Founder pricing" },
+                      { icon: Sparkles, label: `Pre-order price ${usd(RING_PREORDER_PRICE)}` },
                     ].map(({ icon: Icon, label }) => (
                       <div
                         key={label}
@@ -628,6 +634,16 @@ export default function PreOrderPage() {
                     </div>
                   )}
 
+                  <p data-testid="preorder-total-line" className="text-center text-[14px] text-ink">
+                    Pre-order total{" "}
+                    <span className="font-semibold">{usd(totals.total)}</span>{" "}
+                    <span className="text-ink-soft">
+                      <span className="sr-only">Planned retail price </span>
+                      <s>{usd(totals.retail)}</s>
+                    </span>{" "}
+                    <span className="font-medium text-primary">You save {usd(totals.saving)}</span>
+                  </p>
+
                   <button
                     type="button"
                     onClick={requestReservation}
@@ -920,7 +936,41 @@ function CountryInput({
   );
 }
 
-function ConfirmationCard({ name, partner }: { name: string; partner?: string | null }) {
+function OrderSummary({ rings, className = "" }: { rings: number; className?: string }) {
+  const t = orderTotals(rings);
+  return (
+    <div data-testid="order-summary" className={`rounded-2xl border border-border bg-white p-5 text-left shadow-sm ${className}`}>
+      <div className="text-[11px] font-semibold uppercase tracking-[3px] text-ink-muted">Order summary</div>
+      <dl className="mt-4 space-y-2.5 text-[14px]">
+        <div className="flex items-baseline justify-between gap-4">
+          <dt className="text-ink-soft">
+            aiOn Ring × {t.rings}
+            <span className="block text-[12px] text-ink-muted">{usd(RING_PREORDER_PRICE)} each on pre-order</span>
+          </dt>
+          <dd className="text-right">
+            <span className="text-ink-soft">
+              <span className="sr-only">Planned retail price </span>
+              <s>{usd(t.retail)}</s>
+            </span>
+          </dd>
+        </div>
+        <div className="flex items-baseline justify-between gap-4">
+          <dt className="text-primary">Pre-order saving</dt>
+          <dd className="font-medium text-primary">−{usd(t.saving)}</dd>
+        </div>
+        <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3">
+          <dt className="font-medium text-ink">Pre-order total</dt>
+          <dd className="text-2xl font-light text-ink">{usd(t.total)}</dd>
+        </div>
+      </dl>
+      <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">
+        Planned retail price {usd(RING_MSRP)} per ring. Before taxes and shipping. No payment today.
+      </p>
+    </div>
+  );
+}
+
+function ConfirmationCard({ name, partner, rings }: { name: string; partner?: string | null; rings: number }) {
   return (
     <div className="max-w-2xl mx-auto text-center">
       <div
@@ -939,8 +989,9 @@ function ConfirmationCard({ name, partner }: { name: string; partner?: string | 
           <div className="text-[16px] font-medium text-ink">{partner}</div>
         </div>
       )}
+      {rings > 0 && <OrderSummary rings={rings} className="mx-auto mb-6 max-w-sm" />}
       <p className="text-[13px] text-ink-soft mb-8 max-w-md mx-auto">
-        We'll contact you soon regarding pricing, availability and delivery.
+        Your pre-order price of {usd(RING_PREORDER_PRICE)} per ring is held. We'll contact you soon with payment and delivery details.
       </p>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
         <Link
