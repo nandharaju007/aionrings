@@ -1,12 +1,13 @@
 project_id = "xvptoliekcgoaiihvjzs"
-[functions.create-payment-request]
-verify_jwt = false
 
-[functions.payment-request]
-verify_jwt = false
-
-[functions.create-checkout]
-verify_jwt = false
-
-[functions.payments-webhook]
-verify_jwt = false
+[functions]
+  [functions.auth-email-hook]
+    verify_jwt = false
+  [functions.create-checkout]
+    verify_jwt = false
+  [functions.create-payment-request]
+    verify_jwt = false
+  [functions.payment-request]
+    verify_jwt = false
+  [functions.payments-webhook]
+    verify_jwt = false
