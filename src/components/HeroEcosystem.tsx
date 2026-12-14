@@ -11,23 +11,23 @@ const PURPLE = "#6D28D9";
 const GRADIENT = `linear-gradient(120deg, ${BLUE}, ${PURPLE})`;
 
 type Wave = "pulse" | "wave" | "trend";
-type Signal = { short: string; name: string; value: string; note?: string; icon: LucideIcon; wave: Wave; soon?: boolean };
+export type Signal = { short: string; name: string; value: string; benefit: string; tint: string; note?: string; icon: LucideIcon; wave: Wave; soon?: boolean };
 
 /** Sensing layer: what the ring tracks. Values are samples. */
-const SIGNALS: Signal[] = [
-  { short: "Heart rate", name: "Heart Rate", value: "62 bpm", icon: Heart, wave: "pulse" },
-  { short: "Blood oxygen", name: "Blood Oxygen (SpO₂)", value: "98%", icon: Droplets, wave: "wave" },
-  { short: "Sleep", name: "Sleep", value: "7h 40m", icon: Moon, wave: "wave" },
-  { short: "Skin temp", name: "Skin Temperature", value: "36.7°", icon: Thermometer, wave: "trend" },
-  { short: "Steps", name: "Steps and Activity", value: "8,240", icon: Footprints, wave: "trend" },
-  { short: "ECG", name: "ECG on Demand", value: "On demand", note: "Rhythm Check, taken whenever you choose.", icon: Activity, wave: "pulse" },
-  { short: "Blood pressure", name: "Blood Pressure Trends", value: "Trends", note: "Estimates; requires calibration with a cuff reading.", icon: Gauge, wave: "trend" },
-  { short: "Cycle", name: "Cycle Tracking", value: "Insights", note: "With women's health insights.", icon: Flower2, wave: "wave" },
-  { short: "HRV", name: "Heart Rate Variability (HRV)", value: "Coming soon", note: "Not available yet.", icon: Waves, wave: "wave", soon: true },
+export const SIGNALS: Signal[] = [
+  { short: "Heart rate", name: "Heart Rate", benefit: "See how your heart responds to rest, movement and everyday moments.", tint: "#C2557A", value: "62 bpm", icon: Heart, wave: "pulse" },
+  { short: "Blood oxygen", name: "Blood Oxygen (SpO₂)", benefit: "Follow your blood oxygen trends over time.", tint: "#1E9BD7", value: "98%", icon: Droplets, wave: "wave" },
+  { short: "Sleep", name: "Sleep", benefit: "Understand your nights, so your days feel better.", tint: "#4F5BD5", value: "7h 40m", icon: Moon, wave: "wave" },
+  { short: "Skin temp", name: "Skin Temperature", benefit: "Notice shifts from your own baseline.", tint: "#C98545", value: "36.7°", icon: Thermometer, wave: "trend" },
+  { short: "Steps", name: "Steps and Activity", benefit: "See how much you move, every day.", tint: "#17998F", value: "8,240", icon: Footprints, wave: "trend" },
+  { short: "ECG", name: "ECG on Demand", benefit: "A Rhythm Check, taken whenever you choose.", tint: "#1878E0", value: "On demand", note: "Rhythm Check, taken whenever you choose.", icon: Activity, wave: "pulse" },
+  { short: "Blood pressure", name: "Blood Pressure Trends", benefit: "Follow your trends over time. Estimates; requires calibration with a cuff reading.", tint: "#7A4FD6", value: "Trends", note: "Estimates; requires calibration with a cuff reading.", icon: Gauge, wave: "trend" },
+  { short: "Cycle", name: "Cycle Tracking", benefit: "Cycle tracking with women's health insights.", tint: "#B05FB4", value: "Insights", note: "With women's health insights.", icon: Flower2, wave: "wave" },
+  { short: "HRV", name: "Heart Rate Variability (HRV)", benefit: "Coming soon. Not available yet.", tint: "#7C8798", value: "Coming soon", note: "Not available yet.", icon: Waves, wave: "wave", soon: true },
 ];
 
 /** Intelligence layer: the four scores. Numbers are samples. */
-const SCORES = [
+export const SCORES = [
   { name: "Vitality", value: "84", fill: 0.84, note: "Understand your overall daily wellness.", icon: Sparkles },
   { name: "Recovery", value: "78", fill: 0.78, note: "Understand your body's readiness and recovery.", icon: BatteryCharging },
   { name: "Stress", value: "32", fill: 0.32, note: "Gain insights into your stress patterns.", icon: Wind },
@@ -35,7 +35,7 @@ const SCORES = [
 ];
 
 /** Experience layer: insight features in the app. Messages are samples. */
-const FEATURES: { name: string; sample: string; icon: LucideIcon }[] = [
+export const FEATURES: { name: string; sample: string; icon: LucideIcon }[] = [
   { name: "Today's Insight", sample: "Recovery is trending up, so your body is ready for more today.", icon: Lightbulb },
   { name: "This Week", sample: "Sleep quality improved 12% this week.", icon: CalendarDays },
   { name: "Morning Briefing", sample: "Good morning. You slept 7h 40m and woke up well rested.", icon: Sunrise },

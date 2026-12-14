@@ -17,6 +17,8 @@ import appScreenQuest from "@/assets/app-screen-quest.png";
 import appScreenSleep from "@/assets/app-screen-sleep.png";
 import videoMoveBlack from "@/assets/video-life-move-black.mp4.asset.json";
 import videoRestSilver from "@/assets/video-life-rest-silver.mp4.asset.json";
+import { HERO_DISPLAY } from "@/lib/hero-display";
+import { HeroIntelligence } from "@/components/HeroIntelligence";
 import ringMidnight from "@/assets/ring-finish-midnight.png";
 import ringSilver from "@/assets/ring-finish-silver.png";
 import ringRose from "@/assets/ring-finish-rose.png";
@@ -32,14 +34,14 @@ import videoRunTrail from "@/assets/video-run-trail.mp4.asset.json";
 /* ─────────────────────────────────────────────
    Brand reveal, "ai · O(ring) · n" draws itself in
    ───────────────────────────────────────────── */
-function BrandReveal() {
+function BrandReveal({ center = false }: { center?: boolean }) {
   const letter = {
     hidden: { opacity: 0, y: 14, filter: "blur(6px)" },
     show: { opacity: 1, y: 0, filter: "blur(0px)" },
   };
   return (
     <motion.div
-      className="mb-5 flex flex-col items-center lg:items-start"
+      className={`mb-5 flex flex-col items-center ${center ? "" : "lg:items-start"}`}
       initial="hidden"
       animate="show"
       variants={{ show: { transition: { staggerChildren: 0.18, delayChildren: 0.15 } } }}
@@ -549,6 +551,7 @@ function NatureBand({
    Hero
    ───────────────────────────────────────────── */
 function Hero() {
+  if (HERO_DISPLAY === "intelligence") return <HeroIntelligence brand={<BrandReveal />} />;
   const finishes = [
     { src: ringMidnight, name: "Midnight" },
     { src: ringSilver, name: "Silver" },

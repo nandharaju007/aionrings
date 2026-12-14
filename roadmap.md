@@ -96,3 +96,7 @@
 - [x] Reduce photo sizing to photo, finger check, and physical fit confirmation.
 - [x] Remove duplicate instructions and optional card-marking controls from the main flow.
 - [x] Verify upload, capture, retake, result, and chart navigation on phone and desktop.
+
+## Homepage top section: Intelligence Orbit (Dec 13)
+- [x] Floating real ring with nine signals, finish picker, four scores, app insights and four sample moments.
+- [x] Check desktop, laptop, tablet, phone, reduced motion and keyboard use.
