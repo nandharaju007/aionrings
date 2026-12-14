@@ -1401,76 +1401,6 @@ function RingSection() {
 }
 
 /* ─────────────────────────────────────────────
-   Section 8, Plans (no prices)
-   ───────────────────────────────────────────── */
-function PlansSection() {
-  const plans = [
-    { tag: "FREE WITH EVERY RING", name: "aiOn Vitals", tease: "The essentials. Free.", accent: C.blue, features: ["Heart Rate · HRV", "SpO₂ · Temperature", "Sleep · Recovery", "Stress · Vitality Score", "Daily Quest · XP", "aiOn Vitals app"] },
-    { tag: "", name: "aiOn Vitals + Insights", tease: "Trends. Coaching. History.", accent: C.purple, highlight: true, features: ["Everything in Vitals", "Insights · Trends", "Sleep Coaching", "Goal Tracking", "Full History"] },
-    { tag: "MOST COMPLETE", name: "aiOn Vitals + Insights + Premium", tease: "AI coaching. Deeper trends.", accent: C.gold, features: ["Everything in Insights", "AI Wellness Coach", "Wellness Trend Alerts", "BP trend (EST) · Glucose trend (EST)", "Heart Rhythm Insight", "Priority Support"] },
-  ];
-  const [open, setOpen] = useState<number | null>(null);
-  return (
-    <section className={`relative overflow-hidden ${SECTION}`} style={{ background: "linear-gradient(180deg,#F6F8FC 0%, #FFFFFF 100%)" }}>
-      <div className="container mx-auto px-6 relative z-10">
-        <FadeUp className="text-center max-w-2xl mx-auto">
-          <h2 className="text-4xl md:text-6xl font-extralight text-ink leading-[1.05]">
-            <WordStagger text="Start free." /><br /><WordStagger text="Unlock more when ready." delay={0.15} />
-          </h2>
-        </FadeUp>
-        <div className="mt-10 md:mt-12 grid md:grid-cols-3 gap-6 items-stretch">
-          {plans.map((p, i) => {
-            const isOpen = open === i;
-            return (
-              <motion.div key={i}
-                className={`relative rounded-3xl border p-8 backdrop-blur-xl flex flex-col ${p.highlight ? "md:scale-105" : ""}`}
-                style={{ borderColor: p.highlight ? `${p.accent}55` : "#E3E9F2", background: "#FFFFFF", boxShadow: p.highlight ? `0 30px 70px -30px ${p.accent}55` : "0 1px 2px rgba(10,22,40,0.04), 0 18px 40px -28px rgba(10,22,40,0.25)" }}
-                initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12, duration: 0.7 }}
-              >
-                {p.tag && (
-                  <span className="self-start rounded-full border px-3 py-1 text-[10px] tracking-widest" style={{ borderColor: `${p.accent}88`, color: p.accent }}>{p.tag}</span>
-                )}
-                <h3 className="mt-4 text-2xl font-light text-ink">{p.name}</h3>
-                <p className="mt-3 text-base text-ink-soft font-light">{p.tease}</p>
-                <button
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  className="mt-4 self-start text-[11px] tracking-widest text-ink-muted hover:text-ink transition"
-                >
-                  {isOpen ? "HIDE FEATURES" : "SEE FEATURES"}
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.ul
-                      className="mt-4 space-y-2 text-sm text-ink-soft font-light overflow-hidden"
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.35 }}
-                    >
-                      {p.features.map((f, j) => <li key={j} className="flex gap-2"><span style={{ color: p.accent }}>·</span>{f}</li>)}
-                    </motion.ul>
-                  )}
-                </AnimatePresence>
-                <div className="flex-1" />
-                <Link to="/preorder" className={`mt-8 inline-flex items-center justify-center rounded-full py-3 text-sm font-medium transition ${p.highlight ? "text-white" : "text-ink"}`}
-                  style={{ background: p.highlight ? `linear-gradient(120deg, ${C.blue}, ${C.purple})` : "#F1F5FA", border: p.highlight ? "none" : "1px solid #E3E9F2" }}>
-                  Pre-order Now
-                </Link>
-              </motion.div>
-            );
-          })}
-        </div>
-        <p className="mt-8 text-center text-xs text-ink-muted">30-day free trial on paid plans</p>
-        <p className="mt-3 text-center text-[11px] text-ink-muted/80 max-w-xl mx-auto">
-          All plans provide general wellness and fitness features only. No plan provides medical
-          advice, diagnosis, or treatment.
-        </p>
-      </div>
-    </section>
-  );
-}
-
-/* ─────────────────────────────────────────────
    Section 9, Final CTA
    ───────────────────────────────────────────── */
 function FinalCTA() {
@@ -1803,8 +1733,7 @@ export default function Index() {
           line="aiOn follows your sleep and recovery patterns, gently, all night."
           position="center 50%"
         />
-        {/* 11, Plans, then conversion */}
-        <PlansSection />
+        {/* 11, Final conversion */}
         <FinalCTA />
         <FAQSection />
         <WellnessDisclaimerSection />
