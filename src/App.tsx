@@ -2,41 +2,42 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import SmartRingGuidePage from "./pages/SmartRingGuidePage";
-import SleepTrackingRingPage from "./pages/guide/SleepTrackingRingPage";
-import RecoveryRingPage from "./pages/guide/RecoveryRingPage";
-import StressTrackingRingPage from "./pages/guide/StressTrackingRingPage";
-import BlogPage from "./pages/BlogPage";
-import BlogArticlePage from "./pages/BlogArticlePage";
+const SmartRingGuidePage = lazy(() => import("./pages/SmartRingGuidePage"));
+const SleepTrackingRingPage = lazy(() => import("./pages/guide/SleepTrackingRingPage"));
+const RecoveryRingPage = lazy(() => import("./pages/guide/RecoveryRingPage"));
+const StressTrackingRingPage = lazy(() => import("./pages/guide/StressTrackingRingPage"));
+const BlogPage = lazy(() => import("./pages/BlogPage"));
+const BlogArticlePage = lazy(() => import("./pages/BlogArticlePage"));
 import { CartProvider } from "@/contexts/CartContext";
 import Index from "./pages/Index";
-import ShopPage from "./pages/ShopPage";
-import RingPage from "./pages/RingPage";
-import SizeChartPage from "./pages/SizeChartPage";
-import SizingKitPage from "./pages/SizingKitPage";
-import FAQPage from "./pages/FAQPage";
-import CheckoutPage from "./pages/CheckoutPage";
-import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
-import CookiePolicyPage from "./pages/CookiePolicyPage";
-import CISPolicyPage from "./pages/CISPolicyPage";
-import TermsOfServicePage from "./pages/TermsOfServicePage";
-import AccessibilityPage from "./pages/AccessibilityPage";
-import TrademarksPage from "./pages/TrademarksPage";
-import PreOrderPage from "./pages/PreOrderPage";
-import AdminReservationsPage from "./pages/AdminReservationsPage";
-import PartnersPage from "./pages/PartnersPage";
-import SupportPage from "./pages/SupportPage";
-import ContactPage from "./pages/ContactPage";
-import AppDownloadPage from "./pages/AppDownloadPage";
-import SocialEmbedsPage from "./pages/SocialEmbedsPage";
-import CampaignPage from "./pages/CampaignPage";
+const ShopPage = lazy(() => import("./pages/ShopPage"));
+const RingPage = lazy(() => import("./pages/RingPage"));
+const SizeChartPage = lazy(() => import("./pages/SizeChartPage"));
+const SizingKitPage = lazy(() => import("./pages/SizingKitPage"));
+const FAQPage = lazy(() => import("./pages/FAQPage"));
+const CheckoutPage = lazy(() => import("./pages/CheckoutPage"));
+const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage"));
+const CookiePolicyPage = lazy(() => import("./pages/CookiePolicyPage"));
+const CISPolicyPage = lazy(() => import("./pages/CISPolicyPage"));
+const TermsOfServicePage = lazy(() => import("./pages/TermsOfServicePage"));
+const AccessibilityPage = lazy(() => import("./pages/AccessibilityPage"));
+const TrademarksPage = lazy(() => import("./pages/TrademarksPage"));
+const PreOrderPage = lazy(() => import("./pages/PreOrderPage"));
+const AdminReservationsPage = lazy(() => import("./pages/AdminReservationsPage"));
+const PartnersPage = lazy(() => import("./pages/PartnersPage"));
+const SupportPage = lazy(() => import("./pages/SupportPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
+const AppDownloadPage = lazy(() => import("./pages/AppDownloadPage"));
+const SocialEmbedsPage = lazy(() => import("./pages/SocialEmbedsPage"));
+const CampaignPage = lazy(() => import("./pages/CampaignPage"));
 import { CookieConsent } from "./components/CookieConsent";
 import ScrollToTop from "./components/ScrollToTop";
-import NotFound from "./pages/NotFound";
-import DeleteAccountRedirect from "./pages/DeleteAccountRedirect";
-import BenchPage from "./pages/BenchPage";
-import BenchSourcesPage from "./pages/BenchSourcesPage";
+const NotFound = lazy(() => import("./pages/NotFound"));
+const DeleteAccountRedirect = lazy(() => import("./pages/DeleteAccountRedirect"));
+const BenchPage = lazy(() => import("./pages/BenchPage"));
+const BenchSourcesPage = lazy(() => import("./pages/BenchSourcesPage"));
 
 const queryClient = new QueryClient();
 
@@ -48,6 +49,8 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <ScrollToTop />
+          {/* Only the homepage ships in the first download; every other page loads when visited. */}
+          <Suspense fallback={<div className="min-h-screen bg-canvas" aria-busy="true" />}>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/shop" element={<ShopPage />} />
@@ -82,6 +85,7 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
           <CookieConsent />
         </BrowserRouter>
       </CartProvider>

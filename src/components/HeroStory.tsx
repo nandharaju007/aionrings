@@ -2,12 +2,14 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { PriceOffer } from "@/components/PriceOffer";
-import morning1600 from "@/assets/hero/story-morning-1600.webp";
-import morning960 from "@/assets/hero/story-morning-960.webp";
 import together1600 from "@/assets/hero/story-together-1600.webp";
 import together960 from "@/assets/hero/story-together-960.webp";
 import sunrise1600 from "@/assets/hero/story-sunrise-1600.webp";
 import sunrise960 from "@/assets/hero/story-sunrise-960.webp";
+
+// The first photo lives in public/hero under fixed names so index.html can preload it before the app code arrives.
+const morning1600 = "/hero/story-morning-1600.webp";
+const morning960 = "/hero/story-morning-960.webp";
 
 const BLUE = "#1878E0";
 const PURPLE = "#6D28D9";
