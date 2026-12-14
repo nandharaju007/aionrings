@@ -19,6 +19,7 @@ import videoMoveBlack from "@/assets/video-life-move-black.mp4.asset.json";
 import videoRestSilver from "@/assets/video-life-rest-silver.mp4.asset.json";
 import { HERO_DISPLAY } from "@/lib/hero-display";
 import { HeroIntelligence } from "@/components/HeroIntelligence";
+import { HeroStory } from "@/components/HeroStory";
 import ringMidnight from "@/assets/ring-finish-midnight.png";
 import ringSilver from "@/assets/ring-finish-silver.png";
 import ringRose from "@/assets/ring-finish-rose.png";
@@ -551,6 +552,7 @@ function NatureBand({
    Hero
    ───────────────────────────────────────────── */
 function Hero() {
+  if (HERO_DISPLAY === "story") return <><HeroStory brand={<BrandReveal />} /><HeroIntelligence /></>;
   if (HERO_DISPLAY === "intelligence") return <HeroIntelligence brand={<BrandReveal />} />;
   const finishes = [
     { src: ringMidnight, name: "Midnight" },

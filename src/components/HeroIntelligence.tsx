@@ -75,7 +75,12 @@ function ScoreDial({ value, fill, still, size }: { value: number; fill: number; 
 }
 
 /** The homepage top section: the real ring floating at the centre of its signals, scores and insights. */
-export function HeroIntelligence({ brand }: { brand: ReactNode }) {
+/**
+ * With `brand` it is the top of the page (headline and buttons included); without it, it is
+ * the "Experience aiOn" section that sits under a visual top section.
+ */
+export function HeroIntelligence({ brand }: { brand?: ReactNode }) {
+  const top = brand !== undefined;
   const reduced = !!useReducedMotion();
   const stageRef = useRef<HTMLDivElement>(null);
   const inView = useInView(stageRef, { amount: 0.25 });
@@ -125,7 +130,7 @@ export function HeroIntelligence({ brand }: { brand: ReactNode }) {
     setAuto(true);
     setSignal(null);
     setMode((x) => (x + 1) % MODES.length);
-    document.getElementById("experience-aion")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+    document.getElementById("hero-orbit")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
   };
   const sig = signal === null ? null : SIGNALS[signal];
   const sc = score === null ? null : SCORES[score];
@@ -133,7 +138,7 @@ export function HeroIntelligence({ brand }: { brand: ReactNode }) {
     reduced ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay, ease: EASE } };
 
   return (
-    <section className="relative overflow-hidden bg-canvas" data-testid="hero-intelligence" data-mode={m.id}>
+    <section id="experience-aion" className="relative scroll-mt-16 overflow-hidden bg-canvas" data-testid="hero-intelligence" data-mode={m.id}>
       {/* sculpted ripple backdrop, generated scenery behind the real ring */}
       <motion.img
         src={backdrop1600}
@@ -148,10 +153,10 @@ export function HeroIntelligence({ brand }: { brand: ReactNode }) {
         style={{ x: backX, maskImage: "linear-gradient(to bottom, transparent 0%, black 38%)", WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 38%)" }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-5 pb-10 pt-20 text-center sm:px-8 md:pt-24 lg:pt-20">
+      <div className={`relative z-10 mx-auto max-w-[1440px] px-5 pb-10 text-center sm:px-8 ${top ? "pt-20 md:pt-24 lg:pt-20" : "pt-14 lg:pt-16"}`}>
         <div
           ref={stageRef}
-          className="grid items-center gap-y-8 lg:min-h-[calc(100svh-11rem)] lg:grid-cols-[minmax(0,1.1fr)_minmax(360px,430px)_minmax(0,0.75fr)] lg:grid-rows-[auto_auto] lg:gap-x-6 lg:gap-y-6 xl:grid-cols-[minmax(0,1.15fr)_440px_minmax(0,0.75fr)] xl:gap-x-8 2xl:grid-cols-[minmax(0,1fr)_470px_minmax(0,0.8fr)] 2xl:gap-x-12"
+          className={`grid items-center gap-y-8 ${top ? "lg:min-h-[calc(100svh-11rem)]" : ""} lg:grid-cols-[minmax(0,1.1fr)_minmax(360px,430px)_minmax(0,0.75fr)] lg:grid-rows-[auto_auto] lg:gap-x-6 lg:gap-y-6 xl:grid-cols-[minmax(0,1.15fr)_440px_minmax(0,0.75fr)] xl:gap-x-8 2xl:grid-cols-[minmax(0,1fr)_470px_minmax(0,0.8fr)] 2xl:gap-x-12`}
           onPointerMove={onMove}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => { setPaused(false); mx.set(0); my.set(0); }}
@@ -159,6 +164,7 @@ export function HeroIntelligence({ brand }: { brand: ReactNode }) {
           onBlurCapture={() => setPaused(false)}
         >
         <div className="lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left">
+        {top ? (<>
         {brand}
 
         <motion.h1
@@ -202,6 +208,15 @@ export function HeroIntelligence({ brand }: { brand: ReactNode }) {
           </button>
         </motion.div>
 
+        </>) : (<>
+          <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-ink-muted sm:text-[11px]">Experience aiOn</p>
+          <h2 className="mt-3 text-3xl font-extralight leading-[1.1] tracking-tight text-ink [text-wrap:balance] sm:text-4xl lg:text-[2rem] xl:text-[2.4rem]">
+            Your body. Your signals. <span className="bg-clip-text text-transparent" style={{ backgroundImage: GRADIENT }}>Your intelligence.</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-base font-light text-ink-soft lg:mx-0 lg:max-w-md">
+            A titanium ring and app that turn your body's signals into four wellness scores and personal insights.
+          </p>
+        </>)}
           <motion.div {...enter(1)} className="mt-8">
           <p id="hero-experience-label" className="text-[10px] font-medium uppercase tracking-[0.3em] text-ink-muted sm:text-[11px]">Experience aiOn Intelligence</p>
           <div role="group" aria-labelledby="hero-experience-label" className="mx-auto mt-3 inline-flex max-w-full gap-1 rounded-full bg-white/70 p-1 shadow-[0_10px_30px_-18px_rgba(24,60,140,0.5)] ring-1 ring-black/5 backdrop-blur">
@@ -228,8 +243,8 @@ export function HeroIntelligence({ brand }: { brand: ReactNode }) {
         </div>
 
             {/* The ring and its signals */}
-            <motion.div {...enter(0.3)} id="experience-aion" className="scroll-mt-24 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-              <div className="relative mx-auto aspect-square w-[calc(100%-56px)] max-w-[330px] sm:max-w-[440px] lg:max-w-[470px]" data-testid="hero-orbit">
+            <motion.div {...enter(0.3)} className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+              <div className="relative mx-auto aspect-square w-[calc(100%-56px)] max-w-[330px] sm:max-w-[440px] lg:max-w-[470px]" id="hero-orbit" data-testid="hero-orbit">
                 <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
                   <defs>
                     <linearGradient id="heroIntelOrbit" x1="0" y1="0" x2="1" y2="1">
@@ -445,10 +460,12 @@ export function HeroIntelligence({ brand }: { brand: ReactNode }) {
           </ol>
 
         <div className="mt-6">
+          {top && (<>
           <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-ink-soft">Know Yourself. Live Better.</p>
           <p className="mt-2 text-[10px] font-medium uppercase leading-relaxed tracking-[0.24em] text-ink-soft md:text-[11px]">
             Founder Edition · Launching first in North America · Global pre-orders welcome
           </p>
+          </>)}
           <p className="mx-auto mt-3 max-w-2xl text-[11px] leading-relaxed text-ink-muted">
             Sample scores, insights and app screens shown for illustration. Backdrop is illustrative. aiOn is not a medical device. For wellness and informational use only.
           </p>

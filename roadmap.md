@@ -100,3 +100,7 @@
 ## Homepage top section: Intelligence Orbit (Dec 13)
 - [x] Floating real ring with nine signals, finish picker, four scores, app insights and four sample moments.
 - [x] Check desktop, laptop, tablet, phone, reduced motion and keyboard use.
+
+## Homepage top section: people first (Dec 14)
+- [x] Three photographs of people wearing the ring at the top; signals, scores and insights moved into the section below.
+- [x] Owner has no real photography; keep the created photographs (Dec 14).
