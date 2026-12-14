@@ -84,8 +84,9 @@ export default function PartnersPage() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       setError(await publicFunctionError(err, 'Something went wrong. Please try again.'));
-      captchaRef.current?.reset();
     } finally {
+      // A token works once, so always ask for a fresh one after a send.
+      captchaRef.current?.reset();
       setSubmitting(false);
     }
   }

@@ -73,8 +73,9 @@ export function RingTryOn() {
       );
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not create the preview. Please try again.');
-      captchaRef.current?.reset();
     } finally {
+      // A token works once, so always ask for a fresh one after a send.
+      captchaRef.current?.reset();
       setLoading(false);
     }
   };

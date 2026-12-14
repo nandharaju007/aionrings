@@ -111,6 +111,8 @@ export const TurnstileField = forwardRef<TurnstileFieldHandle, Props>(function T
       cancelled = true;
       if (widgetIdRef.current && window.turnstile) window.turnstile.remove(widgetIdRef.current);
       widgetIdRef.current = null;
+      // The widget is gone, so any token it issued must not be sent later.
+      callbacksRef.current.onTokenChange(null);
     };
   }, [siteKey, action]);
 

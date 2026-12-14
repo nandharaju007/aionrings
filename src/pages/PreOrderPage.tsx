@@ -207,8 +207,9 @@ export default function PreOrderPage() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
-      captchaRef.current?.reset();
     } finally {
+      // A token works once, so always ask for a fresh one after a send.
+      captchaRef.current?.reset();
       setSubmitting(false);
     }
   }

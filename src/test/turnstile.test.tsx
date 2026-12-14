@@ -44,8 +44,13 @@ describe("TurnstileField", () => {
     act(() => ref.current!.reset());
     expect(resetMock).toHaveBeenCalledWith("widget-1");
 
+    act(() => options.callback("second-token"));
+    expect(onTokenChange).toHaveBeenLastCalledWith("second-token");
+
     view.unmount();
     expect(removeMock).toHaveBeenCalledWith("widget-1");
+    // A removed widget must not leave a usable-looking token behind.
+    expect(onTokenChange).toHaveBeenLastCalledWith(null);
   });
 
   it("clears the token and reports a widget error", async () => {

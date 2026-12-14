@@ -183,8 +183,9 @@ export function SizingKitRequest() {
             setSent(true);
           } catch {
             setError("Your request could not be saved. Please try again.");
-            captchaRef.current?.reset();
           } finally {
+            // A token works once, so always ask for a fresh one after a send.
+            captchaRef.current?.reset();
             setBusy(false);
           }
         }}
