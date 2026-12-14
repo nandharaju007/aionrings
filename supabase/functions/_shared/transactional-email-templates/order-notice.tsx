@@ -1,9 +1,13 @@
 import * as React from 'npm:react@18.3.1'
-import { Body, Container, Head, Heading, Hr, Html, Preview, Text } from 'npm:@react-email/components@0.0.22'
+import { Body, Container, Head, Heading, Hr, Html, Img, Preview, Text } from 'npm:@react-email/components@0.0.22'
 import type { TemplateEntry } from './registry.ts'
 
 /** The inbox that receives every reservation and payment notice. */
 export const ORDERS_EMAIL = 'orders@aionrings.com'
+
+/** The aiOn wordmark, hosted from src/assets/email/aion-logo-email.png.asset.json. */
+export const LOGO_URL =
+  'https://www.aionrings.com/__l5e/assets-v1/c87bc2ea-e197-4823-9121-c18ceb2ca684/aion-logo-email.png'
 
 interface Props {
   subject?: string
@@ -17,7 +21,7 @@ const Email = ({ heading, lines }: Props) => (
     <Preview>{heading || 'aiOn order notice'}</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Text style={brand}>aiOn</Text>
+        <Img src={LOGO_URL} alt="aiOn" width="120" height="44" style={logo} />
         <Heading style={h1}>{heading || 'aiOn order notice'}</Heading>
         <Hr style={hr} />
         {(lines ?? []).map((line, i) =>
@@ -42,7 +46,7 @@ export const template = {
 
 const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, Helvetica, sans-serif' }
 const container = { padding: '28px 25px', maxWidth: '560px' }
-const brand = { fontSize: '14px', letterSpacing: '0.12em', color: '#1668d9', margin: '0 0 8px', fontWeight: 700 }
+const logo = { display: 'block', margin: '0 0 18px', border: '0' }
 const h1 = { fontSize: '22px', color: '#0a1729', margin: '0 0 16px', fontWeight: 600 }
 const hr = { borderColor: '#e3e8ef', margin: '0 0 16px' }
 const row = { fontSize: '15px', lineHeight: '22px', color: '#0a1729', margin: '0 0 4px' }
