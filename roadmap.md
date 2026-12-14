@@ -1,3 +1,9 @@
+# Admin website ring pricing
+- [x] Add protected USD pre-order and planned-retail controls, separate from existing mobile-app pricing.
+- [x] Connect website offers, summaries, cart and reservation notices to saved prices.
+- [x] Preserve existing reservation quotes and issued payment amounts; new reservations receive the updated price.
+- [x] Verify authenticated Admin saving and public display, reject anonymous updates, and pass all 822 regression tests. Future-price display checked with intercepted reads; no new reservation, email or payment was created during this check.
+
 # Card payment when the ring is ready (Dec 14, 2026)
 - [x] aiOn Ring product in Stripe test mode at the pre-order price.
 - [x] Personal payment link per reservation (Admin > Reservations > Payment), customer payment page, thank-you page, Paid status and owner email. Free shipping; US business.

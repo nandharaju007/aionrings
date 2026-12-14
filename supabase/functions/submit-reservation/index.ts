@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { RING_MSRP, RING_PREORDER_PRICE, RING_SAVING, RING_PERCENT_OFF } from "../_shared/pricing.ts";
+import { readRingPrices } from "../_shared/ring-pricing.ts";
+import { priceOffer } from "../_shared/ring-price-rules.ts";
 import { escapeHtml } from "../_shared/escape-html.ts";
 import { verifyTurnstile } from "../_shared/turnstile.ts";
 
@@ -68,6 +69,12 @@ Deno.serve(async (req) => {
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, serviceKey);
 
+    const prices = await readRingPrices(supabase);
+    const RING_PREORDER_PRICE = prices.preorder_cents / 100;
+    const RING_MSRP = prices.msrp_cents / 100;
+    const { saving_cents, percent_off: RING_PERCENT_OFF } = priceOffer(prices);
+    const RING_SAVING = saving_cents / 100;
+
     // Look up partner if provided
     let partner_code: string | null = null;
     let partner_name: string | null = null;
@@ -109,6 +116,8 @@ Deno.serve(async (req) => {
 
     if (error) throw error;
 
+    const { error: quoteError } = await supabase.from("reservation_price_quotes").insert(inserted.map(r => ({ order_id: r.id, preorder_cents: prices.preorder_cents, msrp_cents: prices.msrp_cents })));
+    if (quoteError) console.error("reservation price quote failed", quoteError.message);
     const primary = inserted[0];
     const totalRings = inserted.reduce((s, r) => s + (r.quantity ?? 0), 0);
     const itemsHtml = inserted
@@ -128,8 +137,8 @@ Deno.serve(async (req) => {
             <div style="background:rgba(79,179,255,0.06);border:1px solid rgba(79,179,255,0.2);border-radius:14px;padding:24px;margin-bottom:24px;">
               <div style="font-size:11px;letter-spacing:3px;color:#4FB3FF;text-transform:uppercase;margin-bottom:12px;">Your Rings</div>
               <ul style="list-style:none;padding:0;margin:0;color:#E8F0F9;font-size:14px;">${itemsHtml}</ul>
-              <p style="margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(79,179,255,0.2);color:#E8F0F9;font-size:14px;">Pre-order total: <strong style="color:#fff;font-size:18px;">$${totalRings * RING_PREORDER_PRICE}</strong> <span style="color:#8B9DAF;text-decoration:line-through;">$${totalRings * RING_MSRP}</span></p>
-              <p style="margin:6px 0 0;color:#8B9DAF;font-size:12px;">$${RING_PREORDER_PRICE} per ring on pre-order (planned retail price $${RING_MSRP}, ${RING_PERCENT_OFF}% off, you save $${totalRings * RING_SAVING}). Before taxes and shipping. No payment has been taken.</p>
+              <p style="margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(79,179,255,0.2);color:#E8F0F9;font-size:14px;">Pre-order total: <strong style="color:#fff;font-size:18px;">$${(totalRings * prices.preorder_cents / 100).toFixed(2)}</strong> <span style="color:#8B9DAF;text-decoration:line-through;">$${(totalRings * prices.msrp_cents / 100).toFixed(2)}</span></p>
+              <p style="margin:6px 0 0;color:#8B9DAF;font-size:12px;">$${RING_PREORDER_PRICE} per ring on pre-order (planned retail price $${RING_MSRP}, ${RING_PERCENT_OFF}% off, you save $${(totalRings * saving_cents / 100).toFixed(2)}). Before taxes and shipping. No payment has been taken.</p>
             </div>
             <p style="color:#B8C5D3;line-height:1.7;font-size:14px;">Hi ${escapeHtml(body.first_name)}, we've secured <strong style="color:#fff;">${totalRings} × aiOn Ring${totalRings>1?"s":""}</strong>. You'll be among the first to receive shipping details as we approach launch.</p>
             ${partner_name ? `<p style="color:#B8C5D3;line-height:1.7;font-size:14px;margin-top:16px;">Referred by <strong style="color:#fff;">${escapeHtml(partner_name)}</strong>, an official aiOn Partner.</p>` : ""}

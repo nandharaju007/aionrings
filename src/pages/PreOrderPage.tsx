@@ -1,3 +1,4 @@
+import { useRingPricing } from "@/hooks/use-ring-pricing";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowUp, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, Fingerprint, Loader2, Minus, Plus, ShieldCheck, Sparkles, Truck, Handshake, Trash2, X } from "lucide-react";
@@ -14,7 +15,7 @@ import { PhysicalRingSizer } from "@/components/PhysicalRingSizer";
 import { TurnstileField, type TurnstileFieldHandle } from "@/components/TurnstileField";
 import { TURNSTILE_FIELD, TURNSTILE_SITE_KEY } from "@/lib/turnstile";
 import { PriceOffer } from "@/components/PriceOffer";
-import { RING_MSRP, RING_PREORDER_PRICE, orderTotals, usd } from "@/lib/pricing";
+import { orderTotals, usd } from "@/lib/pricing";
 
 
 const GRADIENT = "linear-gradient(135deg,#00A9E0,#1878E0,#6D28D9)";
@@ -73,6 +74,8 @@ const INITIAL: FormState = {
 
 
 export default function PreOrderPage() {
+  const pricing = useRingPricing();
+  const RING_PREORDER_PRICE = pricing.preorder;
   const [params] = useSearchParams();
   const referral = params.get("ref") || undefined;
   const partnerCode = (params.get("partner") || "").trim().toLowerCase() || undefined;
@@ -87,7 +90,7 @@ export default function PreOrderPage() {
   const [submitting, setSubmitting] = useState(false);
   const orderFormRef = useRef<HTMLFormElement>(null);
   const [error, setError] = useState<string | null>(null);
-  const [confirmed, setConfirmed] = useState<{ name: string; partner?: string | null } | null>(null);
+  const [confirmed, setConfirmed] = useState<{ name: string; partner?: string | null; quote?: { preorder_cents: number; msrp_cents: number } } | null>(null);
   const [partner, setPartner] = useState<{ code: string; name: string } | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [captchaError, setCaptchaError] = useState<string | null>(null);
@@ -164,6 +167,7 @@ export default function PreOrderPage() {
 
   const requestReservation = () => {
     if (submitting) return;
+    if (!pricing.data || pricing.isError) { setError("Please wait for current ring pricing to load, then try again."); return; }
     const parsed = validatePreorder(form, items, COUNTRIES);
     if (!parsed.data) {
       revealErrors();
@@ -175,6 +179,7 @@ export default function PreOrderPage() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (submitting) return;
+    if (!pricing.data || pricing.isError) { setError("Please wait for current ring pricing to load, then try again."); return; }
     const parsed = validatePreorder(form, items, COUNTRIES);
     if (!parsed.data) {
       revealErrors();
@@ -201,12 +206,14 @@ export default function PreOrderPage() {
             referral_source: form.referral_source.trim() || referral || "Self",
             partner_code: partner?.code ?? partnerCode,
             [TURNSTILE_FIELD]: captchaToken,
+            quoted_preorder_cents: pricing.prices.preorder_cents,
+            quoted_msrp_cents: pricing.prices.msrp_cents,
           }),
         },
       );
       const data = await response.json();
       if (!response.ok) throw new Error(data?.message || "Reservation failed");
-      setConfirmed({ name: form.first_name, partner: partner?.name ?? null });
+      setConfirmed({ name: form.first_name, partner: partner?.name ?? null, quote: data.price_quote ?? pricing.prices });
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
@@ -225,7 +232,7 @@ export default function PreOrderPage() {
       <main className="pt-32 pb-32">
         <div className="mx-auto max-w-[1360px] px-6">
           {confirmed ? (
-            <ConfirmationCard name={confirmed.name} partner={confirmed.partner} rings={totalRings} />
+            <ConfirmationCard name={confirmed.name} partner={confirmed.partner} rings={totalRings} quote={confirmed.quote} />
           ) : (
             <>
               {partner && (
@@ -936,8 +943,12 @@ function CountryInput({
   );
 }
 
-function OrderSummary({ rings, className = "" }: { rings: number; className?: string }) {
-  const t = orderTotals(rings);
+function OrderSummary({ rings, className = "", quote }: { rings: number; className?: string; quote?: { preorder_cents: number; msrp_cents: number } }) {
+  const pricing = useRingPricing();
+  const RING_PREORDER_PRICE = quote ? quote.preorder_cents / 100 : pricing.preorder;
+  const RING_MSRP = quote ? quote.msrp_cents / 100 : pricing.msrp;
+  const t = orderTotals(rings, RING_PREORDER_PRICE, RING_MSRP);
+  if (!quote && !pricing.data) return <p className={className}>{pricing.isError ? "Ring pricing is temporarily unavailable." : "Loading ring price…"}</p>;
   return (
     <div data-testid="order-summary" className={`rounded-2xl border border-border bg-white p-5 text-left shadow-sm ${className}`}>
       <div className="text-[11px] font-semibold uppercase tracking-[3px] text-ink-muted">Order summary</div>
@@ -970,7 +981,9 @@ function OrderSummary({ rings, className = "" }: { rings: number; className?: st
   );
 }
 
-function ConfirmationCard({ name, partner, rings }: { name: string; partner?: string | null; rings: number }) {
+function ConfirmationCard({ name, partner, rings, quote }: { name: string; partner?: string | null; rings: number; quote?: { preorder_cents: number; msrp_cents: number } }) {
+  const pricing = useRingPricing();
+  const RING_PREORDER_PRICE = quote ? quote.preorder_cents / 100 : pricing.preorder;
   return (
     <div className="max-w-2xl mx-auto text-center">
       <div
@@ -989,7 +1002,7 @@ function ConfirmationCard({ name, partner, rings }: { name: string; partner?: st
           <div className="text-[16px] font-medium text-ink">{partner}</div>
         </div>
       )}
-      {rings > 0 && <OrderSummary rings={rings} className="mx-auto mb-6 max-w-sm" />}
+      {rings > 0 && <OrderSummary rings={rings} quote={quote} className="mx-auto mb-6 max-w-sm" />}
       <p className="text-[13px] text-ink-soft mb-8 max-w-md mx-auto">
         Your pre-order price of {usd(RING_PREORDER_PRICE)} per ring is held. We'll contact you soon with payment and delivery details.
       </p>

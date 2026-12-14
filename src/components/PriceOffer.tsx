@@ -1,4 +1,5 @@
-import { RING_MSRP, RING_PERCENT_OFF, RING_PREORDER_PRICE, RING_SAVING, usd } from "@/lib/pricing";
+import { useRingPricing } from "@/hooks/use-ring-pricing";
+import { usd } from "@/lib/pricing";
 
 type Props = {
   /** "hero": a compact line beside the main buttons. "feature": the large centred offer. */
@@ -8,6 +9,11 @@ type Props = {
 
 /** The pre-order offer: the planned retail price struck through beside the pre-order price. */
 export function PriceOffer({ variant = "feature", className = "" }: Props) {
+  const { preorder: RING_PREORDER_PRICE, msrp: RING_MSRP, isPending, isError } = useRingPricing();
+  const RING_SAVING = Math.round((RING_MSRP - RING_PREORDER_PRICE) * 100) / 100;
+  const RING_PERCENT_OFF = Math.round(RING_SAVING / RING_MSRP * 100);
+  if (isPending) return <p className={className} aria-busy="true">Loading ring price…</p>;
+  if (isError) return <p className={className}>Ring pricing is temporarily unavailable.</p>;
   const hero = variant === "hero";
   return (
     <div data-testid="price-offer" className={className}>

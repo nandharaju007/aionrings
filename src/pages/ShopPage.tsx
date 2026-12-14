@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { RING_PREORDER_PRICE } from "@/lib/pricing";
+import { useRingPricing } from "@/hooks/use-ring-pricing";
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
@@ -23,13 +23,15 @@ const whatsIncluded = [
 ];
 
 export default function ShopPage() {
+  const pricing = useRingPricing();
+  const RING_PREORDER_PRICE = pricing.preorder;
   const [selectedSize, setSelectedSize] = useState<string>('');
   const [selectedFinish, setSelectedFinish] = useState<string>(finishes[0]);
   const [showSizingGuide, setShowSizingGuide] = useState(false);
   const { addItem } = useCart();
 
   const handleAddToCart = () => {
-    if (!selectedSize) return;
+    if (!selectedSize || !pricing.data || pricing.isError) return;
     
     addItem({
       id: 'aion-ring',

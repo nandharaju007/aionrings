@@ -1,3 +1,4 @@
+import { useRingPricing } from "@/hooks/use-ring-pricing";
 import React, { createContext, useContext, useState, useCallback } from 'react';
 
 export interface CartItem {
@@ -72,13 +73,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setItems([]);
   }, []);
 
+  const { preorder } = useRingPricing();
+  const pricedItems = items.map(item => item.id === "aion-ring" ? { ...item, price: preorder } : item);
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
-  const totalPrice = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const totalPrice = pricedItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   return (
     <CartContext.Provider
       value={{
-        items,
+        items: pricedItems,
         isOpen,
         openCart,
         closeCart,

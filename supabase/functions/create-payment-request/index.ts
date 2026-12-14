@@ -2,8 +2,8 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.25.76";
-import { RING_PREORDER_PRICE } from "../_shared/pricing.ts";
-import { amountCents, ringsInOrder } from "../_shared/payment-amount.ts";
+import { quotedUnitCents } from "../_shared/ring-price-rules.ts";
+import { ringsInOrder } from "../_shared/payment-amount.ts";
 
 const schema = z.object({
   environment: z.enum(["sandbox", "live"]),
@@ -39,6 +39,8 @@ Deno.serve(async (req) => {
       .eq("order_id", orderId).eq("environment", environment).maybeSingle();
     if (existing.data) return json(existing.data);
 
+    const { data: quote, error: quoteError } = await admin.from("reservation_price_quotes").select("preorder_cents, msrp_cents").eq("order_id", orderId).maybeSingle();
+    if (quoteError) throw quoteError;
     const rings = ringsInOrder(items);
     const linkToken = Array.from(crypto.getRandomValues(new Uint8Array(24)), (b) => b.toString(16).padStart(2, "0")).join("");
     const { data, error } = await admin.from("payment_requests").insert({
@@ -48,7 +50,7 @@ Deno.serve(async (req) => {
       customer_email: customerEmail.toLowerCase(),
       items,
       rings,
-      amount_cents: amountCents(rings, RING_PREORDER_PRICE),
+      amount_cents: rings * quotedUnitCents(quote),
       environment,
       created_by: u.user.id,
     }).select("token, status, amount_cents").single();

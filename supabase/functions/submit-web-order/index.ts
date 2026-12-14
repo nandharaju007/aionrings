@@ -2,7 +2,9 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3.25.76";
 import { sendOrderNotice } from "../_shared/order-notice.ts";
 import { verifyTurnstile } from "../_shared/turnstile.ts";
-import { RING_PREORDER_PRICE } from "../_shared/pricing.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { readRingPrices } from "../_shared/ring-pricing.ts";
+import { matchesDisplayedPrice, savedOrderId, type RingPrices } from "../_shared/ring-price-rules.ts";
 
 const FINISH: Record<string, string> = { midnight: "Midnight Black", silver: "Titanium Silver", rose: "Rose Gold" };
 
@@ -30,7 +32,8 @@ const orderSchema = z.object({
 });
 
 /** Tells the orders inbox about a recorded reservation. Never throws: the shopper's answer does not depend on it. */
-async function emailOwner(order: z.infer<typeof orderSchema>, saved: unknown) {
+async function emailOwner(order: z.infer<typeof orderSchema>, saved: unknown, prices: RingPrices) {
+  const RING_PREORDER_PRICE = prices.preorder_cents / 100;
   try {
     const rec = (saved && typeof saved === "object" ? saved : {}) as Record<string, unknown>;
     const inner = (rec.order && typeof rec.order === "object" ? rec.order : rec) as Record<string, unknown>;
@@ -49,7 +52,7 @@ async function emailOwner(order: z.infer<typeof orderSchema>, saved: unknown) {
       `Rings (${rings}):`,
       ...ringLines,
       "",
-      `Pre-order total: $${rings * RING_PREORDER_PRICE} ($${RING_PREORDER_PRICE} per ring, before taxes and shipping). No payment taken.`,
+      `Pre-order total: $${(rings * prices.preorder_cents / 100).toFixed(2)} ($${RING_PREORDER_PRICE} per ring, before taxes and shipping). No payment taken.`,
       `How they heard about aiOn: ${order.referral_source}`,
       order.partner_code ? `Partner code: ${order.partner_code}` : null,
       "",
@@ -89,6 +92,12 @@ Deno.serve(async (req) => {
     const parsed = orderSchema.safeParse(body);
     if (!parsed.success) return json({ message: "Please check your reservation details and try again." }, 400);
 
+    const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const prices = await readRingPrices(db);
+    // Reject stale browser quotes before saving an order, never silently change its price.
+    if (!matchesDisplayedPrice(body, prices)) {
+      return json({ message: "Ring pricing has changed. Refresh this page to review the current price before reserving." }, 409);
+    }
     const upstream = await fetch(ORDER_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -97,7 +106,17 @@ Deno.serve(async (req) => {
     });
     const data = await upstream.json().catch(() => null);
     if (!data) return json({ message: "The reservation service returned an invalid response. Please try again." }, 502);
-    if (upstream.ok) await emailOwner(parsed.data, data);
+    if (upstream.ok) {
+      const orderId = savedOrderId(data);
+      if (orderId) {
+        const { error } = await db.from("reservation_price_quotes").insert({ order_id: orderId, preorder_cents: prices.preorder_cents, msrp_cents: prices.msrp_cents });
+        if (error) console.error("reservation quote could not be saved", error.message);
+      } else {
+        console.error("reservation service did not return an order id for its price quote");
+      }
+      await emailOwner(parsed.data, data, prices);
+      return json({ ...data, price_quote: prices }, upstream.status);
+    }
     return json(data, upstream.status);
   } catch (error) {
     // Log the cause (never the payload) so a slow or unreachable order service is visible.

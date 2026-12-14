@@ -8,7 +8,7 @@ export function ringsInOrder(items: RequestItem[]): number {
 
 /** What the customer is asked to pay, in cents, before tax: rings x the per-ring price in dollars. */
 export function amountCents(rings: number, pricePerRing: number): number {
-  return rings * pricePerRing * 100;
+  return rings * Math.round(pricePerRing * 100);
 }
 
 /** Only pages of this site may be used as the page Stripe returns the customer to. */

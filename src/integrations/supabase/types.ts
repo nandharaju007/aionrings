@@ -326,6 +326,28 @@ export type Database = {
           },
         ]
       }
+      reservation_price_quotes: {
+        Row: {
+          created_at: string
+          msrp_cents: number
+          order_id: string
+          preorder_cents: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          msrp_cents: number
+          order_id: string
+          preorder_cents: number
+        }
+        Update: {
+          created_at?: string
+          msrp_cents?: number
+          order_id?: string
+          preorder_cents?: number
+        }
+        Relationships: []
+      }
       reservation_totals: {
         Row: {
           id: boolean
@@ -424,6 +446,28 @@ export type Database = {
           status?: string
           tracking_number?: string | null
           zip_code?: string
+        }
+        Relationships: []
+      }
+      ring_pricing: {
+        Row: {
+          id: boolean
+          msrp_cents: number
+          preorder_cents: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          msrp_cents?: number
+          preorder_cents?: number
+          updated_at?: string
+        }
+        Update: {
+          id?: boolean
+          msrp_cents?: number
+          preorder_cents?: number
+          updated_at?: string
         }
         Relationships: []
       }

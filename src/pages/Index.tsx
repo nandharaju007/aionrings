@@ -1,3 +1,5 @@
+import { useRingPricing } from "@/hooks/use-ring-pricing";
+import { usd } from "@/lib/pricing";
 import { useEffect, useRef, useState, ReactNode } from "react";
 import { SEO } from "@/components/SEO";
 import { motion, AnimatePresence, useInView, useMotionValue, useSpring } from "framer-motion";
@@ -670,6 +672,7 @@ function Hero() {
    Launch story, Founder Edition, North America first
    ───────────────────────────────────────────── */
 function ExclusiveLaunchSection() {
+  const { preorder } = useRingPricing();
   const facts = [
     { k: "Founder Edition", l: "First release", d: "Our first release, held for our first owners by reservation." },
     { k: "North America", l: "First to receive", d: "An American brand. Our first rings are fulfilled here, before anywhere else." },
@@ -716,7 +719,7 @@ function ExclusiveLaunchSection() {
           >
             Reserve your Founder Edition
           </Link>
-          <p className="mt-4 text-xs text-ink-muted">Pre-order price $199 · No payment today · Shipping starts mid-December 2026</p>
+          <p className="mt-4 text-xs text-ink-muted">Pre-order price {usd(preorder)} · No payment today · Shipping starts mid-December 2026</p>
         </FadeUp>
       </div>
     </section>

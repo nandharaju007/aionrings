@@ -1,3 +1,4 @@
+import { AdminRingPricing } from "@/components/AdminRingPricing";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Header } from "@/components/Header";
@@ -2231,6 +2232,7 @@ export default function AdminReservationsPage() {
 
               {tab === "pricing" && (
                 <>
+                  <AdminRingPricing />
                   {pricingError && (
                     <div className="mb-4 rounded-xl border border-red-500/30 bg-red-500/5 px-4 py-3 text-[13px] text-red-600">
                       Couldn't load pricing: {pricingError}
