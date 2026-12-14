@@ -89,3 +89,16 @@ Deno.test("Turnstile fails closed on a Siteverify network error", async () => {
     await restore();
   }
 });
+
+Deno.test("Turnstile accepts this project's own preview address", async () => {
+  prepare();
+  globalThis.fetch = () => Promise.resolve(Response.json({
+    success: true, action: "preorder", hostname: "6364f665-74ae-471d-8587-02f7c43239af.lovableproject.com",
+  }));
+  try {
+    const result = await verifyTurnstile(new Request("https://aionrings.com"), "preview-token", "preorder");
+    assertEquals(result.ok, true);
+  } finally {
+    await restore();
+  }
+});

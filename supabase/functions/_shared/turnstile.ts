@@ -11,13 +11,19 @@ export type TurnstileVerification =
   | { ok: true }
   | { ok: false; message: string };
 
+// This project's own preview addresses. Cloudflare reports the hostname the check ran on, so these cannot be spoofed.
+const PROJECT_PREVIEW_HOSTNAMES = [
+  "6364f665-74ae-471d-8587-02f7c43239af.lovableproject.com",
+  "id-preview--6364f665-74ae-471d-8587-02f7c43239af.lovable.app",
+];
+
 function hostnames() {
-  return new Set(
-    (Deno.env.get("TURNSTILE_HOSTNAMES") ?? "")
-      .split(",")
-      .map((hostname) => hostname.trim().toLowerCase())
-      .filter(Boolean),
-  );
+  const configured = (Deno.env.get("TURNSTILE_HOSTNAMES") ?? "")
+    .split(",")
+    .map((hostname) => hostname.trim().toLowerCase())
+    .filter(Boolean);
+  // The preview addresses count only once the live hostnames are configured.
+  return new Set(configured.length ? [...configured, ...PROJECT_PREVIEW_HOSTNAMES] : []);
 }
 
 export async function verifyTurnstile(
