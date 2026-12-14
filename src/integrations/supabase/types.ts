@@ -223,6 +223,67 @@ export type Database = {
         }
         Relationships: []
       }
+      payment_requests: {
+        Row: {
+          amount_cents: number
+          amount_paid_cents: number | null
+          created_at: string
+          created_by: string | null
+          currency: string
+          customer_email: string
+          customer_name: string
+          environment: string
+          id: string
+          items: NonNullable<Json>
+          order_id: string
+          paid_at: string | null
+          rings: number
+          status: string
+          stripe_session_id: string | null
+          token: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents: number
+          amount_paid_cents?: number | null
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          customer_email: string
+          customer_name: string
+          environment: string
+          id?: string
+          items: NonNullable<Json>
+          order_id: string
+          paid_at?: string | null
+          rings: number
+          status?: string
+          stripe_session_id?: string | null
+          token: string
+          updated_at?: string
+        }
+        Update: {
+          amount_cents?: number
+          amount_paid_cents?: number | null
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          customer_email?: string
+          customer_name?: string
+          environment?: string
+          id?: string
+          items?: NonNullable<Json>
+          order_id?: string
+          paid_at?: string | null
+          rings?: number
+          status?: string
+          stripe_session_id?: string | null
+          token?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       reservation_audit_log: {
         Row: {
           changed_by: string | null

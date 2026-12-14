@@ -1,3 +1,10 @@
+# Card payment when the ring is ready (Dec 14, 2026)
+- [x] aiOn Ring product in Stripe test mode at the pre-order price.
+- [x] Personal payment link per reservation (Admin > Reservations > Payment), customer payment page, thank-you page, Paid status and owner email. Free shipping; US business.
+- [ ] Sales tax at checkout (blocked: Stripe will not calculate tax until the owner claims the Stripe account and saves the business address; checkout opens without tax until then).
+- [ ] Real payments (blocked: owner must claim the Stripe account and finish live setup in Payments).
+- [ ] Emailing the link to customers from the site (blocked: no sending domain set up; the link is copied and sent by the owner).
+
 # Public-form spam protection
 - [x] Follow Cloudflare's official Turnstile guidance and inventory every public submission flow; admin-only forms and the non-submitting checkout mockup are excluded.
 - [x] Add a shared Managed Turnstile widget and canonical server-side Siteverify validation with action and approved-hostname checks; preserve pricing, Zelle, customer records and sizing-kit payloads.

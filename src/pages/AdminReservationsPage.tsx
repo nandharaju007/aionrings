@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminSizingKitRequests } from "@/components/AdminSizingKitRequests";
+import { AdminPaymentCell, useReservationPayments } from "@/components/AdminPaymentCell";
 import { Button } from "@/components/ui/button";
 import { csvCell } from "@/lib/csv";
 import {
@@ -642,6 +643,9 @@ export default function AdminReservationsPage() {
       items: order.items,
     }));
   }, [filteredWebOrders]);
+
+  // Paid / unpaid for the reservations on this page, from the site's own payment records.
+  const reservationPayments = useReservationPayments(webOrderRows?.map((r) => r.orderId) ?? []);
 
   // Real POST to the backend, always appends a new entry, never overwrites. Preserves
   // the same "Delivered implies Shipped already happened" cascade as before, but now as
@@ -1404,6 +1408,7 @@ export default function AdminReservationsPage() {
                           <th className="px-4 py-3 text-center font-medium">Qty</th>
                           <th className="px-4 py-3 text-center font-medium">Location</th>
                           <th className="px-4 py-3 text-center font-medium">Partner</th>
+                          <th className="px-4 py-3 text-center font-medium">Payment</th>
                           <th className="px-4 py-3 text-center font-medium">Status</th>
                           <th className="px-4 py-3 text-center font-medium">Log</th>
                           <th className="px-4 py-3 text-center font-medium">Details</th>
@@ -1443,6 +1448,9 @@ export default function AdminReservationsPage() {
                               </td>
                               <td className="px-4 py-3 text-primary text-center whitespace-nowrap">
                                 {r.partner_code ?? r.referral_source ?? "-"}
+                              </td>
+                              <td className="px-4 py-3 text-center whitespace-nowrap">
+                                <AdminPaymentCell order={r} payment={reservationPayments.data?.[r.orderId]} />
                               </td>
                               <td className="px-4 py-3 text-center whitespace-nowrap relative">
                                 <div className="inline-flex items-center gap-2">
@@ -1507,14 +1515,14 @@ export default function AdminReservationsPage() {
                         })}
                         {webOrderRows && webOrderRows.length === 0 && (
                           <tr>
-                            <td colSpan={13} className="px-4 py-16 text-center text-ink-muted">
+                            <td colSpan={14} className="px-4 py-16 text-center text-ink-muted">
                               No reservations.
                             </td>
                           </tr>
                         )}
                         {!webOrderRows && !webOrdersError && (
                           <tr>
-                            <td colSpan={13} className="px-4 py-16 text-center text-ink-muted">
+                            <td colSpan={14} className="px-4 py-16 text-center text-ink-muted">
                               <Loader2 className="w-4 h-4 animate-spin inline-block mr-2" />
                               Loading reservations…
                             </td>

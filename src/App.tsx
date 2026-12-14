@@ -26,6 +26,7 @@ const AccessibilityPage = lazy(() => import("./pages/AccessibilityPage"));
 const TrademarksPage = lazy(() => import("./pages/TrademarksPage"));
 const PreOrderPage = lazy(() => import("./pages/PreOrderPage"));
 const AdminReservationsPage = lazy(() => import("./pages/AdminReservationsPage"));
+const PayPage = lazy(() => import("./pages/PayPage"));
 const PartnersPage = lazy(() => import("./pages/PartnersPage"));
 const SupportPage = lazy(() => import("./pages/SupportPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
@@ -72,6 +73,7 @@ const App = () => (
             <Route path="/social-embeds" element={<SocialEmbedsPage />} />
             <Route path="/campaign" element={<CampaignPage />} />
             <Route path="/admin" element={<AdminReservationsPage />} />
+            <Route path="/pay/:token" element={<PayPage />} />
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/cookie-policy" element={<CookiePolicyPage />} />
