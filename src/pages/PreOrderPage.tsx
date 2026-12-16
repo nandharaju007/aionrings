@@ -127,7 +127,7 @@ export default function PreOrderPage() {
   const swipeStart = useRef<number | null>(null);
   const stepPreview = (d: number) => setPreviewIdx((i) => (i + d + RING_COLORS.length) % RING_COLORS.length);
   const totalRings = items.reduce((s, i) => s + (i.quantity || 0), 0);
-  const totals = orderTotals(totalRings);
+  const totals = orderTotals(totalRings, pricing.preorder, pricing.msrp);
 
   const update = <K extends keyof FormState>(k: K, v: FormState[K]) => {
     setForm((p) => {
