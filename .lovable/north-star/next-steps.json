@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "run_id": "01a2c2d3-6fde-786a-815e-55cebab71dc8",
+  "refreshed_at": "2026-12-29T17:26:22.095340197Z",
+  "nudged_at": "2026-12-29T16:42:22.483Z",
+  "title": "Next steps to more aiOn Rings reserved each week",
+  "period": "December 22 to December 29, 2026",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "visits": 268
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "show-price-by-home-reserve-button",
+      "lane": "drop-off",
+      "title": "Show the $199 offer beside the home page's Reserve button",
+      "status": "open",
+      "why": "108 of 135 home page visits opened no other page, and 15 went on to the pre-order page.",
+      "problem": "Most home page visitors leave without opening the pre-order page",
+      "cause": "The likely cause is that the first screen shows \"Reserve Yours\" with no price or \"No payment today\", so the offer only appears further down.",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "Rings reserved each week",
+        "window_days": 14
+      },
+      "cta": "Show the offer up top",
+      "change": "Put the $199 price and \"No payment today\" under Reserve Yours, so visitors see the offer first.",
+      "message": "Show the $199 pre-order price, the planned retail price and \"No payment today\" right under the Reserve Yours button in the home page's first screen. 108 of 135 home page visits last week opened no other page. Step show-price-by-home-reserve-button in .lovable/north-star/next-steps.json.",
+      "journey_step": "Home page",
+      "context": "Visits Dec 22-29, 2026 (268 visits, 1 automated left out): 131 landed on the home page; 108 of 135 home page visits viewed only that page; 15 home page visits reached /preorder; median engaged time on home visits about 12 seconds. The hero (Hero in src/pages/Index.tsx) has the Reserve Yours link but the price line sits in ExclusiveLaunchSection further down. Keep the owner's pricing wording: $349 is the planned retail price, never a former price; use the same price source as PriceOffer."
+    },
+    {
+      "id": "shorter-reservation-form",
+      "lane": "drop-off",
+      "title": "Shorten the pre-order form to what a reservation needs",
+      "status": "open",
+      "why": "4 of 32 pre-order page visits touched the form, and 2 pressed the reserve button.",
+      "problem": "Few pre-order page visitors start the reservation form",
+      "cause": "The likely cause is the long form: phone, full shipping address and a security check, all before a reservation that takes no payment.",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "Rings reserved each week",
+        "window_days": 14
+      },
+      "cta": "Shorten the form",
+      "change": "Ask only name, email, size and finish to reserve, and collect the address with the payment link.",
+      "message": "Shorten the pre-order form so a reservation needs only name, email, ring size and finish, and ask for phone and shipping address later with the payment link. Only 4 of 32 pre-order page visits last week touched the form. Ask me first which details the team must have at reservation. Step shorter-reservation-form in .lovable/north-star/next-steps.json.",
+      "journey_step": "Started the form",
+      "context": "Visits Dec 22-29, 2026: 32 visits opened /preorder (17 landed there directly), 4 clicked any form field, 2 clicked the form's submit button. Form and validation in src/pages/PreOrderPage.tsx and supabase/functions/submit-web-order/index.ts (orderSchema requires phone and address); the order goes to the external reservation service and Admin Reservations reads it, so any field change must keep Admin and the payment link working. The owner's flow: team contacts reservation holders by email or text when rings arrive; ask the owner before dropping phone."
+    },
+    {
+      "id": "send-shoppers-reservation-email",
+      "lane": "polish",
+      "title": "Email shoppers their reservation confirmation",
+      "status": "open",
+      "problem": "Shoppers who reserve get no confirmation email from the site",
+      "cause": "After reserving, the page says \"A confirmation email is on its way\", but the site emails only the team, so shoppers may doubt it worked.",
+      "kind": "feature",
+      "source": "code",
+      "target": {
+        "metric": "Rings reserved each week",
+        "window_days": 30
+      },
+      "cta": "Send a confirmation email",
+      "change": "Send each shopper an email with their rings, sizes and price once their reservation is saved.",
+      "message": "Send each shopper a confirmation email after their aiOn Ring reservation is saved, with their rings, sizes, finishes and pre-order price, since the thank-you screen promises one. Step send-shoppers-reservation-email in .lovable/north-star/next-steps.json.",
+      "journey_step": "Pressed Reserve",
+      "context": "ConfirmationCard in src/pages/PreOrderPage.tsx says \"A confirmation email is on its way.\" supabase/functions/submit-web-order/index.ts sends only the order notice to the orders inbox (sendOrderNotice). The older submit-reservation path emailed the shopper, but the live form no longer uses it. Whether the external reservation service emails shoppers is unknown: check before adding, so nobody gets two. The project already has app email templates under supabase/functions/_shared/transactional-email-templates; add a shopper template there."
+    },
+    {
+      "id": "update-shipping-date-text",
+      "lane": "polish",
+      "title": "Update the shipping date on the home and pre-order pages",
+      "status": "open",
+      "problem": "Visitors still read a shipping start that has now passed",
+      "cause": "The home and pre-order pages say \"Shipping starts mid-December 2026\", which on December 29 reads as late or out of date.",
+      "kind": "change",
+      "source": "code",
+      "target": {
+        "metric": "Rings reserved each week",
+        "window_days": 14
+      },
+      "cta": "Update the shipping date",
+      "change": "Replace the mid-December line on both pages with the current shipping status you give.",
+      "message": "Update \"Shipping starts mid-December 2026\" on the home page, the pre-order page and its search description with the current shipping status. Ask me what the status is now before writing it. Step update-shipping-date-text in .lovable/north-star/next-steps.json.",
+      "context": "The line appears in src/pages/Index.tsx (ExclusiveLaunchSection), src/pages/PreOrderPage.tsx (SEO description and intro) and src/content/blog/posts/meet-aion.ts. Project memory: owner confirmed on Nov 18 that shipping can start mid-December 2026, describe it as a start, never a guaranteed delivery date; first batch of 250 rings was on its way on Dec 14. Update the memory note too."
+    },
+    {
+      "id": "payment-link-matches-reservation",
+      "lane": "required",
+      "title": "Make each payment link match the rings and price reserved",
+      "status": "open",
+      "problem": "Shoppers may get a payment link that differs from their reservation",
+      "cause": "A reservation of several sizes or finishes can show as separate orders or leave rings off its link, and a link can fall back to a different price.",
+      "kind": "change",
+      "source": "dreaming",
+      "target": {
+        "metric": "Rings reserved each week",
+        "window_days": 30
+      },
+      "cta": "Fix payment links",
+      "change": "Save the agreed price and every ring with each reservation, so its payment link charges just that.",
+      "message": "Make every payment link use the exact rings and price saved with the reservation, including orders with several sizes or finishes. Step payment-link-matches-reservation in .lovable/north-star/next-steps.json.",
+      "context": "Findings from Lovable's code reviews. H6BEOU4SR2SXO4W6, files: src/pages/AdminReservationsPage.tsx, supabase/functions/_shared/ring-price-rules.ts, supabase/functions/create-checkout/index.ts, supabase/functions/create-payment-request/index.ts, supabase/functions/submit-web-order/index.ts; fix: make the immutable quote part of the same durable order write under the ID Admin uses, keeping the legacy fallback only for orders known to predate quotes. YEAMQWCSORMKHSUJ, files: src/pages/AdminReservationsPage.tsx, src/pages/PreOrderPage.tsx, supabase/functions/create-payment-request/index.ts, supabase/functions/submit-reservation/index.ts, supabase/functions/submit-web-order/index.ts; fix: share the web order endpoint and item contract across the forwarding function and Admin readers without merging the Fulfillment storage path. Owner rule: price changes apply to new reservations only. Both are large changes."
+    },
+    {
+      "id": "size-finder-uses-both-readings",
+      "lane": "polish",
+      "title": "Make the size finder use both readings and only reservable sizes",
+      "status": "open",
+      "problem": "Shoppers sizing at home can be shown a size that won't fit",
+      "cause": "Show my size reads only the first ruler measurement, and the size chart can list sizes the pre-order form won't accept.",
+      "kind": "change",
+      "source": "dreaming",
+      "target": {
+        "metric": "Rings reserved each week",
+        "window_days": 30
+      },
+      "cta": "Fix the size finder",
+      "change": "Use both readings in Show my size, and one list of sizes in the chart, guide and pre-order form.",
+      "message": "Make Show my size use both ruler readings the guide asks for, and make the size chart, the paper guide and the pre-order form offer the same sizes. Step size-finder-uses-both-readings in .lovable/north-star/next-steps.json.",
+      "context": "Findings from Lovable's code reviews. OPEIW4NNVT5AG6CP (small), files: src/components/PhysicalRingSizer.tsx, src/lib/physical-sizing.ts; fix: use a single calculated result for advancing and displaying the size, based on the readings the wizard asks for (line 55 passes the first reading twice). KYF5BX3DJNKVWR5E (large), files: src/lib/physical-sizing.ts, src/pages/PreOrderPage.tsx, src/pages/SizeChartPage.tsx, supabase/functions/submit-web-order/index.ts; fix: share a public size table with availability flags and derive physical suggestions and orderable sizes from it, leaving the photo calibration chart independent. 8 visits opened the size chart or sizing kit pages Dec 22-29. Project memory: do not claim unvalidated sizes are dependable."
+    },
+    {
+      "id": "reload-preorder-page-after-update",
+      "lane": "polish",
+      "title": "Reopen the pre-order page by itself when it fails to load",
+      "status": "open",
+      "why": "1 of 32 pre-order page visits last week hit a page that failed to load.",
+      "problem": "Some visitors opening the pre-order page see no form",
+      "cause": "The likely cause is a visit that started before a new version went live: the page asks for an old file and stops.",
+      "kind": "change",
+      "source": "user-behavior",
+      "cta": "Reload on a failed load",
+      "change": "Reload the page once when a page of the site fails to load, so the form appears.",
+      "message": "When a page of the site fails to load because a new version went live mid-visit, reload it once automatically. 1 of 32 pre-order page visits last week failed this way. Step reload-preorder-page-after-update in .lovable/north-star/next-steps.json.",
+      "journey_step": "Pre-order page",
+      "context": "Browser error Dec 22-29, 2026 on /preorder in 1 visit: \"Failed to fetch dynamically imported module\" for the PreOrderPage file. Pages are loaded with lazy() in src/App.tsx with no retry; handle the vite:preloadError event or wrap lazy imports with a one-time reload guard."
+    },
+    {
+      "id": "post-preorder-offer-on-instagram",
+      "lane": "reach",
+      "title": "Post the $199 pre-order offer on Instagram",
+      "status": "open",
+      "why": "8 of 268 visits last week came from Instagram.",
+      "problem": "Few people arrive from social posts",
+      "cause": "Most visits come with no source, and the December campaign with the $199 offer has not been posted yet.",
+      "kind": "change",
+      "source": "growth",
+      "target": {
+        "metric": "Rings reserved each week",
+        "window_days": 14
+      },
+      "cta": "Post the offer",
+      "change": "Post the $199 offer on your Instagram with a tracked link, so followers can reserve.",
+      "message": "Help me post the aiOn Ring $199 pre-order offer on my Instagram with a tracked link to the pre-order page, explaining sleep and recovery insights and home sizing. 8 of 268 visits last week came from Instagram. Step post-preorder-offer-on-instagram in .lovable/north-star/next-steps.json.",
+      "context": "Visits Dec 22-29, 2026: 226 of 268 with no source, 31 from Google, 8 from Instagram (1 reached /preorder). The marketing plan's next open action is posting the December campaign with the $199 pre-order offer on the owner's existing accounts with tracked links (utm_source, utm_medium=social, utm_campaign). Use the social-post or marketing skill. The owner picks the account and posts."
+    },
+    {
+      "id": "count-finished-reservations",
+      "lane": "measurement",
+      "title": "See how many pre-order visits finish a reservation",
+      "status": "open",
+      "problem": "You can't see which visits end with a ring reserved",
+      "cause": "The site shows its thank-you screen on the same page, so visits that reserve look like any other pre-order visit.",
+      "kind": "instrumentation",
+      "source": "code",
+      "cta": "See finished reservations",
+      "change": "Count each time the thank-you screen shows, so weekly finished reservations sit beside visits.",
+      "message": "Let me see how many pre-order visits finish a reservation each week, counted when the thank-you screen shows. Last week 2 visits pressed the reserve button and I can't tell how many succeeded. Step count-finished-reservations in .lovable/north-star/next-steps.json.",
+      "journey_step": "Pressed Reserve",
+      "context": "No custom events recorded Dec 22-29, 2026. Reservations are saved by an external service read in Admin Reservations, so the weekly count exists there, but not per visit. Add a tracked event when ConfirmationCard shows in src/pages/PreOrderPage.tsx (with ring count) and one for a failed submit. Use the user-app-events-instrumentation skill."
+    }
+  ]
+}
