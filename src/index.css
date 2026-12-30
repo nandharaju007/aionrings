@@ -57,6 +57,12 @@
     --aion-platinum-dim: 214 16% 48%;
     --aion-glow: 211 81% 47%;
 
+    /* Removable New Year accents; the core brand palette stays unchanged. */
+    --seasonal-gold: 39 47% 60%;
+    --seasonal-gold-soft: 40 54% 89%;
+    --seasonal-champagne: 42 56% 95%;
+    --seasonal-ink: 34 39% 30%;
+
     /* Gradients */
     --gradient-teal: linear-gradient(135deg, hsl(197 100% 45%), hsl(211 81% 47%));
     --gradient-brand: linear-gradient(135deg, #00A9E0, #1878E0, #6D28D9);
@@ -141,6 +147,60 @@
 }
 
 @layer components {
+  .seasonal-announcement {
+    position: relative;
+    overflow: hidden;
+    color: hsl(var(--ink));
+    background: linear-gradient(105deg, hsl(var(--seasonal-gold-soft)), hsl(var(--seasonal-champagne)) 48%, hsl(var(--seasonal-gold-soft)));
+    border-bottom: 1px solid hsl(var(--seasonal-gold) / 0.25);
+  }
+
+  .seasonal-announcement::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 35%, hsl(var(--background) / 0.55) 50%, transparent 65%);
+    transform: translateX(-100%);
+    animation: seasonal-shimmer 4.5s ease-in-out 1;
+  }
+
+  .seasonal-label {
+    color: hsl(var(--seasonal-ink));
+    background: hsl(var(--seasonal-champagne) / 0.9);
+    border-color: hsl(var(--seasonal-gold) / 0.4);
+  }
+
+  .seasonal-glow {
+    background: radial-gradient(ellipse at 12% 20%, hsl(var(--seasonal-gold) / 0.10), transparent 45%), radial-gradient(ellipse at 95% 8%, hsl(var(--seasonal-gold-soft) / 0.14), transparent 28%);
+  }
+
+  .seasonal-sparkle {
+    border-radius: 50%;
+    background: hsl(var(--seasonal-gold));
+    box-shadow: 0 0 7px 1px hsl(var(--seasonal-gold) / 0.2);
+    opacity: 0.25;
+    animation: seasonal-drift 12s ease-in-out var(--sparkle-delay) infinite;
+    animation-play-state: paused;
+  }
+
+  .seasonal-atmosphere[data-active="true"] .seasonal-sparkle {
+    animation-play-state: running;
+  }
+
+  @keyframes seasonal-shimmer {
+    to { transform: translateX(100%); }
+  }
+
+  @keyframes seasonal-drift {
+    0%, 100% { transform: translateY(0); opacity: 0.18; }
+    50% { transform: translateY(-8px); opacity: 0.5; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .seasonal-announcement::before,
+    .seasonal-sparkle { animation: none; }
+  }
+
   /* Cinematic section styles */
   .section-cinematic {
     @apply relative min-h-screen flex flex-col items-center justify-center;

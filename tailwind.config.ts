@@ -63,6 +63,11 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
         // aiOn Custom Colors
+        seasonal: {
+          gold: "hsl(var(--seasonal-gold))",
+          champagne: "hsl(var(--seasonal-champagne))",
+          ink: "hsl(var(--seasonal-ink))",
+        },
         ink: {
           DEFAULT: "hsl(var(--ink))",
           soft: "hsl(var(--ink-soft))",

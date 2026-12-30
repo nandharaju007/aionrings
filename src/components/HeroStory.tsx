@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { PriceOffer } from "@/components/PriceOffer";
+import { SeasonalHeroAtmosphere, SeasonalHeroLabel } from "@/components/SeasonalTheme";
 import together1600 from "@/assets/hero/story-together-1600.webp";
 import together960 from "@/assets/hero/story-together-960.webp";
 import sunrise1600 from "@/assets/hero/story-sunrise-1600.webp";
@@ -82,11 +83,13 @@ export function HeroStory({ brand }: { brand: ReactNode }) {
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-canvas from-[4%] via-canvas/60 via-[26%] to-transparent to-[52%] lg:hidden" />
         <div aria-hidden="true" className="absolute inset-0 hidden lg:block" style={{ background: "linear-gradient(90deg, hsl(var(--canvas)) 0%, hsl(var(--canvas) / 0.94) 26%, hsl(var(--canvas) / 0.6) 42%, hsl(var(--canvas) / 0) 62%)" }} />
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-canvas/85 to-transparent" />
+        <SeasonalHeroAtmosphere active={inView && !reduced} />
       </div>
 
       <div className="relative z-10 mx-auto flex max-w-[1440px] flex-col px-5 pb-10 pt-[48svh] text-center sm:px-8 lg:min-h-[min(100svh,880px)] lg:justify-center lg:pb-16 lg:pt-28 lg:text-left">
         <div className="mx-auto w-full max-w-xl lg:mx-0 lg:max-w-[540px]">
           {brand}
+          <SeasonalHeroLabel />
 
           <motion.h1
             className="text-[2rem] font-extralight leading-[1.08] tracking-tight [text-wrap:balance] sm:text-5xl lg:text-[2.6rem] xl:text-[3.1rem]"

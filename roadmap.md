@@ -1,3 +1,7 @@
+# New Year 2027 seasonal theme
+- [x] Add a centralized off switch, slim champagne announcement, and subtle homepage label, glow and sparkles without replacing imagery or changing offers.
+- [x] Verify desktop, 390px and 320px phones, reduced motion and existing pre-order navigation; four existing pricing regressions passed. No orders or payments were submitted.
+
 # Admin website ring pricing
 - [x] Add protected USD pre-order and planned-retail controls, separate from existing mobile-app pricing.
 - [x] Connect website offers, summaries, cart and reservation notices to saved prices.

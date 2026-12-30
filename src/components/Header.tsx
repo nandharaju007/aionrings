@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { AionLogo } from './AionLogo';
+import { SeasonalAnnouncement } from './SeasonalTheme';
+import { SEASONAL_THEME } from '@/lib/seasonal-theme';
 
 const navLinks = [
   { href: '#how', label: 'How It Works' },
@@ -41,6 +43,7 @@ export function Header() {
 
   return (
     <>
+      {SEASONAL_THEME.enabled && <div aria-hidden="true" className="h-8" />}
       <header
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-[250ms]"
         style={{
@@ -50,6 +53,7 @@ export function Header() {
           borderBottom: scrolled ? '1px solid hsl(var(--border))' : '1px solid transparent',
         }}
       >
+        <SeasonalAnnouncement />
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
           <button
             onClick={() => {
