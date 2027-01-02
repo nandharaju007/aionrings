@@ -1,82 +1,30 @@
+import logoOnly from '@/assets/brand/aion-logo-color-for-light.svg.asset.json';
+import smallLogo from '@/assets/brand/aion-logo-small-color-for-light.svg.asset.json';
+import taglineLogo from '@/assets/brand/aion-logo-tagline-color-for-light.svg.asset.json';
+
 interface AionLogoProps {
   className?: string;
   width?: number;
   showTagline?: boolean;
-  gradientId?: string;
 }
 
-export function AionLogo({
-  className = '',
-  width = 130,
-  showTagline = false,
-  gradientId = 'aionLogoGradient',
-}: AionLogoProps) {
-  // Tight compact wordmark: ai · O(ring) · n, kerned close together
-  const height = showTagline ? width * (78 / 120) : width * (60 / 120);
-  const viewBox = showTagline ? '0 0 120 78' : '0 0 120 60';
+const artwork = {
+  primary: { src: logoOnly.url, ratio: 1008.44 / 2299.06 },
+  small: { src: smallLogo.url, ratio: 869.58 / 2209.45 },
+  tagline: { src: taglineLogo.url, ratio: 1355.11 / 2299.06 },
+} as const;
+
+export function AionLogo({ className = '', width = 130, showTagline = false }: AionLogoProps) {
+  const selected = showTagline ? artwork.tagline : width < 140 ? artwork.small : artwork.primary;
+
   return (
-    <svg
-      className={`text-ink ${className}`}
+    <img
+      src={selected.src}
       width={width}
-      height={height}
-      viewBox={viewBox}
-      xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label="aiOn"
-    >
-      <defs>
-        <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#00A9E0" />
-          <stop offset="50%" stopColor="#1878E0" />
-          <stop offset="100%" stopColor="#6D28D9" />
-        </linearGradient>
-      </defs>
-      <text
-        x="8"
-        y="42"
-        textAnchor="start"
-        fill="currentColor"
-        fontFamily="'Arial Black', 'Inter', sans-serif"
-        fontWeight={800}
-        fontSize="34"
-        letterSpacing="-1.5"
-      >
-        ai
-      </text>
-      <circle
-        cx="60"
-        cy="30"
-        r="12"
-        fill="none"
-        stroke={`url(#${gradientId})`}
-        strokeWidth="4.5"
-      />
-      <text
-        x="76"
-        y="42"
-        textAnchor="start"
-        fill="currentColor"
-        fontFamily="'Arial Black', 'Inter', sans-serif"
-        fontWeight={800}
-        fontSize="34"
-        letterSpacing="-1.5"
-      >
-        n
-      </text>
-      {showTagline && (
-        <text
-          x="60"
-          y="66"
-          textAnchor="middle"
-          fill="#6B7A8C"
-          fontFamily="'Inter', sans-serif"
-          fontWeight={500}
-          fontSize="7"
-          letterSpacing="2"
-        >
-          VITAL · LIFE · FORCE
-        </text>
-      )}
-    </svg>
+      height={width * selected.ratio}
+      alt={showTagline ? 'aiOn — Intelligence. Always On' : 'aiOn'}
+      className={className}
+      draggable={false}
+    />
   );
 }

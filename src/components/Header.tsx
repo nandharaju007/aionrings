@@ -64,7 +64,7 @@ export function Header() {
             aria-label="aiOn home"
             className="focus:outline-none"
           >
-            <AionLogo width={110} />
+            <AionLogo width={124} />
           </button>
 
           <nav className="hidden md:flex items-center gap-8">

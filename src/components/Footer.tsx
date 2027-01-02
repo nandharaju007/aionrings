@@ -31,9 +31,8 @@ export function Footer() {
       <div className="mx-auto max-w-[1200px] px-6 pt-16 pb-10">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-[2fr_1fr_1fr]">
           <div>
-            <AionLogo width={150} showTagline />
-            <p className="mt-3 text-[14px] text-[#6B7A8C]">The Full Circle of Health</p>
-            <p className="mt-2 text-[13px] text-[#6B7A8C]">
+            <AionLogo width={190} showTagline />
+            <p className="mt-5 text-[13px] text-[#6B7A8C]">
               aiOn Health Science LLC · A Mazo Solutions Inc company
             </p>
           </div>
