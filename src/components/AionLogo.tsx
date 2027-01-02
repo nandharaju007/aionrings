@@ -15,7 +15,7 @@ const artwork = {
 } as const;
 
 export function AionLogo({ className = '', width = 130, showTagline = false }: AionLogoProps) {
-  const selected = showTagline ? artwork.tagline : width < 140 ? artwork.small : artwork.primary;
+  const selected = showTagline ? artwork.tagline : width < 80 ? artwork.small : artwork.primary;
 
   return (
     <img
